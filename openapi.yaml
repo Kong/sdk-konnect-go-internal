@@ -114874,7 +114874,6 @@ components:
           description: The Databricks workspace instance ID.
       required:
         - type
-        - workspace_instance_id
       description: Databricks-specific configuration for a model.
     AIGatewayTargetDeepseekConfig:
       type: object
@@ -115739,7 +115738,6 @@ components:
       required:
         - type
         - format
-        - upstream_url
       description: >
         Llama2-specific configuration for a model.
 
@@ -116596,7 +116594,6 @@ components:
           const: vllm
       required:
         - type
-        - upstream_url
       description: Vllm-specific configuration for a model.
     AIGatewayTargetXaiConfig:
       type: object
@@ -162251,7 +162248,7 @@ x-input-schemas:
     version: 0.11.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.7
+    version: 2.4.8
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
   - title: Konnect Analytics Dashboards
     version: 2.4.0
