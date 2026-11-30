@@ -117101,14 +117101,28 @@ components:
       type: object
       description: Configuration for a model hosted on Google Cloud Project.
       required:
-        - api_endpoint
         - location_id
         - project_id
       properties:
         api_endpoint:
           type: string
           minLength: 1
-          description: The custom API endpoint for the Gemini model.
+          description: >
+            The Vertex AI API endpoint (hostname) for the Gemini model.
+
+            When unset, it is derived from `location_id` as
+            `aiplatform.googleapis.com`
+
+            when the location is `global`,
+            `aiplatform.{us,eu}.rep.googleapis.com`
+
+            when the location is `us` or `eu`, and
+            `{location_id}-aiplatform.googleapis.com`
+
+            otherwise.
+
+            An explicitly set value always takes precedence over the derived
+            endpoint.
         location_id:
           type: string
           minLength: 1
@@ -162237,7 +162251,7 @@ x-input-schemas:
     version: 0.11.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.6
+    version: 2.4.7
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
   - title: Konnect Analytics Dashboards
     version: 2.4.0
