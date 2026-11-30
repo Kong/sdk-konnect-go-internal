@@ -1,9 +1,9 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 2fb25edf133570ae53ec7980ae8e8e5e
+  docChecksum: ee01652d8c1cd418327d9713c72b1fb1
   docVersion: 3.21.6
-  speakeasyVersion: 1.813.0
+  speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
   releaseVersion: 0.10.0
   configChecksum: d3c936a4fb96561ef29851c19d422123
@@ -251,6 +251,7 @@ trackedFiles:
   docs/models/components/active.md:
     id: d9161da5c763
     pristine_git_object: a05ab5589d8a6ae5ac8aa2a45a19b78d536ca6dc
+  docs/models/components/actors.md: {}
   docs/models/components/actortoken.md: {}
   docs/models/components/addaigatewayconsumertogrouprequest.md: {}
   docs/models/components/addaigatewayconsumertogroupresponse.md: {}
@@ -494,17 +495,31 @@ trackedFiles:
   docs/models/components/aigatewayallowwhenacl.md: {}
   docs/models/components/aigatewayauthstrategy.md: {}
   docs/models/components/aigatewayauthstrategykeyauth.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthauthprovider.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthcloudauthentication.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthclusternodes.md: {}
   docs/models/components/aigatewayauthstrategykeyauthconfig.md: {}
   docs/models/components/aigatewayauthstrategykeyauthidentityrealms.md: {}
   docs/models/components/aigatewayauthstrategykeyauthprincipals.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthprincipalscache.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthredis.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponse.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponseauthprovider.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponsecloudauthentication.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponseclusternodes.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponseconfig.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponseidentityrealms.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponseprincipals.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponseprincipalscache.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponseredis.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponsescope.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponsesentinelnodes.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponsesentinelrole.md: {}
   docs/models/components/aigatewayauthstrategykeyauthscope.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthsentinelnodes.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthsentinelrole.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnect.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectactors.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectactortoken.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectauthmethods.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectauthorizationcookiesamesite.md: {}
@@ -553,6 +568,7 @@ trackedFiles:
   docs/models/components/aigatewayauthstrategyopenidconnectrefreshtokenparamtype.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectrequest.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponse.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectresponseactors.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseactortoken.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseauthmethods.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseauthorizationcookiesamesite.md: {}
@@ -611,10 +627,13 @@ trackedFiles:
   docs/models/components/aigatewayauthstrategyopenidconnectresponsesessionresponseheaders.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsesessionstorage.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsesource.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectresponsesources.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectresponsestrategy.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsesubjecttokenissuers.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsetokenendpointauthmethod.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsetokenexchange.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsetokenheadersgrants.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectresponsetype.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseupstreamheaders.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseuserinfoaccept.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectrevocationendpointauthmethod.md: {}
@@ -626,10 +645,13 @@ trackedFiles:
   docs/models/components/aigatewayauthstrategyopenidconnectsessionresponseheaders.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectsessionstorage.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectsource.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectsources.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectstrategy.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectsubjecttokenissuers.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnecttokenendpointauthmethod.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnecttokenexchange.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnecttokenheadersgrants.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnecttype.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectupstreamheaders.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectuserinfoaccept.md: {}
   docs/models/components/aigatewayavailablepolicy.md: {}
@@ -683,14 +705,28 @@ trackedFiles:
   docs/models/components/aigatewayid.md: {}
   docs/models/components/aigatewayidentityprovider.md: {}
   docs/models/components/aigatewayidentityproviderkeyauth.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthauthprovider.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthcloudauthentication.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthclusternodes.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthconfig.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthidentityrealms.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthprincipals.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthprincipalscache.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthredis.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthresponse.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponseauthprovider.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponsecloudauthentication.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponseclusternodes.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthresponseconfig.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponseredis.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthresponsescope.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponsesentinelnodes.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponsesentinelrole.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthscope.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthsentinelnodes.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthsentinelrole.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnect.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectactors.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectactortoken.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectauthmethods.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectauthorizationcookiesamesite.md: {}
@@ -729,6 +765,7 @@ trackedFiles:
   docs/models/components/aigatewayidentityprovideropenidconnectmapidentitiesfrom.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectpasswordparamtype.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectprincipals.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectprincipalscache.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectproofofpossessiondpop.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectproofofpossessionmtls.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectprotectedresourcemetadata.md: {}
@@ -751,11 +788,15 @@ trackedFiles:
   docs/models/components/aigatewayidentityprovideropenidconnectresponsegranttype.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsemode.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponseprincipals.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectresponseprincipalscache.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponseprovider.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsesentinelnodes.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsesentinelrole.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsesource.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectresponsesources.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectresponsestrategy.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsetokenendpointauthmethod.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectresponsetype.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectrevocationendpointauthmethod.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsentinelnodes.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsentinelrole.md: {}
@@ -765,10 +806,13 @@ trackedFiles:
   docs/models/components/aigatewayidentityprovideropenidconnectsessionresponseheaders.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsessionstorage.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsource.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectsources.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectstrategy.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsubjecttokenissuers.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnecttokenendpointauthmethod.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnecttokenexchange.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnecttokenheadersgrants.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnecttype.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectupstreamheaders.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectuserinfoaccept.md: {}
   docs/models/components/aigatewayloggingconfig.md: {}
