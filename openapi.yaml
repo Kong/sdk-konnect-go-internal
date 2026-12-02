@@ -7578,6 +7578,51 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /v2/directories/{directoryId}/fetch-principal:
+    parameters:
+      - $ref: '#/components/parameters/directoryId'
+    post:
+      operationId: fetchPrincipal
+      summary: Look up a Principal by identity
+      description: |
+        Resolves the single principal that holds the requested identity.
+        Read-only: the endpoint never creates or modifies principals or
+        identities.
+
+        The per-directory uniqueness of identities guarantees at most one
+        match. `404` when no principal holds the identity.
+
+        By default only active principals resolve; set `include_inactive` to
+        also resolve inactive (deactivated) principals. The response's
+        `active` field reports the state either way.
+
+        For `custom` identities, reserved `kong:` keys match
+        case-insensitively; customer-defined keys match exactly.
+      parameters:
+        - name: include_inactive
+          description: >
+            When true, inactive (deactivated) principals also resolve. Defaults
+            to false.
+          required: false
+          in: query
+          schema:
+            type: boolean
+            default: false
+      requestBody:
+        $ref: '#/components/requestBodies/LookupPrincipalRequest'
+      tags:
+        - KongPrincipal
+      responses:
+        '200':
+          $ref: '#/components/responses/KongPrincipalResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /v2/directories/{directoryId}/org-chart/import:
     parameters:
       - $ref: '#/components/parameters/directoryId'
@@ -63627,6 +63672,133 @@ components:
           $ref: '#/components/schemas/ProvisionedBy'
         team_manager:
           $ref: '#/components/schemas/KongTeamManager'
+    LookupPrincipalBody:
+      type: object
+      description: |
+        The request payload for looking up a principal by identity.
+        The lookup is read-only and resolves at most one principal.
+      required:
+        - fetch_by
+      properties:
+        fetch_by:
+          $ref: '#/components/schemas/LookupBy'
+    LookupBy:
+      description: |
+        The identity used to look up a principal. The `type` field
+        determines the identity kind and the required fields.
+      oneOf:
+        - $ref: '#/components/schemas/LookupByCustom'
+        - $ref: '#/components/schemas/LookupByOIDC'
+        - $ref: '#/components/schemas/LookupByAuthServerClient'
+        - $ref: '#/components/schemas/LookupByCPConsumer'
+      discriminator:
+        propertyName: type
+        mapping:
+          custom: '#/components/schemas/LookupByCustom'
+          oidc: '#/components/schemas/LookupByOIDC'
+          auth_server_client: '#/components/schemas/LookupByAuthServerClient'
+          control_plane_consumer: '#/components/schemas/LookupByCPConsumer'
+    LookupByCustom:
+      type: object
+      description: |
+        Looks up a principal by a custom identity key/value pair. Reserved
+        `kong:` keys match case-insensitively; customer-defined keys match
+        exactly.
+      properties:
+        type:
+          type: string
+          const: custom
+        key:
+          description: The custom identity key.
+          type: string
+          minLength: 1
+        value:
+          description: The custom identity value.
+          type: string
+          minLength: 1
+      required:
+        - type
+        - key
+        - value
+    LookupByOIDC:
+      type: object
+      description: Looks up a principal by an OIDC issuer and claim.
+      properties:
+        type:
+          type: string
+          const: oidc
+        issuer:
+          description: The OIDC issuer URL that issued the claims.
+          type: string
+          format: uri
+          minLength: 1
+        claim:
+          type: object
+          description: |
+            The OIDC claim to match: an object with the claim name and the
+            expected value.
+          properties:
+            name:
+              description: The name of the OIDC claim.
+              type: string
+              minLength: 1
+            value:
+              description: The value of the OIDC claim.
+              type: string
+              minLength: 1
+          required:
+            - name
+            - value
+      required:
+        - type
+        - issuer
+        - claim
+    LookupByAuthServerClient:
+      type: object
+      description: Looks up a principal by an auth server client identity.
+      properties:
+        type:
+          type: string
+          const: auth_server_client
+        auth_server_id:
+          description: The auth server ID.
+          type: string
+          format: uuid
+        client_id:
+          description: The client ID registered at the auth server.
+          type: string
+          minLength: 1
+      required:
+        - type
+        - auth_server_id
+        - client_id
+    LookupByCPConsumer:
+      type: object
+      description: |
+        Looks up a principal by a Kong consumer identity in a control plane.
+        The control plane ID is part of the lookup because this endpoint has
+        no control-plane context of its own.
+      properties:
+        type:
+          type: string
+          const: control_plane_consumer
+        control_plane_id:
+          description: The control plane the consumer belongs to.
+          type: string
+          minLength: 1
+        consumer_id:
+          description: The unique identifier of the Kong consumer.
+          type: string
+          minLength: 1
+        workspace_id:
+          description: |
+            The workspace within the control plane. When omitted, the lookup
+            matches a consumer identity with no workspace.
+          type: string
+      required:
+        - type
+        - control_plane_id
+        - consumer_id
     KongPrincipalIdentityBody:
       oneOf:
         - $ref: '#/components/schemas/KongPrincipalIdentityOIDC'
@@ -164886,6 +165058,13 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/CreatePrincipalBody'
+    LookupPrincipalRequest:
+      description: Lookup request for resolving a principal by identity
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/LookupPrincipalBody'
     ReplacePrincipalRequest:
       description: Principal to be replaced
       required: true
@@ -166855,7 +167034,7 @@ x-input-schemas:
     version: 3.12.0
     path: src/konnect/definitions/identity/v3/openapi.yaml
   - title: Konnect Kong Identity admin api
-    version: 1.38.0
+    version: 1.38.1
     path: src/konnect/definitions/kong-identity/v2/openapi.yaml
   - title: Konnect Context Mesh
     version: 1.49.0
