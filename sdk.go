@@ -2,7 +2,7 @@
 
 package sdkkonnectgo
 
-// Generated from OpenAPI doc version 3.21.6 and generator version 2.969.4
+// Generated from OpenAPI doc version 3.22.1 and generator version 2.969.4
 
 import (
 	"context"
@@ -412,6 +412,8 @@ type SDK struct {
 	AIGatewayConfigStores *AIGatewayConfigStores
 	// Datastores that back AI Gateway policies and models, such as Redis and vector database connections.
 	AIGatewayDatastores *AIGatewayDatastores
+	// Settings that apply to all traffic of an AI Gateway.
+	AIGatewaySettings *AIGatewaySettings
 	// Configure which request headers are captured as cost tags on AI usage events. The configuration applies to the organization in the region the request is sent to.
 	AIGatewayCostManagementTags *AIGatewayCostManagementTags
 	Dashboards                  *Dashboards
@@ -625,10 +627,10 @@ func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
 		SDKVersion: "0.11.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.11.0 2.969.4 3.21.6 github.com/Kong/sdk-konnect-go",
+			UserAgent:         "speakeasy-sdk/go 0.11.0 2.969.4 3.22.1 github.com/Kong/sdk-konnect-go",
 			SDKVersion:        "0.11.0",
 			GenVersion:        "2.969.4",
-			OpenAPIDocVersion: "3.21.6",
+			OpenAPIDocVersion: "3.22.1",
 			ServerList:        ServerList,
 		},
 		hooks: hooks.New(),
@@ -794,6 +796,7 @@ func New(opts ...SDKOption) *SDK {
 	sdk.AIGatewayAuthStrategies = newAIGatewayAuthStrategies(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewayConfigStores = newAIGatewayConfigStores(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewayDatastores = newAIGatewayDatastores(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.AIGatewaySettings = newAIGatewaySettings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewayCostManagementTags = newAIGatewayCostManagementTags(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Dashboards = newDashboards(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Mesh = newMesh(sdk, sdk.sdkConfiguration, sdk.hooks)

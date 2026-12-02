@@ -1,0 +1,13 @@
+# AIGatewaySettingsObservabilityAggregations
+
+Counts of AI Gateways for each observability setting.
+
+**Requires a minimum runtime version of `2.4`**.
+
+
+## Fields
+
+| Field                                                                                                                                                      | Type                                                                                                                                                       | Required                                                                                                                                                   | Description                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AccessLogs`                                                                                                                                               | [components.AIGatewaySettingsObservabilityAccessLogsAggregations](../../models/components/aigatewaysettingsobservabilityaccesslogsaggregations.md)         | :heavy_check_mark:                                                                                                                                         | Counts of AI Gateways for the access logs setting.                                                                                                         |
+| `PayloadCapture`                                                                                                                                           | [components.AIGatewaySettingsObservabilityPayloadCaptureAggregations](../../models/components/aigatewaysettingsobservabilitypayloadcaptureaggregations.md) | :heavy_check_mark:                                                                                                                                         | Counts of AI Gateways for the payload capture setting.                                                                                                     |

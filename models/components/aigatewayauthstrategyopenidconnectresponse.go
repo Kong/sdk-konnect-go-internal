@@ -1669,43 +1669,10 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals) GetPrincipalClaim
 	return a.PrincipalClaim
 }
 
-// AIGatewayAuthStrategyOpenIDConnectResponseStrategy - The storage for the shared principal cache. `redis` uses the Redis connection in `config.redis`. `off` uses only the cache of each node.
-type AIGatewayAuthStrategyOpenIDConnectResponseStrategy string
-
-const (
-	AIGatewayAuthStrategyOpenIDConnectResponseStrategyOff   AIGatewayAuthStrategyOpenIDConnectResponseStrategy = "off"
-	AIGatewayAuthStrategyOpenIDConnectResponseStrategyRedis AIGatewayAuthStrategyOpenIDConnectResponseStrategy = "redis"
-)
-
-func (e AIGatewayAuthStrategyOpenIDConnectResponseStrategy) ToPointer() *AIGatewayAuthStrategyOpenIDConnectResponseStrategy {
-	return &e
-}
-
-// AIGatewayAuthStrategyOpenIDConnectResponseStrategyValues returns every known AIGatewayAuthStrategyOpenIDConnectResponseStrategy value in schema order.
-func AIGatewayAuthStrategyOpenIDConnectResponseStrategyValues() []AIGatewayAuthStrategyOpenIDConnectResponseStrategy {
-	return []AIGatewayAuthStrategyOpenIDConnectResponseStrategy{
-		AIGatewayAuthStrategyOpenIDConnectResponseStrategyOff,
-		AIGatewayAuthStrategyOpenIDConnectResponseStrategyRedis,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AIGatewayAuthStrategyOpenIDConnectResponseStrategy) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "off", "redis":
-			return true
-		}
-	}
-	return false
-}
-
 // AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache - Shared Redis cache for Kong Identity principal lookups.
 //
 // **Requires a minimum runtime version of `2.4`**.
 type AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache struct {
-	// The storage for the shared principal cache. `redis` uses the Redis connection in `config.redis`. `off` uses only the cache of each node.
-	Strategy *AIGatewayAuthStrategyOpenIDConnectResponseStrategy `default:"off" json:"strategy"`
 }
 
 func (a AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache) MarshalJSON() ([]byte, error) {
@@ -1717,13 +1684,6 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache) UnmarshalJSO
 		return err
 	}
 	return nil
-}
-
-func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache) GetStrategy() *AIGatewayAuthStrategyOpenIDConnectResponseStrategy {
-	if a == nil {
-		return nil
-	}
-	return a.Strategy
 }
 
 // AIGatewayAuthStrategyOpenIDConnectResponseProofOfPossessionDpop - Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.

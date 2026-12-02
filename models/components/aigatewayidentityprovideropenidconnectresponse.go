@@ -1669,45 +1669,12 @@ func (a *AIGatewayIdentityProviderOpenIDConnectResponsePrincipals) GetPrincipalC
 	return a.PrincipalClaim
 }
 
-// AIGatewayIdentityProviderOpenIDConnectResponseStrategy - The storage for the shared principal cache. `redis` uses the Redis connection in `config.redis`. `off` uses only the cache of each node.
-type AIGatewayIdentityProviderOpenIDConnectResponseStrategy string
-
-const (
-	AIGatewayIdentityProviderOpenIDConnectResponseStrategyOff   AIGatewayIdentityProviderOpenIDConnectResponseStrategy = "off"
-	AIGatewayIdentityProviderOpenIDConnectResponseStrategyRedis AIGatewayIdentityProviderOpenIDConnectResponseStrategy = "redis"
-)
-
-func (e AIGatewayIdentityProviderOpenIDConnectResponseStrategy) ToPointer() *AIGatewayIdentityProviderOpenIDConnectResponseStrategy {
-	return &e
-}
-
-// AIGatewayIdentityProviderOpenIDConnectResponseStrategyValues returns every known AIGatewayIdentityProviderOpenIDConnectResponseStrategy value in schema order.
-func AIGatewayIdentityProviderOpenIDConnectResponseStrategyValues() []AIGatewayIdentityProviderOpenIDConnectResponseStrategy {
-	return []AIGatewayIdentityProviderOpenIDConnectResponseStrategy{
-		AIGatewayIdentityProviderOpenIDConnectResponseStrategyOff,
-		AIGatewayIdentityProviderOpenIDConnectResponseStrategyRedis,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AIGatewayIdentityProviderOpenIDConnectResponseStrategy) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "off", "redis":
-			return true
-		}
-	}
-	return false
-}
-
 // AIGatewayIdentityProviderOpenIDConnectResponsePrincipalsCache - Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
 //
 // **Requires a minimum runtime version of `2.4`**.
 type AIGatewayIdentityProviderOpenIDConnectResponsePrincipalsCache struct {
 	// The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.
 	Pepper *string `json:"pepper,omitempty"`
-	// The storage for the shared principal cache. `redis` uses the Redis connection in `config.redis`. `off` uses only the cache of each node.
-	Strategy *AIGatewayIdentityProviderOpenIDConnectResponseStrategy `default:"off" json:"strategy"`
 }
 
 func (a AIGatewayIdentityProviderOpenIDConnectResponsePrincipalsCache) MarshalJSON() ([]byte, error) {
@@ -1726,13 +1693,6 @@ func (a *AIGatewayIdentityProviderOpenIDConnectResponsePrincipalsCache) GetPeppe
 		return nil
 	}
 	return a.Pepper
-}
-
-func (a *AIGatewayIdentityProviderOpenIDConnectResponsePrincipalsCache) GetStrategy() *AIGatewayIdentityProviderOpenIDConnectResponseStrategy {
-	if a == nil {
-		return nil
-	}
-	return a.Strategy
 }
 
 // ProofOfPossessionDpop - Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.

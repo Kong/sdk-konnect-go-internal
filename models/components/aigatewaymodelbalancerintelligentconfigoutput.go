@@ -104,6 +104,13 @@ type AIGatewayModelBalancerIntelligentConfigOutput struct {
 	Classifier AIGatewayModelBalancerIntelligentClassifierOutput `json:"classifier"`
 	// How the balancer weighs cost versus quality when selecting a target. `cost` favors the cheapest available target, `quality` favors the highest-quality target, and `balanced` weighs both.
 	CostQualityTradeoff *CostQualityTradeoff `default:"balanced" json:"cost_quality_tradeoff"`
+	// Sends later requests in a conversation to the target that served the earlier turn, if that
+	// target can still take the request. This improves reuse of the provider's prompt cache.
+	// Requests are matched by conversation content and provider response IDs, not by a session
+	// header. Requests with the same conversation content can go to the same target. If the
+	// preferred target is not available, the balancer algorithm picks the target.
+	//
+	SessionAffinity *AIGatewayModelBalancerSessionAffinityOutput `json:"session_affinity,omitempty"`
 }
 
 func (a AIGatewayModelBalancerIntelligentConfigOutput) MarshalJSON() ([]byte, error) {
@@ -202,6 +209,13 @@ func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetCostQualityTradeoff()
 	return a.CostQualityTradeoff
 }
 
+func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetSessionAffinity() *AIGatewayModelBalancerSessionAffinityOutput {
+	if a == nil {
+		return nil
+	}
+	return a.SessionAffinity
+}
+
 // AIGatewayModelBalancerIntelligentConfig - On the first request of a conversation, asks a classifier model what kind of work it is, then
 // selects a target by the cost and quality tradeoff. Later requests in the conversation go to the
 // same target through session affinity, which is always on for this algorithm: `ttl` and `storage`
@@ -234,6 +248,13 @@ type AIGatewayModelBalancerIntelligentConfig struct {
 	Classifier AIGatewayModelBalancerIntelligentClassifier `json:"classifier"`
 	// How the balancer weighs cost versus quality when selecting a target. `cost` favors the cheapest available target, `quality` favors the highest-quality target, and `balanced` weighs both.
 	CostQualityTradeoff *CostQualityTradeoff `default:"balanced" json:"cost_quality_tradeoff"`
+	// Sends later requests in a conversation to the target that served the earlier turn, if that
+	// target can still take the request. This improves reuse of the provider's prompt cache.
+	// Requests are matched by conversation content and provider response IDs, not by a session
+	// header. Requests with the same conversation content can go to the same target. If the
+	// preferred target is not available, the balancer algorithm picks the target.
+	//
+	SessionAffinity *AIGatewayModelBalancerSessionAffinity `json:"session_affinity,omitempty"`
 }
 
 func (a AIGatewayModelBalancerIntelligentConfig) MarshalJSON() ([]byte, error) {
@@ -330,4 +351,11 @@ func (a *AIGatewayModelBalancerIntelligentConfig) GetCostQualityTradeoff() *Cost
 		return nil
 	}
 	return a.CostQualityTradeoff
+}
+
+func (a *AIGatewayModelBalancerIntelligentConfig) GetSessionAffinity() *AIGatewayModelBalancerSessionAffinity {
+	if a == nil {
+		return nil
+	}
+	return a.SessionAffinity
 }
