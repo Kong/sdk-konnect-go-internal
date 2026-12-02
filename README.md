@@ -1235,6 +1235,7 @@ func main() {
 
 * [CreatePrincipal](docs/sdks/kongprincipal/README.md#createprincipal) - Create a Principal in a Directory
 * [ListPrincipals](docs/sdks/kongprincipal/README.md#listprincipals) - List all the Principals of a Directory
+* [FetchPrincipal](docs/sdks/kongprincipal/README.md#fetchprincipal) - Look up a Principal by identity
 * [ImportOrgChart](docs/sdks/kongprincipal/README.md#importorgchart) - Import user principals from a canonical CSV
 * [UpdatePrincipal](docs/sdks/kongprincipal/README.md#updateprincipal) - Update a Principal
 * [ReplacePrincipal](docs/sdks/kongprincipal/README.md#replaceprincipal) - Replace a Principal

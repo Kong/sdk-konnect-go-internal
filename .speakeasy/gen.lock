@@ -1,8 +1,8 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: c31265417a853dc1757b5d8016d614b8
-  docVersion: 3.22.1
+  docChecksum: 0c9d1f92d1395d7c6539345652a99baf
+  docVersion: 3.22.2
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
   releaseVersion: 0.11.0
@@ -1685,18 +1685,10 @@ trackedFiles:
   docs/models/components/authstrategyclientcredentials.md:
     id: f7351b8b0f30
     pristine_git_object: c9b594e81161af7af6655963d54f5606f35030af
-  docs/models/components/authstrategykeyauth.md:
-    id: e0e53aac556e
-    pristine_git_object: 08f922eb6c471d3d0d796aadca35676f0c1611c6
-  docs/models/components/authstrategykeyauthcredentialtype.md:
-    id: 158361ee7fa6
-    pristine_git_object: ccad6ae8d848d785ee5574b4a63295bb5a012ab2
-  docs/models/components/authstrategykeyauthttl.md:
-    id: 15f039d95eac
-    pristine_git_object: 4bae4751f15bed50a5a1eefbf1cee7c166c9441e
-  docs/models/components/authstrategykeyauthunit.md:
-    id: 4baf462e66ab
-    pristine_git_object: ca3662ca172aa4e16c0364114c0f328618322c8a
+  docs/models/components/authstrategykeyauthadmin.md: {}
+  docs/models/components/authstrategykeyauthadmincredentialtype.md: {}
+  docs/models/components/authstrategykeyauthadminttl.md: {}
+  docs/models/components/authstrategykeyauthadminunit.md: {}
   docs/models/components/authstrategyprincipals.md: {}
   docs/models/components/authtype.md:
     id: c42595c2a799
@@ -4868,6 +4860,13 @@ trackedFiles:
   docs/models/components/logoutresponse.md:
     id: 01e6ee913c16
     pristine_git_object: fd4f36c0ed68cd0b9197964c1f85b53dd6592dfb
+  docs/models/components/lookupby.md: {}
+  docs/models/components/lookupbyauthserverclient.md: {}
+  docs/models/components/lookupbycpconsumer.md: {}
+  docs/models/components/lookupbycustom.md: {}
+  docs/models/components/lookupbyoidc.md: {}
+  docs/models/components/lookupbyoidcclaim.md: {}
+  docs/models/components/lookupprincipalbody.md: {}
   docs/models/components/maintainer.md:
     id: b3db33ce705a
     pristine_git_object: 48b8c15f43c0f3f71b05d04c11bcf0f998fd4104
@@ -9133,6 +9132,8 @@ trackedFiles:
   docs/models/operations/fetchpluginschemaresponse.md:
     id: 14e4c6327b7c
     pristine_git_object: af01066e80a34b38c952ee9b3f33c1fc4388aed7
+  docs/models/operations/fetchprincipalrequest.md: {}
+  docs/models/operations/fetchprincipalresponse.md: {}
   docs/models/operations/fetchpublicationrequest.md:
     id: 868a6e1f6436
     pristine_git_object: e150eb67bc2fc8db2a0caf0d3d9b7211b3ee4b48
@@ -13603,9 +13604,7 @@ trackedFiles:
   models/components/authstrategyclientcredentials.go:
     id: e017bde03a9f
     pristine_git_object: bf6d9d0bc12e51697ebce4f3d2b1377da9d6539b
-  models/components/authstrategykeyauth.go:
-    id: f904feb47d7c
-    pristine_git_object: 0f9aa50de21e806ee86fe11fe9727729950698db
+  models/components/authstrategykeyauthadmin.go: {}
   models/components/authstrategyprincipals.go: {}
   models/components/availabilitydocument.go:
     id: 26ed4d6feed9
@@ -15286,6 +15285,12 @@ trackedFiles:
   models/components/logoutresponse.go:
     id: 48465c299ed5
     pristine_git_object: 38a0f53d8bb9e82b79b2969e7314a4df9108e1f6
+  models/components/lookupby.go: {}
+  models/components/lookupbyauthserverclient.go: {}
+  models/components/lookupbycpconsumer.go: {}
+  models/components/lookupbycustom.go: {}
+  models/components/lookupbyoidc.go: {}
+  models/components/lookupprincipalbody.go: {}
   models/components/managedcache.go: {}
   models/components/managedcacheaddonconfigresponse.go:
     id: 2114dd3e2ec4
@@ -17184,6 +17189,7 @@ trackedFiles:
   models/operations/fetchpluginschema.go:
     id: f8625348be58
     pristine_git_object: 838176e8bfb24596ed22c6df5467f01e04a97e90
+  models/operations/fetchprincipal.go: {}
   models/operations/fetchpublication.go:
     id: faf87a411c0a
     pristine_git_object: b946a36210fd66fc12a98c1da7546b7941706427
@@ -23729,7 +23735,7 @@ examples:
           applicationId: "bc3b2496-bca7-405d-87d7-f1f939c83744"
       responses:
         "200":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"]}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -23763,7 +23769,7 @@ examples:
           applicationId: "1e48f599-4da4-4b26-8f1d-0bc5457ba8ea"
       responses:
         "200":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"]}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -29359,7 +29365,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"]}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4, "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4, "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -44553,6 +44559,26 @@ examples:
           application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
         "429":
           application/problem+json: {"status": 429, "title": "Too Many Requests", "type": "https://httpstatuses.com/429", "instance": "kong:trace:1234567890", "detail": "Too Many Requests"}
+  fetchPrincipal:
+    speakeasy-default-fetch-principal:
+      parameters:
+        path:
+          directoryId: "b74dc1d1-f613-44c2-ac08-60fa0ae804f8"
+        query:
+          include_inactive: false
+      requestBody:
+        application/json: {"fetch_by": {"type": "auth_server_client", "auth_server_id": "d810d20e-f763-4167-bcba-4ddaea5816a0", "client_id": "<id>"}}
+      responses:
+        "200":
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "pause giving absentmindedly freely premise unwieldy suffocate statue", "kind": "user", "metadata": {"key": "<value>"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "source": "body", "reason": "is a required field"}]}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "404":
+          application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
 examplesVersion: 1.0.2
 generatedTests: {}
 generatedFiles:
