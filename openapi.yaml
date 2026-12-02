@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Konnect API - Go Internal SDK
-  version: 3.21.6
+  version: 3.22.1
   description: The Konnect platform API
   contact:
     name: Kong Inc
@@ -717,6 +717,8 @@ tags:
       Configure which request headers are captured as cost tags on AI usage
       events. The configuration applies to the organization in the region the
       request is sent to.
+  - name: AI Gateway Settings
+    description: Settings that apply to all traffic of an AI Gateway.
   - name: AI Gateway Debug
     description: AI Gateway debug endpoints.
   - name: Dashboards
@@ -8640,7 +8642,7 @@ paths:
         Retrieves a paginated list of all groups within the specified directory.
 
         Results can be sorted by name, created_at, or updated_at, and filtered
-        by name, description, id, labels, or type.
+        by name, description, id, labels, kind, or type.
       parameters:
         - $ref: '#/components/parameters/CursorPageQuery'
         - name: sort
@@ -8669,35 +8671,21 @@ paths:
             - `labels.<key>`: exact match on a specific label key. Example:
             `filter[labels.env]="prod"`
 
-            - `type`: exact match on one or more group types. Accepted values:
-            `group`, `team`, `project`. Example: `filter[type]="team"` or
-            `filter[type][oeq]="group,team"`
+            - `kind`: exact match on one or more group kinds. Accepted values:
+            `group`, `team`, `project`. Example: `filter[kind]="team"` or
+            `filter[kind][oeq]="group,team"`
+
+            - `type`: deprecated, use `kind`. Exact match on one or more group
+            types. Accepted values: `group`, `team`, `project`. Example:
+            `filter[type]="team"` or `filter[type][oeq]="group,team"`.
+            `filter[kind]` and `filter[type]` may both be supplied only if they
+            are identical; otherwise the request is rejected with a 400.
           required: false
           in: query
           style: deepObject
           explode: true
           schema:
-            type: object
-            properties:
-              name:
-                $ref: '#/components/schemas/LegacyStringFieldFilter'
-              description:
-                $ref: '#/components/schemas/LegacyStringFieldFilter'
-              id:
-                $ref: '#/components/schemas/StringFieldEqualsFilter'
-              labels:
-                $ref: '#/components/schemas/StringFieldEqualsFilter'
-              type:
-                description: 'Filter using **one** of the following operators: `eq`, `oeq`'
-                properties:
-                  eq:
-                    type: string
-                    description: The field exactly matches the provided value.
-                  oeq:
-                    type: string
-                    description: The field matches any of the provided values.
-                type: object
-                additionalProperties: false
+            $ref: '#/components/schemas/KongGroupFilterParameters'
       tags:
         - PrincipalGroup
       responses:
@@ -8943,12 +8931,12 @@ paths:
         Keys can be system-generated (v1) or imported with a custom secret, and
         may have an optional expiration date.
       requestBody:
-        $ref: '#/components/requestBodies/CreateKeyRequest'
+        $ref: '#/components/requestBodies/CreateGroupKeyRequest'
       tags:
         - PrincipalGroup
       responses:
         '201':
-          $ref: '#/components/responses/KongPrincipalCreateKeyResponse'
+          $ref: '#/components/responses/KongGroupCreateKeyResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -8983,7 +8971,7 @@ paths:
         - PrincipalGroup
       responses:
         '200':
-          $ref: '#/components/responses/ListKongPrincipalKeysResponse'
+          $ref: '#/components/responses/ListKongGroupKeysResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -9005,12 +8993,12 @@ paths:
         Partially updates an existing API key's metadata.
         Note: The key secret cannot be modified after creation.
       requestBody:
-        $ref: '#/components/requestBodies/UpdateKeyRequest'
+        $ref: '#/components/requestBodies/UpdateGroupKeyRequest'
       tags:
         - PrincipalGroup
       responses:
         '200':
-          $ref: '#/components/responses/KongPrincipalKeyResponse'
+          $ref: '#/components/responses/KongGroupKeyResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -9036,7 +9024,7 @@ paths:
         - PrincipalGroup
       responses:
         '200':
-          $ref: '#/components/responses/KongPrincipalKeyResponse'
+          $ref: '#/components/responses/KongGroupKeyResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -12482,6 +12470,78 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+    post:
+      summary: Import an Application Credential
+      x-speakeasy-entity-operation: PortalApplicationCredential#create
+      description: >-
+        Imports an existing API key credential for an application. This
+        operation is import-only;
+
+        Konnect does not generate a new key, so the exact key value must be
+        supplied in the request.
+
+
+        **Important notes:**
+
+        - The application's auth strategy TTL starts at import. Keys that never
+        expired at the
+          source will hard-stop working if the strategy has a TTL, and expiration reminder emails
+          go only to the application's developers.
+        - Keys with leading or trailing whitespace or control characters are
+        rejected.
+
+        - Key import is opt-in per auth strategy: the application's key-auth
+        strategy must have
+          `allow_key_import` enabled, otherwise the request is rejected with `403`.
+        - Clients that send the key in the request body (`key_in_body`) must
+        switch to sending it
+          in a header or query parameter; application auth does not read the request body.
+        - Do not run `key-auth` or `key-auth-enc` and ACE on the same route.
+        Key-auth runs first,
+          and ACE re-authenticates unless anonymous authentication is set.
+        - Auth strategy key names (header and query names) must match what
+        clients already send.
+
+        - Imported keys must be unique across the Konnect organization to ensure
+        a key can only
+          represent a single application.
+        - Developers can rename or delete imported keys.
+
+        - Returns `403` when the application already has the maximum number of
+        credentials, and
+          `409` when the key is already in use in the organization or the display name clashes.
+      operationId: import-application-credential
+      tags:
+        - Applications
+      requestBody:
+        $ref: '#/components/requestBodies/ImportApplicationCredentialRequest'
+      responses:
+        '201':
+          description: >-
+            The imported credential. The response does not include the key
+            value.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKeyCredentialListItem'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ConflictError'
   /v3/portals/{portalId}/ai-settings:
     parameters:
       - $ref: '#/components/parameters/PortalId'
@@ -27351,6 +27411,148 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
       tags:
         - AI Gateway Datastores
+  /v1/ai-gateways/{gatewayId}/settings:
+    parameters:
+      - $ref: '#/components/parameters/AIGatewayId'
+    get:
+      operationId: get-ai-gateway-settings
+      summary: Get AI Gateway Settings
+      description: >
+        Returns the settings of an AI Gateway.
+
+
+        By default, only the settings that have been set are returned. If no
+        settings have been set,
+
+        an empty document is returned. Use `view=effective` to return every
+        setting, with the
+
+        default value for each setting that has not been set.
+      parameters:
+        - $ref: '#/components/parameters/AIGatewaySettingsView'
+      responses:
+        '200':
+          $ref: '#/components/responses/AIGatewaySettingsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      tags:
+        - AI Gateway Settings
+    put:
+      operationId: update-ai-gateway-settings
+      summary: Update AI Gateway Settings
+      description: >
+        Replaces the settings of an AI Gateway. A setting that is omitted from
+        the request is unset
+
+        and takes its default value.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAIGatewaySettingsRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/AIGatewaySettingsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      tags:
+        - AI Gateway Settings
+    patch:
+      operationId: patch-ai-gateway-settings
+      summary: Patch AI Gateway Settings
+      description: >
+        Partially updates the settings of an AI Gateway. Each top-level property
+        included in the
+
+        request body replaces the stored value in full. Top-level properties
+        that are omitted keep
+
+        their stored value. Set a property to `null` to unset it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchAIGatewaySettingsRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/AIGatewaySettingsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      tags:
+        - AI Gateway Settings
+  /v1/ai-gateways/effective-settings:
+    get:
+      operationId: list-ai-gateway-effective-settings
+      summary: List AI Gateway Effective Settings
+      description: >
+        Returns the effective settings of each AI Gateway in the organization.
+        Every setting is
+
+        returned, with the default value for each setting that has not been set.
+      parameters:
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/PageNumber'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListAIGatewayEffectiveSettingsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      tags:
+        - AI Gateway Settings
+  /v1/ai-gateways/effective-settings-aggregations:
+    get:
+      operationId: get-ai-gateway-effective-settings-aggregations
+      summary: Get AI Gateway Effective Settings Counts
+      description: >
+        Returns the number of AI Gateways in the organization, and the number of
+        AI Gateways for
+
+        which each setting is enabled. Counts are based on the effective
+        settings of each AI Gateway.
+      responses:
+        '200':
+          $ref: >-
+            #/components/responses/AIGatewayEffectiveSettingsAggregationsResponse
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      tags:
+        - AI Gateway Settings
   /v1/ai-cost-management/tag-capture:
     get:
       operationId: get-cost-management-tags
@@ -41393,6 +41595,24 @@ components:
       description: The unique ID or name of the AI Gateway SNI.
       schema:
         $ref: '#/components/schemas/AIGatewayEntityIdentifier'
+    AIGatewaySettingsView:
+      name: view
+      in: query
+      required: false
+      description: >
+        Selects which settings are returned.
+
+        - `stored`: only the settings that have been set.
+
+        - `effective`: every setting, with the default value for each setting
+        that has not been set.
+      schema:
+        type: string
+        enum:
+          - stored
+          - effective
+        default: stored
+        x-speakeasy-unknown-values: allow
     AIGatewayDataPlaneNodeId:
       name: dataPlaneNodeId
       in: path
@@ -48124,6 +48344,24 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ListKongPrincipalKeys'
+    KongGroupCreateKeyResponse:
+      description: A Kong Group Key
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/KongGroupKeyWithSecret'
+    KongGroupKeyResponse:
+      description: A Kong Group Key
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/KongGroupKey'
+    ListKongGroupKeysResponse:
+      description: List Kong Group Keys
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ListKongGroupKeys'
     KongBasicAuthResponse:
       description: A basic auth credential
       content:
@@ -51345,6 +51583,36 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/CostManagementTags'
+    AIGatewaySettingsResponse:
+      description: The settings of the AI Gateway.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AIGatewaySettings'
+    ListAIGatewayEffectiveSettingsResponse:
+      description: A paginated list of AI Gateway effective settings.
+      content:
+        application/json:
+          schema:
+            title: ListAIGatewayEffectiveSettingsResponse
+            type: object
+            additionalProperties: false
+            required:
+              - data
+              - meta
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AIGatewayEffectiveSettingsEntry'
+              meta:
+                $ref: '#/components/schemas/PaginatedMeta'
+    AIGatewayEffectiveSettingsAggregationsResponse:
+      description: Counts of AI Gateways by effective setting.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AIGatewayEffectiveSettingsAggregations'
     RetrieveMeshControlPlaneResponse:
       description: A response to creating a control plane.
       content:
@@ -60314,6 +60582,13 @@ components:
           required:
             - value
             - unit
+        allow_key_import:
+          type: boolean
+          default: false
+          description: >-
+            Whether admin-imported API keys are accepted for applications using
+            this strategy (the admin key-import endpoint returns 403 while this
+            is false). Defaults to false.
     PartialAppAuthStrategyConfigKeyAuth:
       title: PartialAppAuthStrategyConfigKeyAuth
       description: |
@@ -60352,6 +60627,13 @@ components:
             - value
             - unit
           nullable: true
+        allow_key_import:
+          type: boolean
+          default: false
+          description: >-
+            Whether admin-imported API keys are accepted for applications using
+            this strategy (the admin key-import endpoint returns 403 while this
+            is false). Defaults to false.
     PartialAppAuthStrategyConfigOpenIDConnect:
       title: PartialAppAuthStrategyConfigOpenIDConnect
       description: >
@@ -61792,6 +62074,16 @@ components:
           $ref: '#/components/schemas/KongPrincipalDescription'
         type:
           $ref: '#/components/schemas/KongPrincipalType'
+        kind:
+          allOf:
+            - $ref: '#/components/schemas/KongPrincipalKind'
+          description: >
+            Kind of the principal. When both `kind` and the deprecated `type`
+            are omitted, the principal is a `principal`.
+
+            Immutable after creation. `kind` and the deprecated `type` may both
+            be supplied only if they are identical; otherwise the request is
+            rejected with a 400.
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -61809,6 +62101,16 @@ components:
           $ref: '#/components/schemas/KongPrincipalDescription'
         type:
           $ref: '#/components/schemas/KongPrincipalType'
+        kind:
+          allOf:
+            - $ref: '#/components/schemas/KongPrincipalKind'
+          description: >
+            Kind of the principal. Immutable after creation: omit it to keep the
+            current kind, or send the current kind;
+
+            any other value is rejected with a 400. `kind` and the deprecated
+            `type` may both be supplied only if they are identical; otherwise
+            the request is rejected with a 400.
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -61830,6 +62132,16 @@ components:
           $ref: '#/components/schemas/KongPrincipalDescription'
         type:
           $ref: '#/components/schemas/KongPrincipalType'
+        kind:
+          allOf:
+            - $ref: '#/components/schemas/KongPrincipalKind'
+          description: >
+            Kind of the principal. Immutable after creation: omit it to keep the
+            current kind, or send the current kind;
+
+            any other value is rejected with a 400. `kind` and the deprecated
+            `type` may both be supplied only if they are identical; otherwise
+            the request is rejected with a 400.
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -61841,11 +62153,18 @@ components:
     CreateGroupType:
       type: string
       nullable: true
-      description: |-
-        Classifies the kind of group to create. There are three group types
-        (`group`, `team`, `project`), but only `group` and `project` are
-        mutable through this API; teams come from the organization import.
+      deprecated: true
+      description: >-
+        Deprecated: use `kind`. Classifies the kind of group to create. Only
+        `group` and
+
+        `project` can be created under its legacy name. Teams come from the
+        organization import.
+
         When omitted or null, the group is a `group`.
+
+        In a request, `type` and `kind` may both be supplied only if they are
+        identical; otherwise the request is rejected with a 400.
       x-enum-varnames:
         - CreateGroupTypeGroup
         - CreateGroupTypeProject
@@ -61864,7 +62183,19 @@ components:
           allOf:
             - $ref: '#/components/schemas/CreateGroupType'
           description: |
-            Type of the group. Immutable after creation.
+            Deprecated: use `kind`. Type of the group. Immutable after creation.
+        kind:
+          allOf:
+            - $ref: '#/components/schemas/KongGroupKind'
+          description: >
+            Kind of the group. When both `kind` and the deprecated `type` are
+            omitted, the group is a `group`.
+
+            Immutable after creation. `team` is not accepted: teams come from
+            the organization import.
+
+            `kind` and the deprecated `type` may both be supplied only if they
+            are identical; otherwise the request is rejected with a 400.
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -61883,10 +62214,24 @@ components:
         type:
           allOf:
             - $ref: '#/components/schemas/KongGroupType'
-          description: |
-            Type of the group. Immutable after creation. Teams come from the
-            organization import; only `group` and `project` are mutable
-            through this API.
+          description: >
+            Deprecated: use `kind`. Type of the group. Immutable after creation.
+            Teams come from the
+
+            organization import; only `group` and `project` are mutable under
+            its legacy name.
+        kind:
+          allOf:
+            - $ref: '#/components/schemas/KongGroupKind'
+          description: >
+            Kind of the group. Immutable after creation: omit it to keep the
+            current kind, or send the current kind;
+
+            any other value is rejected with a 400. `team` is not accepted:
+            teams come from the organization import.
+
+            `kind` and the deprecated `type` may both be supplied only if they
+            are identical; otherwise the request is rejected with a 400.
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -61895,38 +62240,101 @@ components:
           $ref: '#/components/schemas/ManagedBy'
     KongGroupMembershipType:
       type: string
-      description: |
-        Classifies the kind of member referenced by a group membership entry.
+      deprecated: true
+      description: >
+        Deprecated: use `entity_type`. Classifies the member referenced by a
+        group membership entry.
       enum:
         - principal
         - group
       x-speakeasy-unknown-values: allow
     KongGroupMember:
+      oneOf:
+        - $ref: '#/components/schemas/KongPrincipalEntityGroupMember'
+        - $ref: '#/components/schemas/KongGroupEntityGroupMember'
+      discriminator:
+        propertyName: entity_type
+        mapping:
+          principal: '#/components/schemas/KongPrincipalEntityGroupMember'
+          group: '#/components/schemas/KongGroupEntityGroupMember'
+    KongPrincipalEntityGroupMember:
       type: object
-      description: |
-        Identifies a single member (principal or group) of a group.
+      description: A principal member of a group, as returned in a membership entry.
       required:
         - id
         - type
+        - entity_type
+        - kind
       properties:
         id:
-          $ref: '#/components/schemas/UUID_RW'
+          $ref: '#/components/schemas/UUID'
         type:
           $ref: '#/components/schemas/KongGroupMembershipType'
         display_name:
           type: string
           nullable: true
           readOnly: true
+          description: Human-readable name of the member - the principal's `display_name`.
+        entity_type:
+          type: string
           description: >-
-            Human-readable name of the member. For a principal, its
-            `display_name`; for a group, its `name`.
+            Always `principal`; the member is managed under the principals
+            endpoints.
+          enum:
+            - principal
+        kind:
+          $ref: '#/components/schemas/KongPrincipalKind'
+    KongGroupEntityGroupMember:
+      type: object
+      description: A group member of a group, as returned in a membership entry.
+      required:
+        - id
+        - type
+        - entity_type
+        - kind
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        type:
+          $ref: '#/components/schemas/KongGroupMembershipType'
+        display_name:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Human-readable name of the member - the group's `name`.
+        entity_type:
+          type: string
+          description: Always `group`; the member is managed under the groups endpoints.
+          enum:
+            - group
+        kind:
+          $ref: '#/components/schemas/KongGroupKind'
+    KongGroupMemberRequest:
+      type: object
+      description: >
+        Identifies a single member (principal or group) to add to a group.
+        Supply `entity_type`; the deprecated
+
+        `type` is accepted as an alias. Supplying both is rejected with a 400,
+        and so is supplying neither.
+
+        If `entity_type` is present, `id` must refer to an entity of that type.
+      required:
+        - id
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID_RW'
+        entity_type:
+          $ref: '#/components/schemas/KongEntityType'
+        type:
+          $ref: '#/components/schemas/KongGroupMembershipType'
     CreateGroupMembershipEntryBody:
       type: object
       required:
         - member
       properties:
         member:
-          $ref: '#/components/schemas/KongGroupMember'
+          $ref: '#/components/schemas/KongGroupMemberRequest'
     BatchCreateGroupMembershipEntriesBody:
       type: object
       required:
@@ -61990,6 +62398,67 @@ components:
       type: object
       description: >-
         Request body for updating an API key. When updating `metadata`, a
+        present map replaces the stored map, and an absent or explicit `null`
+        field keeps the stored map.
+      properties:
+        name:
+          $ref: '#/components/schemas/KongPrincipalKeyName'
+        expires_at:
+          $ref: '#/components/schemas/ExpiresAtWritable'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
+    CreateGroupKeyBody:
+      x-terraform-collapse-oneof: true
+      x-terraform-no-default-null: true
+      oneOf:
+        - $ref: '#/components/schemas/CreateGroupKeyBodyImported'
+        - $ref: '#/components/schemas/CreateGroupKeyBodyv1'
+      discriminator:
+        propertyName: type
+        mapping:
+          imported: '#/components/schemas/CreateGroupKeyBodyImported'
+          v1: '#/components/schemas/CreateGroupKeyBodyv1'
+    CreateGroupKeyBodyImported:
+      additionalProperties: false
+      type: object
+      required:
+        - type
+        - secret
+      properties:
+        type:
+          type: string
+          const: imported
+        name:
+          $ref: '#/components/schemas/KongPrincipalKeyName'
+        secret:
+          x-sensitive: true
+          writeOnly: true
+          type: string
+          minLength: 1
+          maxLength: 255
+        expires_at:
+          $ref: '#/components/schemas/ExpiresAtWritable'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+    CreateGroupKeyBodyv1:
+      additionalProperties: false
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          const: v1
+        name:
+          $ref: '#/components/schemas/KongPrincipalKeyName'
+        expires_at:
+          $ref: '#/components/schemas/ExpiresAtWritable'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+    UpdateGroupKeyBody:
+      type: object
+      description: >-
+        Request body for updating a group API key. When updating `metadata`, a
         present map replaces the stored map, and an absent or explicit `null`
         field keeps the stored map.
       properties:
@@ -62333,12 +62802,118 @@ components:
             first created
 
             and cannot be retrieved again later.
+    KongGroupKey:
+      type: object
+      description: >
+        An API key associated with a group. `metadata` is always returned in key
+        responses; it is never required on requests.
+      required:
+        - id
+        - name
+        - created_at
+        - updated_at
+        - expires_at
+        - managed_by
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/KongPrincipalKeyName'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        expires_at:
+          $ref: '#/components/schemas/ExpiresAtNullable'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+    KongGroupKeyWithSecret:
+      type: object
+      description: >
+        An API key associated with a group, returned at creation with its
+        secret. `metadata` is always returned in key responses; it is never
+        required on requests.
+      required:
+        - id
+        - name
+        - secret
+        - created_at
+        - updated_at
+        - expires_at
+        - managed_by
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/KongPrincipalKeyName'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        expires_at:
+          $ref: '#/components/schemas/ExpiresAtNullable'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+        secret:
+          type: string
+          x-sensitive: true
+          description: >
+            The API key secret value. This is only returned when the key is
+            first created
+
+            and cannot be retrieved again later.
     KongPrincipalKeyName:
       type: string
       nullable: true
       description: |
         Human-readable name of the API key. `null` if the key has no name.
       maxLength: 255
+    KongGroupFilterParameters:
+      type: object
+      description: Filters for the groups listing.
+      properties:
+        name:
+          $ref: '#/components/schemas/LegacyStringFieldFilter'
+        description:
+          $ref: '#/components/schemas/LegacyStringFieldFilter'
+        id:
+          $ref: '#/components/schemas/StringFieldEqualsFilter'
+        labels:
+          $ref: '#/components/schemas/StringFieldEqualsFilter'
+        kind:
+          description: 'Filter using **one** of the following operators: `eq`, `oeq`'
+          properties:
+            eq:
+              type: string
+              description: The field exactly matches the provided value.
+            oeq:
+              type: string
+              description: The field matches any of the provided values.
+          type: object
+          additionalProperties: false
+        type:
+          description: 'Filter using **one** of the following operators: `eq`, `oeq`'
+          properties:
+            eq:
+              type: string
+              description: The field exactly matches the provided value.
+            oeq:
+              type: string
+              description: The field matches any of the provided values.
+          type: object
+          additionalProperties: false
+    ListKongGroupKeys:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/CursorMeta'
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/KongGroupKey'
+      required:
+        - meta
+        - data
     DirectoryTTLSecs:
       type: integer
       minimum: 300
@@ -62596,19 +63171,55 @@ components:
         Optional description providing additional context about the principal's
         purpose or role.
       maxLength: 255
+    KongPrincipalKind:
+      type: string
+      description: >
+        Classifies the kind of principal. `principal` is an unclassified
+        principal, `user` is a human
+
+        in the organization, and `agent` is a deployed AI agent.
+
+        A stored type this API does not recognize is reported as `principal`.
+      enum:
+        - principal
+        - user
+        - agent
+      x-speakeasy-unknown-values: allow
     KongPrincipalType:
       type: string
       nullable: true
+      deprecated: true
       description: >
-        Classifies the kind of principal. `agent` is a deployed AI agent,
+        Deprecated: use `kind`. Classifies the kind of principal. `agent` is a
+        deployed AI agent,
 
-        `user` is a human in the organization, and null means not classified.
+        `user` is a human in the organization, and null means not classified
+        (`kind` `principal`).
 
         Immutable after creation: on update or replace, omit it or send the
         current value.
+
+        In a request, `type` and `kind` may both be supplied only if they are
+        identical; otherwise the request is rejected with a 400.
       enum:
         - agent
         - user
+      x-speakeasy-unknown-values: allow
+    KongEntityType:
+      type: string
+      description: >
+        Which collection of endpoints manages the entity: a `principal` is
+        managed under
+
+        `/directories/{directoryId}/principals/{principalId}`, a `group` under
+
+        `/directories/{directoryId}/groups/{groupId}`. This is distinct from
+        `kind`, which classifies the entity.
+
+        A stored type this API does not recognize is reported as `principal`.
+      enum:
+        - principal
+        - group
       x-speakeasy-unknown-values: allow
     KongPrincipal:
       type: object
@@ -62627,6 +63238,7 @@ components:
         - managed_by
         - provisioned_by
         - active
+        - kind
       properties:
         id:
           $ref: '#/components/schemas/UUID'
@@ -62636,6 +63248,8 @@ components:
           $ref: '#/components/schemas/KongPrincipalDescription'
         type:
           $ref: '#/components/schemas/KongPrincipalType'
+        kind:
+          $ref: '#/components/schemas/KongPrincipalKind'
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -62686,6 +63300,7 @@ components:
         - id
         - name
         - type
+        - kind
         - direct
         - provisioned_by
         - team_manager
@@ -62699,6 +63314,8 @@ components:
           example: Engineering
         type:
           $ref: '#/components/schemas/KongGroupType'
+        kind:
+          $ref: '#/components/schemas/KongGroupKind'
         direct:
           type: boolean
           description: >
@@ -62773,13 +63390,13 @@ components:
         A group organizes principals, or other groups, within a directory for
         authorization purposes.
 
-        Plain groups (`group`) accept members of any principal type.
+        Plain groups (`group`) accept members of any principal kind.
 
         Teams (`team`) are nodes of the organization chart whose members are
 
-        principals of type `user` and other `team` groups; they may carry an
+        principals of kind `user` and other `team` groups; they may carry a
 
-        `team_manager` custom identity referencing a principal of type `user`.
+        `team_manager` custom identity referencing a principal of kind `user`.
 
         Projects (`project`) group `user` and `agent` principals; projects
 
@@ -62787,6 +63404,7 @@ components:
       required:
         - id
         - name
+        - kind
         - description
         - metadata
         - labels
@@ -62804,6 +63422,8 @@ components:
           $ref: '#/components/schemas/KongGroupDescription'
         type:
           $ref: '#/components/schemas/KongGroupType'
+        kind:
+          $ref: '#/components/schemas/KongGroupKind'
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -64000,17 +64620,33 @@ components:
     KongGroupType:
       type: string
       nullable: true
+      deprecated: true
+      description: >-
+        Deprecated: use `kind`. The group's kind under its legacy name: `group`,
+        `team` or `project`.
+
+        When omitted or null, the group is a `group`. In a request, `type` and
+        `kind` may both be
+
+        supplied only if they are identical; otherwise the request is rejected
+        with a 400.
+      enum:
+        - group
+        - team
+      x-speakeasy-unknown-values: allow
+    KongGroupKind:
+      type: string
       description: |-
-        Classifies the kind of group. There are three group types: `group`,
+        Classifies the kind of group. There are three group kinds: `group`,
         `team`, and `project`. `group` is the default policy-attachment point
         for access across principals. `team` is a node of the organization
-        chart: its members are principals of type `user` and other `team`
-        groups, and it may carry an `owner` custom identity referencing a
-        principal of type `user`. `project` groups `user` and `agent`
-        principals; projects cannot contain groups or be members of groups.
-        When omitted or null, the group is a `group`.
+        chart: its members are principals of kind `user` and other `team`
+        groups, and it may carry a `team_manager` custom identity referencing
+        a principal of kind `user`. `project` groups `user` and `agent`
+        principals. Groups do not admit groups or projects as members, and
+        projects cannot be members of groups.
 
-        Teams come from the organization import; of the three group types,
+        Teams come from the organization import; of the three group kinds,
         only `group` and `project` are mutable through this API.
       enum:
         - group
@@ -67015,6 +67651,38 @@ components:
           $ref: '#/components/schemas/StringFieldFilter'
         status:
           $ref: '#/components/schemas/StringFieldFilter'
+    ImportApplicationCredentialRequest:
+      title: ImportApplicationCredentialRequest
+      description: >-
+        Request body for importing an existing API key credential into an
+        application.
+      additionalProperties: false
+      type: object
+      required:
+        - key
+      properties:
+        key:
+          type: string
+          writeOnly: true
+          minLength: 32
+          maxLength: 1024
+          pattern: >-
+            ^[^\s\x00-\x1F\x7F-\x9F](?:[^\x00-\x1F\x7F-\x9F]*[^\s\x00-\x1F\x7F-\x9F])?$
+          x-validation-message: must not have leading or trailing whitespace or control characters
+          description: >-
+            The existing API key to import. Konnect does not generate a new key;
+            a hash of the provided value is stored and used for authentication.
+            Keys may not start or end with spaces and may not contain control
+            characters, but interior spaces are allowed.
+        display_name:
+          type: string
+          maxLength: 255
+          description: >-
+            An optional display name for the credential. Developers can rename
+            or delete imported keys later.
+      example:
+        key: example-key-4f8a2c9e1b7d3056af92ce48bd710e5c
+        display_name: My API Key
     CreateApplicationRequest:
       title: CreateApplicationRequest
       additionalProperties: false
@@ -112145,6 +112813,339 @@ components:
 
           **`http_5xx` requires a minimum runtime version of `2.3`**.
         x-speakeasy-unknown-values: allow
+    AIGatewayModelBalancerSessionAffinity:
+      additionalProperties: false
+      type: object
+      x-min-runtime-version: '2.4'
+      properties:
+        ttl:
+          type: integer
+          default: 21600
+          minimum: 1
+          maximum: 2147483646
+          description: The time in seconds that a conversation's preferred target is kept.
+        storage:
+          $ref: '#/components/schemas/AIGatewaySessionAffinityStorage'
+        enabled:
+          type: boolean
+          default: true
+          description: Whether session affinity is enabled.
+      description: >
+        Sends later requests in a conversation to the target that served the
+        earlier turn, if that
+
+        target can still take the request. This improves reuse of the provider's
+        prompt cache.
+
+        Requests are matched by conversation content and provider response IDs,
+        not by a session
+
+        header. Requests with the same conversation content can go to the same
+        target. If the
+
+        preferred target is not available, the balancer algorithm picks the
+        target.
+      example:
+        enabled: true
+        ttl: 21600
+        storage:
+          type: redis
+    AIGatewaySessionAffinityStorage:
+      description: Where session affinity state is stored.
+      oneOf:
+        - $ref: '#/components/schemas/AIGatewaySessionAffinityStorageLocal'
+        - $ref: '#/components/schemas/AIGatewaySessionAffinityStorageRedis'
+      discriminator:
+        propertyName: type
+        mapping:
+          local: '#/components/schemas/AIGatewaySessionAffinityStorageLocal'
+          redis: '#/components/schemas/AIGatewaySessionAffinityStorageRedis'
+    AIGatewaySessionAffinityStorageLocal:
+      title: AIGatewaySessionAffinityStorageLocal
+      type: object
+      additionalProperties: false
+      description: >
+        Stores session affinity state in the memory of each data plane node. A
+        request that
+
+        reaches a different node does not find the earlier target, so the
+        balancer algorithm
+
+        picks the target.
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          const: local
+      example:
+        type: local
+    AIGatewaySessionAffinityStorageRedis:
+      type: object
+      additionalProperties: false
+      description: >
+        Stores session affinity state in Redis, so that all data plane nodes
+        share it.
+
+        Set the inline connection details or reference a Datastore with purpose
+        `session-affinity`.
+
+        The Datastore overrides the inline details and must have type
+        `redis-ee`.
+      properties:
+        cloud_authentication:
+          description: >-
+            Auth related config for connecting to a Cloud Provider's Redis
+            instance.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayRedisAWSAuthentication'
+            - $ref: '#/components/schemas/AIGatewayRedisAzureAuthentication'
+            - $ref: '#/components/schemas/AIGatewayRedisGCPAuthentication'
+          discriminator:
+            propertyName: type
+            mapping:
+              aws: '#/components/schemas/AIGatewayRedisAWSAuthentication'
+              azure: '#/components/schemas/AIGatewayRedisAzureAuthentication'
+              gcp: '#/components/schemas/AIGatewayRedisGCPAuthentication'
+        cluster:
+          type: object
+          description: Cluster configuration for the Redis connection.
+          additionalProperties: false
+          properties:
+            max_redirections:
+              type: integer
+              default: 5
+              minimum: 0
+              maximum: 2147483646
+              description: Maximum retry attempts for redirection.
+            nodes:
+              type: array
+              minItems: 1
+              description: >-
+                Cluster addresses to use for Redis connections when the `redis`
+                strategy is defined. Defining this field implies using a Redis
+                Cluster. The minimum length of the array is 1 element.
+              items:
+                type: object
+                properties:
+                  ip:
+                    type: string
+                    default: 127.0.0.1
+                    description: A string representing a host name, such as example.com.
+                  port:
+                    type: integer
+                    default: 6379
+                    minimum: 0
+                    maximum: 65535
+                    description: >-
+                      An integer representing a port number between 0 and 65535,
+                      inclusive.
+        connect_timeout:
+          type: integer
+          default: 2000
+          minimum: 0
+          maximum: 2147483646
+          description: >-
+            An integer representing a timeout in milliseconds. Must be between 0
+            and 2^31-2.
+        connection_is_proxied:
+          type: boolean
+          default: false
+          description: >-
+            If the connection to Redis is proxied (e.g. Envoy), set it `true`.
+            Set the `host` and `port` to point to the proxy address.
+        database:
+          type: integer
+          default: 0
+          minimum: 0
+          maximum: 2147483646
+          description: >-
+            Database to use for the Redis connection when using the `redis`
+            strategy
+        host:
+          type: string
+          default: 127.0.0.1
+          x-referenceable: true
+          description: >
+            A string representing a host name, such as example.com.
+
+            This field is
+            [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+        keepalive:
+          type: object
+          description: Keepalive configuration for the Redis connection.
+          additionalProperties: false
+          properties:
+            backlog:
+              type: integer
+              minimum: 0
+              maximum: 2147483646
+              description: >-
+                Limits the total number of opened connections for a pool. If the
+                connection pool is full, connection queues above the limit go
+                into the backlog queue. If the backlog queue is full, subsequent
+                connect operations fail and return `nil`. Queued operations
+                (subject to set timeouts) resume once the number of connections
+                in the pool is less than `pool_size`. If latency is high or
+                throughput is low, try increasing this value. Empirically, this
+                value is larger than `pool_size`.
+            pool_size:
+              type: integer
+              default: 256
+              minimum: 1
+              maximum: 2147483646
+              description: >-
+                The size limit for every cosocket connection pool associated
+                with every remote server, per worker process. If neither
+                `pool_size` nor `backlog` is specified, no pool is created. If
+                `pool_size` isn't specified but `backlog` is specified, then the
+                pool uses the default value. Try to increase (e.g. 512) this
+                value if latency is high or throughput is low.
+        password:
+          type: string
+          x-referenceable: true
+          description: >
+            Password to use for Redis connections. If undefined, no AUTH
+            commands are sent to Redis.
+
+            This field is
+            [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+        port:
+          oneOf:
+            - type: integer
+              default: 6379
+              maximum: 65535
+              minimum: 0
+              example: 6379
+            - type: string
+              example: '{vault://hcv/redis/port}'
+          x-referenceable: true
+          x-go-type: types.Referenceable
+          x-go-type-import:
+            path: >-
+              github.com/kong-konnect/koko-private/internal/server/public/openapi/controlplanesconfig/types
+            name: types
+          description: >
+            An integer representing a port number between 0 and 65535,
+            inclusive.
+
+            This field is
+            [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+        read_timeout:
+          type: integer
+          default: 2000
+          minimum: 0
+          maximum: 2147483646
+          description: >-
+            An integer representing a timeout in milliseconds. Must be between 0
+            and 2^31-2.
+        send_timeout:
+          type: integer
+          default: 2000
+          minimum: 0
+          maximum: 2147483646
+          description: >-
+            An integer representing a timeout in milliseconds. Must be between 0
+            and 2^31-2.
+        sentinel:
+          type: object
+          description: Configuration for Redis Sentinel.
+          additionalProperties: false
+          properties:
+            master:
+              type: string
+              description: >-
+                Sentinel master to use for Redis connections. Defining this
+                value implies using Redis Sentinel.
+            nodes:
+              type: array
+              minItems: 1
+              description: >-
+                Sentinel node addresses to use for Redis connections when the
+                `redis` strategy is defined. Defining this field implies using a
+                Redis Sentinel. The minimum length of the array is 1 element.
+              items:
+                type: object
+                properties:
+                  host:
+                    type: string
+                    default: 127.0.0.1
+                    description: A string representing a host name, such as example.com.
+                  port:
+                    type: integer
+                    default: 6379
+                    minimum: 0
+                    maximum: 65535
+                    description: >-
+                      An integer representing a port number between 0 and 65535,
+                      inclusive.
+            password:
+              type: string
+              x-referenceable: true
+              description: >
+                Sentinel password to authenticate with a Redis Sentinel
+                instance. If undefined, no AUTH commands are sent to Redis
+                Sentinels.
+
+                This field is
+                [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+            role:
+              type: string
+              enum:
+                - any
+                - master
+                - slave
+              description: >-
+                Sentinel role to use for Redis connections when the `redis`
+                strategy is defined. Defining this value implies using Redis
+                Sentinel.
+              x-speakeasy-unknown-values: allow
+            username:
+              type: string
+              x-referenceable: true
+              description: >
+                Sentinel username to authenticate with a Redis Sentinel
+                instance. If undefined, ACL authentication won't be performed.
+                This requires Redis v6.2.0+.
+
+                This field is
+                [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+        server_name:
+          type: string
+          x-referenceable: true
+          description: >
+            A string representing an SNI (server name indication) value for TLS.
+
+            This field is
+            [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+        ssl:
+          type: boolean
+          default: true
+          description: If set to true, uses SSL to connect to Redis.
+        ssl_verify:
+          type: boolean
+          default: true
+          description: >-
+            If set to true, verifies the validity of the server SSL certificate.
+            If setting this parameter, also configure
+            `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or
+            server) certificate used by your Redis server. You may also need to
+            configure `lua_ssl_verify_depth` accordingly.
+        username:
+          type: string
+          x-referenceable: true
+          description: >
+            Username to use for Redis connections. If undefined, ACL
+            authentication won't be performed. This requires Redis v6.0.0+. To
+            be compatible with Redis v5.x.y, you can set it to `default`.
+
+            This field is
+            [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+        type:
+          type: string
+          const: redis
+      required:
+        - type
     AIGatewayModelBalancerConsistentHashingConfig:
       additionalProperties: false
       type: object
@@ -112289,6 +113290,8 @@ components:
             `cost` favors the cheapest available target, `quality` favors the
             highest-quality target, and `balanced` weighs both.
           x-speakeasy-unknown-values: allow
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       x-min-runtime-version: '2.5'
       description: >-
         On the first request of a conversation, asks a classifier model what
@@ -112523,6 +113526,8 @@ components:
         algorithm:
           type: string
           const: least-connections
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       required:
         - algorithm
     AIGatewayModelBalancerLowestLatencyConfig:
@@ -112594,6 +113599,8 @@ components:
             - e2e
             - tpot
           x-speakeasy-unknown-values: allow
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       required:
         - algorithm
         - latency_strategy
@@ -112667,6 +113674,8 @@ components:
             - prompt-tokens
             - total-tokens
           x-speakeasy-unknown-values: allow
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       required:
         - algorithm
         - tokens_count_strategy
@@ -112729,6 +113738,8 @@ components:
         algorithm:
           type: string
           const: priority
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       required:
         - algorithm
     AIGatewayModelBalancerRoundRobinConfig:
@@ -112790,6 +113801,8 @@ components:
         algorithm:
           type: string
           const: round-robin
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       required:
         - algorithm
     AIGatewayModelBalancerSemanticConfig:
@@ -112877,6 +113890,8 @@ components:
               $ref: '#/components/schemas/AIGatewayEmbeddingsModelConfig'
         vectordb:
           $ref: '#/components/schemas/AIGatewayModelVectorDBConfig'
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       required:
         - algorithm
         - embeddings
@@ -123919,6 +124934,48 @@ components:
             ${scheme}://${host}:${port}/${path}
           format: uri
           example: https://mcp.internal.kongair.com
+        targets:
+          x-min-runtime-version: '2.4'
+          description: |-
+            List of targets the upstream load balances requests across.
+            Replaces `url`: set exactly one of `url` or `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/AIGatewayUpstreamTarget'
+        balancer:
+          x-min-runtime-version: '2.4'
+          description: >-
+            Load balancing configuration for `targets`. Only valid with
+            `targets`.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
+        protocol:
+          x-min-runtime-version: '2.4'
+          description: >-
+            The protocol used to reach the `targets`. Only valid with `targets`.
+            If unset, the gateway uses `https`.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
+        path:
+          x-min-runtime-version: '2.4'
+          description: >-
+            The path prefix of requests sent to the `targets`. Only valid with
+            `targets`.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          pattern: ^/
+          example: /mcp
         upstream:
           $ref: '#/components/schemas/AIGatewayMCPServerUpstreamConfig'
         certificates:
@@ -127808,17 +128865,6 @@ components:
                   type: string
                   x-encrypted: true
                   x-referenceable: true
-                strategy:
-                  default: 'off'
-                  description: >-
-                    The storage for the shared principal cache. `redis` uses the
-                    Redis connection in `config.redis`. `off` uses only the
-                    cache of each node.
-                  enum:
-                    - 'off'
-                    - redis
-                  type: string
-                  x-speakeasy-unknown-values: allow
               type: object
               x-min-runtime-version: '2.4'
             proof_of_possession_auth_methods_validation:
@@ -131297,17 +132343,6 @@ components:
                   x-encrypted: true
                   x-referenceable: true
                   writeOnly: true
-                strategy:
-                  default: 'off'
-                  description: >-
-                    The storage for the shared principal cache. `redis` uses the
-                    Redis connection in `config.redis`. `off` uses only the
-                    cache of each node.
-                  enum:
-                    - 'off'
-                    - redis
-                  type: string
-                  x-speakeasy-unknown-values: allow
               type: object
               x-min-runtime-version: '2.4'
               additionalProperties: false
@@ -136756,17 +137791,6 @@ components:
                   type: string
                   x-encrypted: true
                   x-referenceable: true
-                strategy:
-                  default: 'off'
-                  description: >-
-                    The storage for the shared principal cache. `redis` uses the
-                    Redis connection in `config.redis`. `off` uses only the
-                    cache of each node.
-                  enum:
-                    - 'off'
-                    - redis
-                  type: string
-                  x-speakeasy-unknown-values: allow
               type: object
               x-min-runtime-version: '2.4'
             proof_of_possession_auth_methods_validation:
@@ -140286,17 +141310,6 @@ components:
                   x-encrypted: true
                   x-referenceable: true
                   writeOnly: true
-                strategy:
-                  default: 'off'
-                  description: >-
-                    The storage for the shared principal cache. `redis` uses the
-                    Redis connection in `config.redis`. `off` uses only the
-                    cache of each node.
-                  enum:
-                    - 'off'
-                    - redis
-                  type: string
-                  x-speakeasy-unknown-values: allow
               type: object
               x-min-runtime-version: '2.4'
               additionalProperties: false
@@ -141725,6 +142738,276 @@ components:
         updated_at:
           $ref: '#/components/schemas/UpdatedAt'
       title: AIGatewayAuthStrategyOpenIDConnectConfig
+    AIGatewaySettingsObservability:
+      title: AIGatewaySettingsObservability
+      type: object
+      x-min-runtime-version: '2.4'
+      additionalProperties: false
+      description: >-
+        Observability for all traffic of the AI Gateway. Traces, access logs and
+        captured payloads
+
+        are sent to Konnect.
+
+
+        **Requires a minimum runtime version of `2.4`**.
+      properties:
+        access_logs:
+          $ref: '#/components/schemas/AIGatewaySettingsObservabilityAccessLogs'
+        payload_capture:
+          $ref: '#/components/schemas/AIGatewaySettingsObservabilityPayloadCapture'
+      nullable: true
+    AIGatewaySettingsObservabilityAccessLogs:
+      title: AIGatewaySettingsObservabilityAccessLogs
+      type: object
+      additionalProperties: false
+      description: Access logs for all traffic of the AI Gateway.
+      properties:
+        enabled:
+          type: boolean
+          description: Whether access logs are recorded.
+          default: false
+          example: true
+    AIGatewaySettingsObservabilityPayloadCapture:
+      title: AIGatewaySettingsObservabilityPayloadCapture
+      type: object
+      additionalProperties: false
+      description: >
+        Payload capture for all traffic of the AI Gateway. It adds to the
+        payload logging of models,
+
+        agents and MCP servers: a payload is captured when the entity that
+        serves the request logs
+
+        payloads, or when payload capture is enabled and the request matches
+        `sampling_rule`.
+      properties:
+        enabled:
+          type: boolean
+          description: Whether request payloads are captured.
+          default: false
+          example: true
+        sampling_rule:
+          type: string
+          description: >
+            A CEL boolean expression evaluated against the request context, with
+            the same variables
+
+            as the `allow_when` and `deny_when` access rules. Only requests that
+            match the expression
+
+            are captured. If omitted, every request is captured.
+          minLength: 1
+          maxLength: 1024
+          example: consumer.username == 'support-bot'
+          x-expression:
+            type: boolean
+    AIGatewaySettingsAccessPolicyEngine:
+      title: AIGatewaySettingsAccessPolicyEngine
+      type: object
+      x-min-runtime-version: '2.4'
+      additionalProperties: false
+      description: >-
+        The access policy engine for all traffic of the AI Gateway. When
+        enabled, the access
+
+        policies of the organization are evaluated on every request of the AI
+        Gateway.
+
+
+        **Requires a minimum runtime version of `2.4`**.
+      properties:
+        enabled:
+          type: boolean
+          description: Whether access policies are evaluated on every request.
+          default: false
+          example: true
+      nullable: true
+    UpdateAIGatewaySettingsRequest:
+      type: object
+      additionalProperties: false
+      description: >
+        Settings that apply to all traffic of an AI Gateway. Settings are
+        grouped into records.
+
+        Each record and each field in a record is optional and has a default
+        value.
+      properties:
+        observability:
+          $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        access_policy_engine:
+          $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
+        labels:
+          $ref: '#/components/schemas/PublicLabels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+    PatchAIGatewaySettingsRequest:
+      type: object
+      additionalProperties: false
+      description: >
+        Settings that apply to all traffic of an AI Gateway. Settings are
+        grouped into records.
+
+        Each record and each field in a record is optional and has a default
+        value.
+      properties:
+        observability:
+          $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        access_policy_engine:
+          $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
+        labels:
+          $ref: '#/components/schemas/PublicLabels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+    AIGatewaySettings:
+      type: object
+      additionalProperties: false
+      description: >
+        Settings that apply to all traffic of an AI Gateway. Settings are
+        grouped into records.
+
+        Each record and each field in a record is optional and has a default
+        value.
+      properties:
+        observability:
+          $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        access_policy_engine:
+          $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
+        labels:
+          $ref: '#/components/schemas/PublicLabels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+    AIGatewayEffectiveSettingsEntry:
+      title: AIGatewayEffectiveSettingsEntry
+      type: object
+      additionalProperties: false
+      description: The effective settings of an AI Gateway.
+      required:
+        - gateway
+        - setting
+      properties:
+        gateway:
+          $ref: '#/components/schemas/AIGatewayEffectiveSettingsGateway'
+        setting:
+          $ref: '#/components/schemas/AIGatewaySettings'
+    AIGatewayEffectiveSettingsGateway:
+      title: AIGatewayEffectiveSettingsGateway
+      type: object
+      additionalProperties: false
+      description: The AI Gateway the settings belong to.
+      required:
+        - id
+        - name
+        - display_name
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/AIGatewayEntityIdentifier'
+        display_name:
+          type: string
+          description: The display name of the AI Gateway.
+          example: Production AI Gateway
+          readOnly: true
+    AIGatewayEffectiveSettingsAggregations:
+      title: AIGatewayEffectiveSettingsAggregations
+      type: object
+      additionalProperties: false
+      description: Counts of AI Gateways by effective setting.
+      required:
+        - total_gateways
+        - settings
+      properties:
+        total_gateways:
+          type: integer
+          minimum: 0
+          description: The number of AI Gateways in the organization.
+          example: 12
+        settings:
+          $ref: '#/components/schemas/AIGatewaySettingsAggregations'
+    AIGatewaySettingsAggregations:
+      title: AIGatewaySettingsAggregations
+      type: object
+      x-min-runtime-version: '2.4'
+      additionalProperties: false
+      description: |-
+        Counts of AI Gateways for each setting, grouped by settings record.
+
+        **Requires a minimum runtime version of `2.4`**.
+      required:
+        - access_policy_engine
+        - observability
+      properties:
+        access_policy_engine:
+          $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngineAggregations'
+        observability:
+          $ref: '#/components/schemas/AIGatewaySettingsObservabilityAggregations'
+    AIGatewaySettingsObservabilityAggregations:
+      title: AIGatewaySettingsObservabilityAggregations
+      type: object
+      x-min-runtime-version: '2.4'
+      additionalProperties: false
+      description: |-
+        Counts of AI Gateways for each observability setting.
+
+        **Requires a minimum runtime version of `2.4`**.
+      required:
+        - access_logs
+        - payload_capture
+      properties:
+        access_logs:
+          $ref: >-
+            #/components/schemas/AIGatewaySettingsObservabilityAccessLogsAggregations
+        payload_capture:
+          $ref: >-
+            #/components/schemas/AIGatewaySettingsObservabilityPayloadCaptureAggregations
+    AIGatewaySettingsAccessPolicyEngineAggregations:
+      title: AIGatewaySettingsAccessPolicyEngineAggregations
+      type: object
+      x-min-runtime-version: '2.4'
+      additionalProperties: false
+      description: |-
+        Counts of AI Gateways for the access policy engine setting.
+
+        **Requires a minimum runtime version of `2.4`**.
+      required:
+        - enabled_count
+      properties:
+        enabled_count:
+          type: integer
+          minimum: 0
+          description: The number of AI Gateways with the access policy engine enabled.
+          example: 4
+    AIGatewaySettingsObservabilityAccessLogsAggregations:
+      title: AIGatewaySettingsObservabilityAccessLogsAggregations
+      type: object
+      additionalProperties: false
+      description: Counts of AI Gateways for the access logs setting.
+      required:
+        - enabled_count
+      properties:
+        enabled_count:
+          type: integer
+          minimum: 0
+          description: The number of AI Gateways with access logs enabled.
+          example: 9
+    AIGatewaySettingsObservabilityPayloadCaptureAggregations:
+      title: AIGatewaySettingsObservabilityPayloadCaptureAggregations
+      type: object
+      additionalProperties: false
+      description: Counts of AI Gateways for the payload capture setting.
+      required:
+        - enabled_count
+      properties:
+        enabled_count:
+          type: integer
+          minimum: 0
+          description: The number of AI Gateways with payload capture enabled.
+          example: 2
     UpdateCostManagementTags:
       type: object
       properties:
@@ -143821,17 +145104,6 @@ components:
               type: string
               x-encrypted: true
               x-referenceable: true
-            strategy:
-              default: 'off'
-              description: >-
-                The storage for the shared principal cache. `redis` uses the
-                Redis connection in `config.redis`. `off` uses only the cache of
-                each node.
-              enum:
-                - 'off'
-                - redis
-              type: string
-              x-speakeasy-unknown-values: allow
           type: object
           x-min-runtime-version: '2.4'
         proof_of_possession_auth_methods_validation:
@@ -162480,6 +163752,20 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/UpdatePrincipalKeyBody'
+    CreateGroupKeyRequest:
+      description: Key to be created
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateGroupKeyBody'
+    UpdateGroupKeyRequest:
+      description: Key to be updated
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpdateGroupKeyBody'
     CreateBasicAuthRequest:
       description: Basic auth credential to be created
       required: true
@@ -163175,6 +164461,13 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/CreatePortalIdpTeamGroupMappingRequest'
+    ImportApplicationCredentialRequest:
+      description: Import an existing API key credential for an application.
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ImportApplicationCredentialRequest'
     CreatePortalCustomDomain:
       description: Create a portal custom domain.
       required: true
@@ -164345,16 +165638,16 @@ x-input-schemas:
     version: 0.11.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.9
+    version: 2.4.10
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
   - title: Konnect Analytics Dashboards
     version: 2.4.0
     path: src/konnect/definitions/analytics-dashboards/v2/openapi.yaml
   - title: Konnect API Catalog
-    version: 3.7.3
+    version: 3.7.4
     path: src/konnect/definitions/api-builder/v3/openapi.yaml
   - title: Konnect Application Auth Strategies
-    version: 2.1.4
+    version: 2.2.0
     path: src/konnect/definitions/application-auth-strategies/v2/openapi.yaml
   - title: Konnect Cloud Gateways
     version: 2.6.0
@@ -164372,7 +165665,7 @@ x-input-schemas:
     version: 3.12.0
     path: src/konnect/definitions/identity/v3/openapi.yaml
   - title: Konnect Kong Identity admin api
-    version: 1.37.0
+    version: 1.38.0
     path: src/konnect/definitions/kong-identity/v2/openapi.yaml
   - title: Konnect Context Mesh
     version: 1.49.0
@@ -164384,10 +165677,10 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Notification Hub
-    version: 1.2.0
+    version: 1.2.1
     path: src/konnect/definitions/notification-hub/v1/openapi.yaml
   - title: Portal Management V3
-    version: 3.21.6
+    version: 3.22.1
     path: src/konnect/definitions/portal-management/v3/openapi.yaml
   - title: Konnect Service Catalog
     version: 1.3.4
