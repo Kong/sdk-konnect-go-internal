@@ -142806,6 +142806,31 @@ components:
           example: consumer.username == 'support-bot'
           x-expression:
             type: boolean
+    AIGatewaySettingsBudgetStatus:
+      title: AIGatewaySettingsBudgetStatus
+      type: object
+      x-min-runtime-version: '2.4'
+      additionalProperties: false
+      description: >-
+        Budget status information for the callers of the AI Gateway. When
+        exposed, a caller can
+
+        use their own credential to read the spend recorded for them and the
+        budgets that apply to
+
+        them. A caller can only read their own information.
+
+
+        **Requires a minimum runtime version of `2.4`**.
+      properties:
+        exposed:
+          type: boolean
+          description: >-
+            Whether callers can read their spend and budgets from the AI
+            Gateway.
+          default: true
+          example: false
+      nullable: true
     AIGatewaySettingsAccessPolicyEngine:
       title: AIGatewaySettingsAccessPolicyEngine
       type: object
@@ -142839,6 +142864,8 @@ components:
       properties:
         observability:
           $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        budget_status:
+          $ref: '#/components/schemas/AIGatewaySettingsBudgetStatus'
         access_policy_engine:
           $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
         labels:
@@ -142857,6 +142884,8 @@ components:
       properties:
         observability:
           $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        budget_status:
+          $ref: '#/components/schemas/AIGatewaySettingsBudgetStatus'
         access_policy_engine:
           $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
         labels:
@@ -142875,6 +142904,8 @@ components:
       properties:
         observability:
           $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        budget_status:
+          $ref: '#/components/schemas/AIGatewaySettingsBudgetStatus'
         access_policy_engine:
           $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
         labels:
@@ -142944,10 +142975,13 @@ components:
         **Requires a minimum runtime version of `2.4`**.
       required:
         - access_policy_engine
+        - budget_status
         - observability
       properties:
         access_policy_engine:
           $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngineAggregations'
+        budget_status:
+          $ref: '#/components/schemas/AIGatewaySettingsBudgetStatusAggregations'
         observability:
           $ref: '#/components/schemas/AIGatewaySettingsObservabilityAggregations'
     AIGatewaySettingsObservabilityAggregations:
@@ -142986,6 +143020,25 @@ components:
           minimum: 0
           description: The number of AI Gateways with the access policy engine enabled.
           example: 4
+    AIGatewaySettingsBudgetStatusAggregations:
+      title: AIGatewaySettingsBudgetStatusAggregations
+      type: object
+      x-min-runtime-version: '2.4'
+      additionalProperties: false
+      description: |-
+        Counts of AI Gateways for the budget status setting.
+
+        **Requires a minimum runtime version of `2.4`**.
+      required:
+        - exposed_count
+      properties:
+        exposed_count:
+          type: integer
+          minimum: 0
+          description: >-
+            The number of AI Gateways that expose budget status to their
+            callers.
+          example: 12
     AIGatewaySettingsObservabilityAccessLogsAggregations:
       title: AIGatewaySettingsObservabilityAccessLogsAggregations
       type: object
