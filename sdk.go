@@ -436,7 +436,7 @@ type SDK struct {
 	UsageEvents *UsageEvents
 	// Budgets set spending limits, or exemptions from them, for parts of the organization's usage. These operations manage budgets and their notification rules, and read balances, firings, and notification events.
 	Budgets *Budgets
-	// Notification channels are the email recipient lists and Slack incoming webhooks that budget alerts go to. These operations manage the channels and send test messages.
+	// Notification channels are the email recipient lists, Slack incoming webhooks, and Konnect webhook channels that budget alerts go to. These operations manage the channels and send test messages.
 	NotificationChannels *NotificationChannels
 	// Exports copy the organization's cost and usage data into files to download. These operations manage one-time exports and export schedules, and download the files.
 	Exports *Exports

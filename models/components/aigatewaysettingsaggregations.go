@@ -10,6 +10,10 @@ type AIGatewaySettingsAggregations struct {
 	//
 	// **Requires a minimum runtime version of `2.4`**.
 	AccessPolicyEngine AIGatewaySettingsAccessPolicyEngineAggregations `json:"access_policy_engine"`
+	// Counts of AI Gateways for the budget status setting.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	BudgetStatus AIGatewaySettingsBudgetStatusAggregations `json:"budget_status"`
 	// Counts of AI Gateways for each observability setting.
 	//
 	// **Requires a minimum runtime version of `2.4`**.
@@ -21,6 +25,13 @@ func (a *AIGatewaySettingsAggregations) GetAccessPolicyEngine() AIGatewaySetting
 		return AIGatewaySettingsAccessPolicyEngineAggregations{}
 	}
 	return a.AccessPolicyEngine
+}
+
+func (a *AIGatewaySettingsAggregations) GetBudgetStatus() AIGatewaySettingsBudgetStatusAggregations {
+	if a == nil {
+		return AIGatewaySettingsBudgetStatusAggregations{}
+	}
+	return a.BudgetStatus
 }
 
 func (a *AIGatewaySettingsAggregations) GetObservability() AIGatewaySettingsObservabilityAggregations {

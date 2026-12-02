@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: be9be6393575be8580835afe992cbfc3
+  docChecksum: c31265417a853dc1757b5d8016d614b8
   docVersion: 3.22.1
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
@@ -352,6 +352,8 @@ trackedFiles:
   docs/models/components/aicostattributionpluginprefixmapping.md: {}
   docs/models/components/aicostbudget.md: {}
   docs/models/components/aicostbudgetbalancefilterparameters.md: {}
+  docs/models/components/aicostbudgetenforcement.md: {}
+  docs/models/components/aicostbudgetenforcementstate.md: {}
   docs/models/components/aicostbudgetreference.md: {}
   docs/models/components/aicostbudgetscopefield.md: {}
   docs/models/components/aicostcurrency.md: {}
@@ -373,6 +375,7 @@ trackedFiles:
   docs/models/components/aicostexportcompression.md: {}
   docs/models/components/aicostexportdataset.md: {}
   docs/models/components/aicostexportfiles.md: {}
+  docs/models/components/aicostexportfocus.md: {}
   docs/models/components/aicostexportformat.md: {}
   docs/models/components/aicostexportinput.md: {}
   docs/models/components/aicostexportinput1.md: {}
@@ -390,12 +393,14 @@ trackedFiles:
   docs/models/components/aicostexportschedule2.md: {}
   docs/models/components/aicostexportschedule2compression.md: {}
   docs/models/components/aicostexportschedule2dataset.md: {}
+  docs/models/components/aicostexportschedule2focus.md: {}
   docs/models/components/aicostexportschedule2format.md: {}
   docs/models/components/aicostexportschedule2schemaversion.md: {}
   docs/models/components/aicostexportschedule2status.md: {}
   docs/models/components/aicostexportschedulecadence.md: {}
   docs/models/components/aicostexportschedulecompression.md: {}
   docs/models/components/aicostexportscheduledataset.md: {}
+  docs/models/components/aicostexportschedulefocus.md: {}
   docs/models/components/aicostexportscheduleformat.md: {}
   docs/models/components/aicostexportscheduleinput.md: {}
   docs/models/components/aicostexportscheduleinput1.md: {}
@@ -422,6 +427,11 @@ trackedFiles:
   docs/models/components/aicostfocusoptionsinputversion.md: {}
   docs/models/components/aicostfocusoptionsversion.md: {}
   docs/models/components/aicostgrouplistfilter.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannel.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannelinput.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannelinputkonnectwebhook.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannelreplaceinput.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannelreplaceinputkonnectwebhook.md: {}
   docs/models/components/aicostlimitbudget.md: {}
   docs/models/components/aicostlimitbudgetinput.md: {}
   docs/models/components/aicostlimitbudgetinputposture.md: {}
@@ -448,7 +458,22 @@ trackedFiles:
   docs/models/components/aicostnotificationdeliverystatusfieldneqfilter.md: {}
   docs/models/components/aicostnotificationdeliverystatusfieldneqfilterneq.md: {}
   docs/models/components/aicostnotificationeventfilterparameters.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverydelivered.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverydeliveredrecipient.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverydeliveredstatus.md: {}
+  docs/models/components/aicostnotificationrecipientdeliveryfailed.md: {}
+  docs/models/components/aicostnotificationrecipientdeliveryfailederror.md: {}
+  docs/models/components/aicostnotificationrecipientdeliveryfailedrecipient.md: {}
+  docs/models/components/aicostnotificationrecipientdeliveryfailedstatus.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverypending.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverypendingstatus.md: {}
   docs/models/components/aicostnotificationrule.md: {}
+  docs/models/components/aicostnotificationruleaction.md: {}
+  docs/models/components/aicostnotificationruleactionchannels.md: {}
+  docs/models/components/aicostnotificationruleactioninput.md: {}
+  docs/models/components/aicostnotificationruleactioninputchannels.md: {}
+  docs/models/components/aicostnotificationruleactioninputteammanager.md: {}
+  docs/models/components/aicostnotificationrulerecipients.md: {}
   docs/models/components/aicostnotificationtestevent.md: {}
   docs/models/components/aicostnotificationtesteventdelivered.md: {}
   docs/models/components/aicostnotificationtesteventdeliveredkind.md: {}
@@ -1143,6 +1168,8 @@ trackedFiles:
   docs/models/components/aigatewaysettingsaccesspolicyengine.md: {}
   docs/models/components/aigatewaysettingsaccesspolicyengineaggregations.md: {}
   docs/models/components/aigatewaysettingsaggregations.md: {}
+  docs/models/components/aigatewaysettingsbudgetstatus.md: {}
+  docs/models/components/aigatewaysettingsbudgetstatusaggregations.md: {}
   docs/models/components/aigatewaysettingsobservability.md: {}
   docs/models/components/aigatewaysettingsobservabilityaccesslogs.md: {}
   docs/models/components/aigatewaysettingsobservabilityaccesslogsaggregations.md: {}
@@ -2101,6 +2128,7 @@ trackedFiles:
   docs/models/components/billinginvoiceline.md: {}
   docs/models/components/billinginvoicelineamountdiscount.md: {}
   docs/models/components/billinginvoicelineamountdiscountexternalreferences.md: {}
+  docs/models/components/billinginvoicelineamountdiscountreason.md: {}
   docs/models/components/billinginvoicelinecreditsapplied.md: {}
   docs/models/components/billinginvoicelineusagediscount.md: {}
   docs/models/components/billinginvoicelineusagediscountexternalreferences.md: {}
@@ -3814,6 +3842,7 @@ trackedFiles:
     id: be92131899b5
     pristine_git_object: 443e40238ba901746fe3833d8bfe4dd97584b1d7
   docs/models/components/flatpricecomponent.md: {}
+  docs/models/components/focus.md: {}
   docs/models/components/forbiddenerrorstatus.md: {}
   docs/models/components/format.md: {}
   docs/models/components/formresponseentry.md: {}
@@ -4356,6 +4385,7 @@ trackedFiles:
   docs/models/components/konnectconfigstorevaultaigatewayvaultconfig.md: {}
   docs/models/components/konnectconfigstorevaultconfig.md: {}
   docs/models/components/konnectcplegacyerrordetail.md: {}
+  docs/models/components/konnectwebhook.md: {}
   docs/models/components/kv.md: {}
   docs/models/components/labelselectorparams.md:
     id: 78d8f824af73
@@ -5229,6 +5259,7 @@ trackedFiles:
   docs/models/components/orgsubscriptioncreatepayload.md: {}
   docs/models/components/orgsubscriptionlistresponse.md: {}
   docs/models/components/orgsubscriptionupdatepayload.md: {}
+  docs/models/components/outrankedby.md: {}
   docs/models/components/overridableconfig.md:
     id: f351fb2cd580
     pristine_git_object: 5a6f6879ca060d604ff55c1c36a2b05e59b928c0
@@ -5805,6 +5836,9 @@ trackedFiles:
     pristine_git_object: 7b6af5a416ce8be77dac6ea25bf5784759154d5f
   docs/models/components/realtimetotals.md: {}
   docs/models/components/reason.md: {}
+  docs/models/components/recipient.md: {}
+  docs/models/components/recipientdeliveries.md: {}
+  docs/models/components/recipients.md: {}
   docs/models/components/recurrence.md: {}
   docs/models/components/recurringperiod.md: {}
   docs/models/components/redirectoncompletion.md: {}
@@ -7025,6 +7059,7 @@ trackedFiles:
   docs/models/components/teamgroupmappingcollection.md:
     id: e865e4dd77e5
     pristine_git_object: 58ff475f764ec9322ed2dc4467ba2192e10e8626
+  docs/models/components/teammanager.md: {}
   docs/models/components/teammapping.md:
     id: 7a4d2db2c7b8
     pristine_git_object: 4645f32fcdd59f1ff11f2bd5e33186275012272e
@@ -7157,6 +7192,7 @@ trackedFiles:
   docs/models/components/unitcosttokentype.md: {}
   docs/models/components/unitcosttype.md: {}
   docs/models/components/unitpricecomponent.md: {}
+  docs/models/components/unreadfields.md: {}
   docs/models/components/updateaddonconfig.md: {}
   docs/models/components/updateaddonrequest.md: {}
   docs/models/components/updateaigatewayagentrequest.md: {}
@@ -11511,6 +11547,8 @@ trackedFiles:
     id: 7177b5f612f0
     pristine_git_object: 6e4c131ef882504e5dfc731054e75cfd03419200
   docs/models/operations/queryparamtype.md: {}
+  docs/models/operations/recipientdeliveries.md: {}
+  docs/models/operations/recipients.md: {}
   docs/models/operations/refreshtokenresponse.md:
     id: 04fab0f7d52e
     pristine_git_object: 495b525ba7ef0d6ca85d935c6521e6165fd5263e
@@ -11642,6 +11680,7 @@ trackedFiles:
   docs/models/operations/sort.md: {}
   docs/models/operations/specversion.md: {}
   docs/models/operations/status.md: {}
+  docs/models/operations/teammanager.md: {}
   docs/models/operations/teamsassignrolerequest.md:
     id: b166a96c1bde
     pristine_git_object: aef6ec67e5f986fa43232440954eb59363d3ce28
@@ -13019,6 +13058,7 @@ trackedFiles:
   models/components/aicostattributionpluginprefixmapping.go: {}
   models/components/aicostbudget.go: {}
   models/components/aicostbudgetbalancefilterparameters.go: {}
+  models/components/aicostbudgetenforcement.go: {}
   models/components/aicostbudgetreference.go: {}
   models/components/aicostbudgetscopefield.go: {}
   models/components/aicostcurrency.go: {}
@@ -13033,6 +13073,9 @@ trackedFiles:
   models/components/aicostfocusoptions.go: {}
   models/components/aicostfocusoptionsinput.go: {}
   models/components/aicostgrouplistfilter.go: {}
+  models/components/aicostkonnectwebhooknotificationchannel.go: {}
+  models/components/aicostkonnectwebhooknotificationchannelinput.go: {}
+  models/components/aicostkonnectwebhooknotificationchannelreplaceinput.go: {}
   models/components/aicostlimitbudget.go: {}
   models/components/aicostlimitbudgetinput.go: {}
   models/components/aicostmapkeyfieldfilter.go: {}
@@ -13048,7 +13091,13 @@ trackedFiles:
   models/components/aicostnotificationdeliverystatusfieldfilter.go: {}
   models/components/aicostnotificationdeliverystatusfieldneqfilter.go: {}
   models/components/aicostnotificationeventfilterparameters.go: {}
+  models/components/aicostnotificationrecipientdeliverydelivered.go: {}
+  models/components/aicostnotificationrecipientdeliveryfailed.go: {}
+  models/components/aicostnotificationrecipientdeliverypending.go: {}
   models/components/aicostnotificationrule.go: {}
+  models/components/aicostnotificationruleaction.go: {}
+  models/components/aicostnotificationruleactioninput.go: {}
+  models/components/aicostnotificationrulerecipients.go: {}
   models/components/aicostnotificationtestevent.go: {}
   models/components/aicostnotificationtesteventdelivered.go: {}
   models/components/aicostnotificationtesteventfailed.go: {}
@@ -13272,6 +13321,8 @@ trackedFiles:
   models/components/aigatewaysettingsaccesspolicyengine.go: {}
   models/components/aigatewaysettingsaccesspolicyengineaggregations.go: {}
   models/components/aigatewaysettingsaggregations.go: {}
+  models/components/aigatewaysettingsbudgetstatus.go: {}
+  models/components/aigatewaysettingsbudgetstatusaggregations.go: {}
   models/components/aigatewaysettingsobservability.go: {}
   models/components/aigatewaysettingsobservabilityaccesslogs.go: {}
   models/components/aigatewaysettingsobservabilityaccesslogsaggregations.go: {}
@@ -43851,7 +43902,7 @@ examples:
           page[size]: 20
       responses:
         "200":
-          application/json: {"data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 41050, "created_by": "ddab8ad0-7c78-4ae9-ae2b-fd0aa34b135f", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}}], "meta": {"page": {"next": "/var", "previous": "/opt/include", "size": 10}}}
+          application/json: {"data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 41050, "created_by": "ddab8ad0-7c78-4ae9-ae2b-fd0aa34b135f", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}, "enforcement": {"state": "blocking", "reason": "scope_not_evaluable", "outranked_by": {"id": "eddab8ad-07c7-48ae-b9e2-bfd0aa34b135"}, "withheld_count": 257389, "unread_fields": []}}], "meta": {"page": {"next": "/var", "previous": "/opt/include", "size": 10}}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -43864,7 +43915,7 @@ examples:
         application/json: {"name": "<value>", "priority": 100, "scope": {"filters": "<value>"}, "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory"}
       responses:
         "201":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 745391, "created_by": "781e388a-1373-40b1-8121-81c403d76066", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 745391, "created_by": "781e388a-1373-40b1-8121-81c403d76066", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}, "enforcement": {"state": "not_enforced", "reason": "scope_not_evaluable", "outranked_by": "<value>", "withheld_count": 487308, "unread_fields": []}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "dependent_fields", "reason": "is a required field", "dependents": ["<value 1>", "<value 2>"], "source": "body"}]}
         "401":
@@ -43878,7 +43929,7 @@ examples:
           budgetId: "bcf6e5b6-0072-497e-b048-c7ef21426f0c"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 192078, "created_by": "7962ebb6-53d0-4f13-b72b-facd913ddbc3", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory", "validity": null}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 192078, "created_by": "7962ebb6-53d0-4f13-b72b-facd913ddbc3", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory", "validity": null, "enforcement": {"state": "blocking", "reason": "rule_limit", "outranked_by": "<value>", "withheld_count": 707854, "unread_fields": []}}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -43894,7 +43945,7 @@ examples:
         application/json: {"name": "<value>", "priority": 100, "scope": {"filters": "<value>"}, "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory"}
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 206179, "created_by": "0ae3f426-eceb-494b-b1a6-10545399db49", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 206179, "created_by": "0ae3f426-eceb-494b-b1a6-10545399db49", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}, "enforcement": {"state": "off", "reason": null, "outranked_by": null, "withheld_count": null, "unread_fields": ["subject_type"]}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "to", "rule": "min_time", "minimum": "2026-10-01T00:00:00Z", "source": "body", "reason": "must be no earlier than 2026-10-01T00:00:00Z"}]}
         "401":
@@ -43953,7 +44004,7 @@ examples:
           budgetId: "96073acc-35ba-4b16-b806-5d6bbefdb11d"
       responses:
         "200":
-          application/json: {"budget": {"id": "6e1d57f8-c4d7-4db6-a549-9fdb894e40e5"}, "thresholds": [], "channels": [], "message": null, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"budget": {"id": "6e1d57f8-c4d7-4db6-a549-9fdb894e40e5"}, "thresholds": [], "channels": [], "recipients": {"subject": false, "team_manager": {"levels": 8498}}, "actions": [], "message": null, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "to", "rule": "min_time", "minimum": "2026-10-01T00:00:00Z", "source": "body", "reason": "must be no earlier than 2026-10-01T00:00:00Z"}]}
         "401":
@@ -43968,10 +44019,10 @@ examples:
         path:
           budgetId: "b6423463-cf85-4ad1-a987-ef1ddbb33771"
       requestBody:
-        application/json: {"thresholds": [{"percent": 690517}], "managed_by": {"owner": "terraform"}}
+        application/json: {"managed_by": {"owner": "terraform"}}
       responses:
         "200":
-          application/json: {"budget": {"id": "136719bb-85b3-42ce-a352-a64ec00872cd"}, "thresholds": [], "channels": [], "message": {"subject": "<value>", "body": "<value>"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"budget": {"id": "136719bb-85b3-42ce-a352-a64ec00872cd"}, "thresholds": [], "channels": [], "recipients": {"subject": false, "team_manager": {"levels": 744483}}, "actions": [], "message": {"subject": "<value>", "body": "<value>"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "max_items", "maximum": 8, "source": "body", "reason": "must not have more than 8 characters"}]}
         "401":
@@ -44034,7 +44085,7 @@ examples:
           eventId: "d9231635-1342-4b3f-9d8d-3954c292bc2e"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "budget": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "team"}, "priority": 473593, "created_by": "16fecfdf-f1ec-438c-8b80-7fda9b5e0f34", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory", "validity": null}, "threshold": {"percent": 553546}, "value": "<value>", "window": {"starts_at": "2025-03-28T21:59:20.603Z", "ends_at": "2025-04-27T19:48:13.287Z"}, "limit": {"value": "<value>", "currency": "USD"}, "consumed": {"value": "<value>", "currency": "USD"}, "fired_at": "2026-09-11T00:52:59.608Z", "deliveries": [], "kind": "threshold"}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "budget": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}, "threshold": {"percent": 553546}, "value": "<value>", "window": {"starts_at": "2025-03-28T21:59:20.603Z", "ends_at": "2025-04-27T19:48:13.287Z"}, "limit": {"value": "<value>", "currency": "USD"}, "consumed": {"value": "<value>", "currency": "USD"}, "fired_at": "2026-09-11T00:52:59.608Z", "deliveries": [], "recipient_deliveries": [{"recipient": "subject", "updated_at": "2022-11-04T20:10:06.927Z", "status": "pending", "error": null, "addresses_published": null, "managers_truncated": null}], "kind": "threshold"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "dependent_fields", "reason": "is a required field", "dependents": ["<value 1>", "<value 2>"], "source": "body"}]}
         "401":
@@ -44128,6 +44179,8 @@ examples:
           application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
         "404":
           application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "max_length", "maximum": 8, "source": "body", "reason": "must not have more than 8 characters"}]}
   list-cost-exports:
     speakeasy-default-list-cost-exports:
       parameters:
@@ -44421,7 +44474,7 @@ examples:
           view: "stored"
       responses:
         "200":
-          application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "to", "rule": "min_time", "minimum": "2026-10-01T00:00:00Z", "source": "body", "reason": "must be no earlier than 2026-10-01T00:00:00Z"}]}
         "401":
@@ -44438,10 +44491,10 @@ examples:
         path:
           gatewayId: "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
       requestBody:
-        application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}}
+        application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}}
       responses:
         "200":
-          application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -44458,10 +44511,10 @@ examples:
         path:
           gatewayId: "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
       requestBody:
-        application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}}
+        application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}}
       responses:
         "200":
-          application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "dependent_fields", "reason": "is a required field", "dependents": ["<value 1>"], "source": "body"}]}
         "401":
@@ -44493,7 +44546,7 @@ examples:
     speakeasy-default-get-ai-gateway-effective-settings-aggregations:
       responses:
         "200":
-          application/json: {"total_gateways": 12, "settings": {"access_policy_engine": {"enabled_count": 4}, "observability": {"access_logs": {"enabled_count": 9}, "payload_capture": {"enabled_count": 2}}}}
+          application/json: {"total_gateways": 12, "settings": {"access_policy_engine": {"enabled_count": 4}, "budget_status": {"exposed_count": 12}, "observability": {"access_logs": {"enabled_count": 9}, "payload_capture": {"enabled_count": 2}}}}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":

@@ -6,12 +6,13 @@ import (
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
 
-// AICostNotificationChannelSummaryType - Whether the channel sends email or posts to Slack.
+// AICostNotificationChannelSummaryType - Whether the channel sends email, posts to Slack, or publishes to Konnect Notification Hub.
 type AICostNotificationChannelSummaryType string
 
 const (
-	AICostNotificationChannelSummaryTypeEmail AICostNotificationChannelSummaryType = "email"
-	AICostNotificationChannelSummaryTypeSlack AICostNotificationChannelSummaryType = "slack"
+	AICostNotificationChannelSummaryTypeEmail          AICostNotificationChannelSummaryType = "email"
+	AICostNotificationChannelSummaryTypeSlack          AICostNotificationChannelSummaryType = "slack"
+	AICostNotificationChannelSummaryTypeKonnectWebhook AICostNotificationChannelSummaryType = "konnect_webhook"
 )
 
 func (e AICostNotificationChannelSummaryType) ToPointer() *AICostNotificationChannelSummaryType {
@@ -23,6 +24,7 @@ func AICostNotificationChannelSummaryTypeValues() []AICostNotificationChannelSum
 	return []AICostNotificationChannelSummaryType{
 		AICostNotificationChannelSummaryTypeEmail,
 		AICostNotificationChannelSummaryTypeSlack,
+		AICostNotificationChannelSummaryTypeKonnectWebhook,
 	}
 }
 
@@ -30,7 +32,7 @@ func AICostNotificationChannelSummaryTypeValues() []AICostNotificationChannelSum
 func (e *AICostNotificationChannelSummaryType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "email", "slack":
+		case "email", "slack", "konnect_webhook":
 			return true
 		}
 	}
@@ -43,7 +45,7 @@ type AICostNotificationChannelSummary struct {
 	ID string `json:"id"`
 	// The channel's human-readable name.
 	Name string `json:"name"`
-	// Whether the channel sends email or posts to Slack.
+	// Whether the channel sends email, posts to Slack, or publishes to Konnect Notification Hub.
 	Type AICostNotificationChannelSummaryType `json:"type"`
 }
 

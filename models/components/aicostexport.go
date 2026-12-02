@@ -135,6 +135,79 @@ func (e *AICostExportSchemaVersion) IsExact() bool {
 	return false
 }
 
+type AICostExportFocusType string
+
+const (
+	AICostExportFocusTypeAICostFocusOptions AICostExportFocusType = "AICostFocusOptions"
+	AICostExportFocusTypeStr                AICostExportFocusType = "str"
+)
+
+// AICostExportFocus - The FOCUS options of the export, with defaults applied.
+//
+// `null` unless `dataset` is `focus`.
+type AICostExportFocus struct {
+	AICostFocusOptions *AICostFocusOptions `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+
+	Type AICostExportFocusType
+}
+
+func CreateAICostExportFocusAICostFocusOptions(aiCostFocusOptions AICostFocusOptions) AICostExportFocus {
+	typ := AICostExportFocusTypeAICostFocusOptions
+
+	return AICostExportFocus{
+		AICostFocusOptions: &aiCostFocusOptions,
+		Type:               typ,
+	}
+}
+
+func CreateAICostExportFocusStr(str string) AICostExportFocus {
+	typ := AICostExportFocusTypeStr
+
+	return AICostExportFocus{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func (u *AICostExportFocus) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AICostExportFocus{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var aiCostFocusOptions AICostFocusOptions = AICostFocusOptions{}
+	if err := utils.UnmarshalJSON(data, &aiCostFocusOptions, "", true, nil); err == nil {
+		u.AICostFocusOptions = &aiCostFocusOptions
+		u.Type = AICostExportFocusTypeAICostFocusOptions
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AICostExportFocusTypeStr
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AICostExportFocus", string(data))
+}
+
+func (u AICostExportFocus) MarshalJSON() ([]byte, error) {
+	if u.AICostFocusOptions != nil {
+		return utils.MarshalJSON(u.AICostFocusOptions, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AICostExportFocus: all fields are null")
+}
+
 // AICostExport2Schedule - The schedule that created the export.
 //
 // `null` for a one-time export, and once the schedule is deleted.
@@ -267,7 +340,7 @@ type AICostExport2 struct {
 	// The FOCUS options of the export, with defaults applied.
 	//
 	// `null` unless `dataset` is `focus`.
-	Focus *AICostFocusOptions `json:"focus"`
+	Focus *AICostExportFocus `json:"focus"`
 	// The start of the range, inclusive, as an RFC 3339 timestamp in UTC. The export holds the events whose `time` is at or after `starts_at`.
 	StartsAt time.Time `json:"starts_at"`
 	// The end of the range, exclusive, as an RFC 3339 timestamp in UTC. The export holds the events whose `time` is before `ends_at`.
@@ -362,7 +435,7 @@ func (a *AICostExport2) GetSchemaVersion() AICostExportSchemaVersion {
 	return a.SchemaVersion
 }
 
-func (a *AICostExport2) GetFocus() *AICostFocusOptions {
+func (a *AICostExport2) GetFocus() *AICostExportFocus {
 	if a == nil {
 		return nil
 	}
@@ -610,6 +683,79 @@ func (e *SchemaVersion) IsExact() bool {
 	return false
 }
 
+type FocusType string
+
+const (
+	FocusTypeAICostFocusOptions FocusType = "AICostFocusOptions"
+	FocusTypeStr                FocusType = "str"
+)
+
+// Focus - The FOCUS options of the export, with defaults applied.
+//
+// `null` unless `dataset` is `focus`.
+type Focus struct {
+	AICostFocusOptions *AICostFocusOptions `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+
+	Type FocusType
+}
+
+func CreateFocusAICostFocusOptions(aiCostFocusOptions AICostFocusOptions) Focus {
+	typ := FocusTypeAICostFocusOptions
+
+	return Focus{
+		AICostFocusOptions: &aiCostFocusOptions,
+		Type:               typ,
+	}
+}
+
+func CreateFocusStr(str string) Focus {
+	typ := FocusTypeStr
+
+	return Focus{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func (u *Focus) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = Focus{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var aiCostFocusOptions AICostFocusOptions = AICostFocusOptions{}
+	if err := utils.UnmarshalJSON(data, &aiCostFocusOptions, "", true, nil); err == nil {
+		u.AICostFocusOptions = &aiCostFocusOptions
+		u.Type = FocusTypeAICostFocusOptions
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = FocusTypeStr
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Focus", string(data))
+}
+
+func (u Focus) MarshalJSON() ([]byte, error) {
+	if u.AICostFocusOptions != nil {
+		return utils.MarshalJSON(u.AICostFocusOptions, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type Focus: all fields are null")
+}
+
 // Schedule - The schedule that created the export.
 //
 // `null` for a one-time export, and once the schedule is deleted.
@@ -739,7 +885,7 @@ type AICostExport1 struct {
 	// The FOCUS options of the export, with defaults applied.
 	//
 	// `null` unless `dataset` is `focus`.
-	Focus *AICostFocusOptions `json:"focus"`
+	Focus *Focus `json:"focus"`
 	// The start of the range, inclusive, as an RFC 3339 timestamp in UTC. The export holds the events whose `time` is at or after `starts_at`.
 	StartsAt time.Time `json:"starts_at"`
 	// The end of the range, exclusive, as an RFC 3339 timestamp in UTC. The export holds the events whose `time` is before `ends_at`.
@@ -834,7 +980,7 @@ func (a *AICostExport1) GetSchemaVersion() SchemaVersion {
 	return a.SchemaVersion
 }
 
-func (a *AICostExport1) GetFocus() *AICostFocusOptions {
+func (a *AICostExport1) GetFocus() *Focus {
 	if a == nil {
 		return nil
 	}

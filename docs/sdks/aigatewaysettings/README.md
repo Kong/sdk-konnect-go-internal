@@ -115,6 +115,9 @@ func main() {
                 SamplingRule: sdkkonnectgo.Pointer("consumer.username == 'support-bot'"),
             },
         },
+        BudgetStatus: &components.AIGatewaySettingsBudgetStatus{
+            Exposed: sdkkonnectgo.Pointer(false),
+        },
         AccessPolicyEngine: &components.AIGatewaySettingsAccessPolicyEngine{
             Enabled: sdkkonnectgo.Pointer(true),
         },
@@ -196,6 +199,9 @@ func main() {
                 Enabled: sdkkonnectgo.Pointer(true),
                 SamplingRule: sdkkonnectgo.Pointer("consumer.username == 'support-bot'"),
             },
+        },
+        BudgetStatus: &components.AIGatewaySettingsBudgetStatus{
+            Exposed: sdkkonnectgo.Pointer(false),
         },
         AccessPolicyEngine: &components.AIGatewaySettingsAccessPolicyEngine{
             Enabled: sdkkonnectgo.Pointer(true),

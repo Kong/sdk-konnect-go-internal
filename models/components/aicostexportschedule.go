@@ -201,6 +201,79 @@ func (e *AICostExportSchedule2SchemaVersion) IsExact() bool {
 	return false
 }
 
+type AICostExportSchedule2FocusType string
+
+const (
+	AICostExportSchedule2FocusTypeAICostFocusOptions AICostExportSchedule2FocusType = "AICostFocusOptions"
+	AICostExportSchedule2FocusTypeStr                AICostExportSchedule2FocusType = "str"
+)
+
+// AICostExportSchedule2Focus - The FOCUS options of each export, with defaults applied.
+//
+// `null` unless `dataset` is `focus`.
+type AICostExportSchedule2Focus struct {
+	AICostFocusOptions *AICostFocusOptions `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+
+	Type AICostExportSchedule2FocusType
+}
+
+func CreateAICostExportSchedule2FocusAICostFocusOptions(aiCostFocusOptions AICostFocusOptions) AICostExportSchedule2Focus {
+	typ := AICostExportSchedule2FocusTypeAICostFocusOptions
+
+	return AICostExportSchedule2Focus{
+		AICostFocusOptions: &aiCostFocusOptions,
+		Type:               typ,
+	}
+}
+
+func CreateAICostExportSchedule2FocusStr(str string) AICostExportSchedule2Focus {
+	typ := AICostExportSchedule2FocusTypeStr
+
+	return AICostExportSchedule2Focus{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func (u *AICostExportSchedule2Focus) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AICostExportSchedule2Focus{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var aiCostFocusOptions AICostFocusOptions = AICostFocusOptions{}
+	if err := utils.UnmarshalJSON(data, &aiCostFocusOptions, "", true, nil); err == nil {
+		u.AICostFocusOptions = &aiCostFocusOptions
+		u.Type = AICostExportSchedule2FocusTypeAICostFocusOptions
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AICostExportSchedule2FocusTypeStr
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AICostExportSchedule2Focus", string(data))
+}
+
+func (u AICostExportSchedule2Focus) MarshalJSON() ([]byte, error) {
+	if u.AICostFocusOptions != nil {
+		return utils.MarshalJSON(u.AICostFocusOptions, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AICostExportSchedule2Focus: all fields are null")
+}
+
 type AICostExportSchedule2 struct {
 	// The file format of each export's data files.
 	Format AICostExportSchedule2Format `json:"format"`
@@ -229,7 +302,7 @@ type AICostExportSchedule2 struct {
 	// The FOCUS options of each export, with defaults applied.
 	//
 	// `null` unless `dataset` is `focus`.
-	Focus *AICostFocusOptions `json:"focus"`
+	Focus *AICostExportSchedule2Focus `json:"focus"`
 	// The filters of each export. `{}` for none.
 	Filters any `json:"filters"`
 	// Key-value metadata on the schedule. The schedule list can filter by label. Each export that the schedule creates copies the labels as they are at that moment.
@@ -320,7 +393,7 @@ func (a *AICostExportSchedule2) GetSchemaVersion() AICostExportSchedule2SchemaVe
 	return a.SchemaVersion
 }
 
-func (a *AICostExportSchedule2) GetFocus() *AICostFocusOptions {
+func (a *AICostExportSchedule2) GetFocus() *AICostExportSchedule2Focus {
 	if a == nil {
 		return nil
 	}
@@ -564,6 +637,79 @@ func (e *AICostExportScheduleSchemaVersion) IsExact() bool {
 	return false
 }
 
+type AICostExportScheduleFocusType string
+
+const (
+	AICostExportScheduleFocusTypeAICostFocusOptions AICostExportScheduleFocusType = "AICostFocusOptions"
+	AICostExportScheduleFocusTypeStr                AICostExportScheduleFocusType = "str"
+)
+
+// AICostExportScheduleFocus - The FOCUS options of each export, with defaults applied.
+//
+// `null` unless `dataset` is `focus`.
+type AICostExportScheduleFocus struct {
+	AICostFocusOptions *AICostFocusOptions `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+
+	Type AICostExportScheduleFocusType
+}
+
+func CreateAICostExportScheduleFocusAICostFocusOptions(aiCostFocusOptions AICostFocusOptions) AICostExportScheduleFocus {
+	typ := AICostExportScheduleFocusTypeAICostFocusOptions
+
+	return AICostExportScheduleFocus{
+		AICostFocusOptions: &aiCostFocusOptions,
+		Type:               typ,
+	}
+}
+
+func CreateAICostExportScheduleFocusStr(str string) AICostExportScheduleFocus {
+	typ := AICostExportScheduleFocusTypeStr
+
+	return AICostExportScheduleFocus{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func (u *AICostExportScheduleFocus) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AICostExportScheduleFocus{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var aiCostFocusOptions AICostFocusOptions = AICostFocusOptions{}
+	if err := utils.UnmarshalJSON(data, &aiCostFocusOptions, "", true, nil); err == nil {
+		u.AICostFocusOptions = &aiCostFocusOptions
+		u.Type = AICostExportScheduleFocusTypeAICostFocusOptions
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AICostExportScheduleFocusTypeStr
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AICostExportScheduleFocus", string(data))
+}
+
+func (u AICostExportScheduleFocus) MarshalJSON() ([]byte, error) {
+	if u.AICostFocusOptions != nil {
+		return utils.MarshalJSON(u.AICostFocusOptions, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AICostExportScheduleFocus: all fields are null")
+}
+
 type AICostExportSchedule1 struct {
 	// The file format of each export's data files.
 	Format AICostExportScheduleFormat `json:"format"`
@@ -592,7 +738,7 @@ type AICostExportSchedule1 struct {
 	// The FOCUS options of each export, with defaults applied.
 	//
 	// `null` unless `dataset` is `focus`.
-	Focus *AICostFocusOptions `json:"focus"`
+	Focus *AICostExportScheduleFocus `json:"focus"`
 	// The filters of each export. `{}` for none.
 	Filters any `json:"filters"`
 	// Key-value metadata on the schedule. The schedule list can filter by label. Each export that the schedule creates copies the labels as they are at that moment.
@@ -683,7 +829,7 @@ func (a *AICostExportSchedule1) GetSchemaVersion() AICostExportScheduleSchemaVer
 	return a.SchemaVersion
 }
 
-func (a *AICostExportSchedule1) GetFocus() *AICostFocusOptions {
+func (a *AICostExportSchedule1) GetFocus() *AICostExportScheduleFocus {
 	if a == nil {
 		return nil
 	}

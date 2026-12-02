@@ -1,6 +1,6 @@
 # AICostNotificationChannelSummaryType
 
-Whether the channel sends email or posts to Slack.
+Whether the channel sends email, posts to Slack, or publishes to Konnect Notification Hub.
 
 ## Example Usage
 
@@ -18,7 +18,8 @@ custom := components.AICostNotificationChannelSummaryType("custom_value")
 
 ## Values
 
-| Name                                        | Value                                       |
-| ------------------------------------------- | ------------------------------------------- |
-| `AICostNotificationChannelSummaryTypeEmail` | email                                       |
-| `AICostNotificationChannelSummaryTypeSlack` | slack                                       |
+| Name                                                 | Value                                                |
+| ---------------------------------------------------- | ---------------------------------------------------- |
+| `AICostNotificationChannelSummaryTypeEmail`          | email                                                |
+| `AICostNotificationChannelSummaryTypeSlack`          | slack                                                |
+| `AICostNotificationChannelSummaryTypeKonnectWebhook` | konnect_webhook                                      |
