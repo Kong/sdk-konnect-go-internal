@@ -130133,6 +130133,7 @@ components:
             upstream_access_token_header:
               default: authorization:bearer
               description: The upstream access token header.
+              nullable: true
               type: string
             upstream_access_token_jwk_header:
               description: The upstream access token JWK header.
@@ -133612,6 +133613,7 @@ components:
             upstream_access_token_header:
               default: authorization:bearer
               description: The upstream access token header.
+              nullable: true
               type: string
             upstream_access_token_jwk_header:
               description: The upstream access token JWK header.
@@ -139059,6 +139061,7 @@ components:
             upstream_access_token_header:
               default: authorization:bearer
               description: The upstream access token header.
+              nullable: true
               type: string
             upstream_access_token_jwk_header:
               description: The upstream access token JWK header.
@@ -142579,6 +142582,7 @@ components:
             upstream_access_token_header:
               default: authorization:bearer
               description: The upstream access token header.
+              nullable: true
               type: string
             upstream_access_token_jwk_header:
               description: The upstream access token JWK header.
@@ -146339,6 +146343,7 @@ components:
         upstream_access_token_header:
           default: authorization:bearer
           description: The upstream access token header.
+          nullable: true
           type: string
         upstream_access_token_jwk_header:
           description: The upstream access token JWK header.
@@ -165638,7 +165643,7 @@ x-input-schemas:
     version: 0.11.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.10
+    version: 2.4.11
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
   - title: Konnect Analytics Dashboards
     version: 2.4.0
