@@ -158349,8 +158349,8 @@ components:
         Defaults to `100` for those algorithms when omitted.
 
 
-        Must be omitted or `null` for the `priority`, `lowest-latency`, and
-        `lowest-usage` routing algorithms, and
+        Must be omitted or `null` for the `priority`, `lowest-latency`,
+        `lowest-usage`, and `intelligent` routing algorithms, and
 
         is `null` for them in responses.
       nullable: true
@@ -158379,6 +158379,7 @@ components:
         - $ref: '#/components/schemas/LeastConnectionsRoutingPolicy'
         - $ref: '#/components/schemas/LowestLatencyRoutingPolicy'
         - $ref: '#/components/schemas/LowestUsageRoutingPolicy'
+        - $ref: '#/components/schemas/IntelligentRoutingPolicy'
       discriminator:
         propertyName: algorithm
         mapping:
@@ -158387,6 +158388,7 @@ components:
           least-connections: '#/components/schemas/LeastConnectionsRoutingPolicy'
           lowest-latency: '#/components/schemas/LowestLatencyRoutingPolicy'
           lowest-usage: '#/components/schemas/LowestUsageRoutingPolicy'
+          intelligent: '#/components/schemas/IntelligentRoutingPolicy'
     RoutingPolicyFailoverCriteria:
       type: array
       description: >
@@ -158611,6 +158613,188 @@ components:
           $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
         session_affinity:
           $ref: '#/components/schemas/RoutingPolicySessionAffinity'
+    IntelligentRoutingPolicy:
+      type: object
+      description: >
+        On the first request of a conversation, asks a classifier model what
+        kind of work it is, then picks a
+
+        member by the cost and quality tradeoff. Later requests in the
+        conversation go to the same member through
+
+        session affinity, which is always on for this algorithm: `ttl` and
+        `storage` can be set, and
+
+        `session_affinity.enabled: false` is rejected. Members have no `weight`
+        or `tier`.
+      additionalProperties: false
+      required:
+        - algorithm
+        - classifier
+      properties:
+        algorithm:
+          type: string
+          description: The load balancing algorithm.
+          enum:
+            - intelligent
+        version:
+          type: string
+          description: The version of the intelligent routing algorithm.
+          enum:
+            - v1
+          default: v1
+        cost_quality_tradeoff:
+          type: string
+          description: >
+            How cost is weighed against quality when picking a member. `cost`
+            favors the cheapest member,
+
+            `quality` the highest-quality member, and `balanced` weighs both.
+          enum:
+            - balanced
+            - cost
+            - quality
+          default: balanced
+          x-speakeasy-unknown-values: allow
+        classifier:
+          $ref: '#/components/schemas/RoutingPolicyIntelligentClassifier'
+        failover_criteria:
+          $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
+        session_affinity:
+          $ref: '#/components/schemas/RoutingPolicySessionAffinity'
+      example:
+        algorithm: intelligent
+        cost_quality_tradeoff: balanced
+        classifier:
+          type: custom
+          url: https://classifier.example.com
+          name: classifier-latest
+          context_window: 32768
+          auth:
+            type: basic
+            headers:
+              - name: Authorization
+                value: '{vault://env/classifier-api-key}'
+    RoutingPolicyIntelligentClassifier:
+      description: >
+        The classifier model asked what kind of work a conversation is,
+        discriminated on `type`. If it doesn't
+
+        answer in time or its answer can't be used, a member is picked for
+        general work.
+      oneOf:
+        - $ref: '#/components/schemas/RoutingPolicyIntelligentCustomClassifier'
+      discriminator:
+        propertyName: type
+        mapping:
+          custom: '#/components/schemas/RoutingPolicyIntelligentCustomClassifier'
+    RoutingPolicyIntelligentCustomClassifier:
+      type: object
+      description: A classifier service set by its address, model name and credentials.
+      additionalProperties: false
+      required:
+        - type
+        - url
+        - name
+        - context_window
+      properties:
+        type:
+          type: string
+          description: The classifier type.
+          enum:
+            - custom
+        url:
+          type: string
+          format: uri
+          description: >-
+            The classifier service's base URL, with no query string, fragment or
+            user info.
+          pattern: ^https?://[^?#@]*$
+          example: https://classifier.example.com
+        format:
+          type: string
+          description: The endpoint path appended to `url`.
+          minLength: 1
+          default: /v1/systemone
+        name:
+          type: string
+          description: The name of the classifier model, sent in each request.
+          minLength: 1
+          example: classifier-latest
+        timeout:
+          type: integer
+          description: How long, in milliseconds, to wait for the classifier's answer.
+          minimum: 100
+          maximum: 60000
+          default: 5000
+        context_window:
+          type: integer
+          description: >
+            The number of tokens the classifier model can read. The request text
+            sent to the classifier is cut to
+
+            fit.
+          minimum: 4096
+          maximum: 1048576
+          example: 32768
+        auth:
+          $ref: '#/components/schemas/RoutingPolicyIntelligentClassifierAuth'
+      example:
+        type: custom
+        url: https://classifier.example.com
+        name: classifier-latest
+        context_window: 32768
+    RoutingPolicyIntelligentClassifierAuth:
+      description: >-
+        The credentials sent to the classifier service with each request,
+        discriminated on `type`.
+      oneOf:
+        - $ref: '#/components/schemas/RoutingPolicyIntelligentClassifierBasicAuth'
+      discriminator:
+        propertyName: type
+        mapping:
+          basic: '#/components/schemas/RoutingPolicyIntelligentClassifierBasicAuth'
+    RoutingPolicyIntelligentClassifierBasicAuth:
+      type: object
+      description: >
+        Sends one header, such as an API key, with each request to the
+        classifier service. The header and its
+
+        value are required, and the value must be a vault reference.
+      additionalProperties: false
+      required:
+        - type
+        - headers
+      properties:
+        type:
+          type: string
+          description: The auth type.
+          enum:
+            - basic
+        headers:
+          type: array
+          description: The header sent with each request.
+          minItems: 1
+          maxItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - name
+              - value
+            properties:
+              name:
+                type: string
+                description: The header name.
+                minLength: 1
+                example: Authorization
+              value:
+                $ref: '#/components/schemas/AiProviderAccountVaultReference'
+      example:
+        type: basic
+        headers:
+          - name: Authorization
+            value: '{vault://env/classifier-api-key}'
     StringAuthConfigFieldSchemaSnapshot:
       type: object
       required:
@@ -168602,7 +168786,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.4.1
+    version: 1.5.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.1
