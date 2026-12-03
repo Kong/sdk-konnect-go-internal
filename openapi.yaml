@@ -158244,12 +158244,15 @@ components:
             headers:
               type: object
               description: >
-                The value of each header, keyed by a header name the model
-                library provider declares for
+                The header's value, keyed by the header name the model library
+                provider declares for
 
-                `key_auth`. Each value is a vault reference to that header's
-                secret.
+                `key_auth`. The value is a vault reference to the header's
+                secret. Exactly one header is
+
+                supported.
               minProperties: 1
+              maxProperties: 1
               additionalProperties:
                 $ref: '#/components/schemas/AiProviderAccountVaultReference'
       example:
@@ -168786,7 +168789,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.5.0
+    version: 1.6.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.1
