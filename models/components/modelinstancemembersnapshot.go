@@ -16,7 +16,7 @@ type ModelInstanceMemberSnapshot struct {
 	// the member's share of traffic for `round-robin` and its relative capacity for `least-connections`.
 	// Defaults to `100` for those algorithms when omitted.
 	//
-	// Must be omitted or `null` for the `priority`, `lowest-latency`, and `lowest-usage` routing algorithms, and
+	// Must be omitted or `null` for the `priority`, `lowest-latency`, `lowest-usage`, and `intelligent` routing algorithms, and
 	// is `null` for them in responses.
 	//
 	Weight *int64 `json:"weight"`

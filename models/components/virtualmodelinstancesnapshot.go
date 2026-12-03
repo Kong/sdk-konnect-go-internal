@@ -49,6 +49,7 @@ const (
 	RoutingPolicyTypeLeastConnections RoutingPolicyType = "least-connections"
 	RoutingPolicyTypeLowestLatency    RoutingPolicyType = "lowest-latency"
 	RoutingPolicyTypeLowestUsage      RoutingPolicyType = "lowest-usage"
+	RoutingPolicyTypeIntelligent      RoutingPolicyType = "intelligent"
 )
 
 // RoutingPolicy - How the virtual model instance picks a member for each request.
@@ -58,6 +59,7 @@ type RoutingPolicy struct {
 	LeastConnectionsRoutingPolicy *LeastConnectionsRoutingPolicy `queryParam:"inline" union:"member"`
 	LowestLatencyRoutingPolicy    *LowestLatencyRoutingPolicy    `queryParam:"inline" union:"member"`
 	LowestUsageRoutingPolicy      *LowestUsageRoutingPolicy      `queryParam:"inline" union:"member"`
+	IntelligentRoutingPolicy      *IntelligentRoutingPolicy      `queryParam:"inline" union:"member"`
 
 	Type RoutingPolicyType
 }
@@ -118,6 +120,18 @@ func CreateRoutingPolicyLowestUsage(lowestUsage LowestUsageRoutingPolicy) Routin
 
 	return RoutingPolicy{
 		LowestUsageRoutingPolicy: &lowestUsage,
+		Type:                     typ,
+	}
+}
+
+func CreateRoutingPolicyIntelligent(intelligent IntelligentRoutingPolicy) RoutingPolicy {
+	typ := RoutingPolicyTypeIntelligent
+
+	typStr := IntelligentRoutingPolicyAlgorithm(typ)
+	intelligent.Algorithm = typStr
+
+	return RoutingPolicy{
+		IntelligentRoutingPolicy: &intelligent,
 		Type:                     typ,
 	}
 }
@@ -186,6 +200,15 @@ func (u *RoutingPolicy) UnmarshalJSON(data []byte) (err error) {
 		u.LowestUsageRoutingPolicy = lowestUsageRoutingPolicy
 		u.Type = RoutingPolicyTypeLowestUsage
 		return nil
+	case "intelligent":
+		intelligentRoutingPolicy := new(IntelligentRoutingPolicy)
+		if err := utils.UnmarshalJSON(data, &intelligentRoutingPolicy, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Algorithm == intelligent) type IntelligentRoutingPolicy within RoutingPolicy: %w", string(data), err)
+		}
+
+		u.IntelligentRoutingPolicy = intelligentRoutingPolicy
+		u.Type = RoutingPolicyTypeIntelligent
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for RoutingPolicy", string(data))
@@ -210,6 +233,10 @@ func (u RoutingPolicy) MarshalJSON() ([]byte, error) {
 
 	if u.LowestUsageRoutingPolicy != nil {
 		return utils.MarshalJSON(u.LowestUsageRoutingPolicy, "", true)
+	}
+
+	if u.IntelligentRoutingPolicy != nil {
+		return utils.MarshalJSON(u.IntelligentRoutingPolicy, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type RoutingPolicy: all fields are null")
@@ -344,4 +371,8 @@ func (v *VirtualModelInstanceSnapshot) GetRoutingPolicyLowestLatency() *LowestLa
 
 func (v *VirtualModelInstanceSnapshot) GetRoutingPolicyLowestUsage() *LowestUsageRoutingPolicy {
 	return v.GetRoutingPolicy().LowestUsageRoutingPolicy
+}
+
+func (v *VirtualModelInstanceSnapshot) GetRoutingPolicyIntelligent() *IntelligentRoutingPolicy {
+	return v.GetRoutingPolicy().IntelligentRoutingPolicy
 }

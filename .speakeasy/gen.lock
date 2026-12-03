@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 8463f56eacae29b96f26e353b2a52267
+  docChecksum: a5ae182fa73291132f62d491cac2a886
   docVersion: 3.22.2
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
@@ -4214,6 +4214,10 @@ trackedFiles:
     pristine_git_object: 8b9934d1cbcb4d236e95e79dd309941d6480b9ec
   docs/models/components/integrations.md: {}
   docs/models/components/integrationviewer.md: {}
+  docs/models/components/intelligentroutingpolicy.md: {}
+  docs/models/components/intelligentroutingpolicyalgorithm.md: {}
+  docs/models/components/intelligentroutingpolicycostqualitytradeoff.md: {}
+  docs/models/components/intelligentroutingpolicyversion.md: {}
   docs/models/components/internalerrorstatus.md: {}
   docs/models/components/internalservererrorstatus.md: {}
   docs/models/components/internalusers.md:
@@ -6695,6 +6699,13 @@ trackedFiles:
     pristine_git_object: 7cc4dd15d223a0c4fcb6b13f42177dbf30a7d25b
   docs/models/components/routingpolicy.md: {}
   docs/models/components/routingpolicyfailovercriteria.md: {}
+  docs/models/components/routingpolicyintelligentclassifier.md: {}
+  docs/models/components/routingpolicyintelligentclassifierauth.md: {}
+  docs/models/components/routingpolicyintelligentclassifierbasicauth.md: {}
+  docs/models/components/routingpolicyintelligentclassifierbasicauthheaders.md: {}
+  docs/models/components/routingpolicyintelligentclassifierbasicauthtype.md: {}
+  docs/models/components/routingpolicyintelligentcustomclassifier.md: {}
+  docs/models/components/routingpolicyintelligentcustomclassifiertype.md: {}
   docs/models/components/routingpolicylatencystrategy.md: {}
   docs/models/components/routingpolicysessionaffinity.md: {}
   docs/models/components/routingpolicysessionaffinitylocalstorage.md: {}
@@ -14962,6 +14973,7 @@ trackedFiles:
   models/components/integrationresourceevent.go:
     id: 68643de2a8c6
     pristine_git_object: 6c7d44df452c877536e76285599d63a76f7fca89
+  models/components/intelligentroutingpolicy.go: {}
   models/components/internalerror.go: {}
   models/components/internalservererror.go: {}
   models/components/internalusers.go:
@@ -15961,6 +15973,10 @@ trackedFiles:
     id: dbd67bd3596c
     pristine_git_object: 1193347ba59d5cc2ec5a34e7167f3567c4e6e46d
   models/components/routingpolicyfailovercriteria.go: {}
+  models/components/routingpolicyintelligentclassifier.go: {}
+  models/components/routingpolicyintelligentclassifierauth.go: {}
+  models/components/routingpolicyintelligentclassifierbasicauth.go: {}
+  models/components/routingpolicyintelligentcustomclassifier.go: {}
   models/components/routingpolicylatencystrategy.go: {}
   models/components/routingpolicysessionaffinity.go: {}
   models/components/routingpolicysessionaffinitylocalstorage.go: {}

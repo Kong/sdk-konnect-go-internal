@@ -35,6 +35,12 @@ routingPolicy := components.CreateRoutingPolicyLowestLatency(components.LowestLa
 routingPolicy := components.CreateRoutingPolicyLowestUsage(components.LowestUsageRoutingPolicy{/* values here */})
 ```
 
+### IntelligentRoutingPolicy
+
+```go
+routingPolicy := components.CreateRoutingPolicyIntelligent(components.IntelligentRoutingPolicy{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -51,5 +57,7 @@ switch routingPolicy.Type {
 		// routingPolicy.LowestLatencyRoutingPolicy is populated
 	case components.RoutingPolicyTypeLowestUsage:
 		// routingPolicy.LowestUsageRoutingPolicy is populated
+	case components.RoutingPolicyTypeIntelligent:
+		// routingPolicy.IntelligentRoutingPolicy is populated
 }
 ```
