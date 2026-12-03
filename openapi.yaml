@@ -762,6 +762,8 @@ tags:
       The attribution plugin turns request headers and identity claims into cost
       tags on an AI Gateway. These operations install, update, and remove it per
       AI Gateway, and list the installations.
+  - name: AI Model Instance Revisions
+    description: Revision of an AI Model Instance
   - description: DP Nodes
     name: DP Nodes
   - description: DP Certificates
@@ -25818,6 +25820,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       tags:
@@ -25943,6 +25947,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       tags:
@@ -26553,6 +26559,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       tags:
@@ -34746,6 +34754,29 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ConflictError'
+  /v1/models/{modelId}/revisions/{revisionId}:
+    parameters:
+      - $ref: '#/components/parameters/ModelInstanceIdPath'
+      - $ref: '#/components/parameters/ModelInstanceRevisionIdPath'
+    get:
+      tags:
+        - AI Model Instance Revisions
+      summary: Get AI Model Instance Revision
+      description: Returns a single model instance revision.
+      operationId: get-ai-model-instance-revision
+      responses:
+        '200':
+          description: Model instance revision details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelInstanceRevision'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /v2/control-planes/{controlPlaneId}/expected-config-hash:
     get:
       summary: Get an Expected Config Hash
@@ -42004,6 +42035,24 @@ components:
       in: query
       schema:
         $ref: '#/components/schemas/SortQuery'
+    ModelInstanceIdPath:
+      name: modelId
+      in: path
+      required: true
+      description: The unique identifier of the model instance.
+      schema:
+        type: string
+        format: uuid
+        example: 9e7a1c2d-3b4f-4a5e-8c6d-7f8091a2b3c4
+    ModelInstanceRevisionIdPath:
+      name: revisionId
+      in: path
+      required: true
+      description: The unique identifier of the model instance revision.
+      schema:
+        type: string
+        format: uuid
+        example: 023b61a8-29d7-4a23-acb7-d2a4fbeb21c6
     DataPlaneCertificateId:
       name: certificateId
       in: path
@@ -112858,7 +112907,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayModelRouteConfig'
+          description: The route of the model.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayModelRouteConfig'
         logging:
           $ref: '#/components/schemas/AIGatewayLoggingConfig'
         response_streaming:
@@ -112909,7 +112960,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayModelRouteConfig'
+          description: The route of the model.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayModelRouteConfig'
         logging:
           $ref: '#/components/schemas/AIGatewayLoggingConfig'
         response_streaming:
@@ -122215,7 +122268,9 @@ components:
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
             route:
-              $ref: '#/components/schemas/AIGatewayRouteConfig'
+              description: The route of the agent.
+              oneOf:
+                - $ref: '#/components/schemas/AIGatewayRouteConfig'
             proxy:
               $ref: '#/components/schemas/AIGatewayProxyConfig'
             max_request_body_size:
@@ -122399,7 +122454,9 @@ components:
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
             route:
-              $ref: '#/components/schemas/AIGatewayRouteConfig'
+              description: The route of the agent.
+              oneOf:
+                - $ref: '#/components/schemas/AIGatewayRouteConfig'
             proxy:
               $ref: '#/components/schemas/AIGatewayProxyConfig'
             max_request_body_size:
@@ -122586,7 +122643,9 @@ components:
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
             route:
-              $ref: '#/components/schemas/AIGatewayRouteConfig'
+              description: The route of the agent.
+              oneOf:
+                - $ref: '#/components/schemas/AIGatewayRouteConfig'
             proxy:
               $ref: '#/components/schemas/AIGatewayProxyConfig'
             max_request_body_size:
@@ -123177,7 +123236,10 @@ components:
             - route
           properties:
             route:
-              $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+              description: The route of the MCP server.
+              oneOf:
+                - &ref_27
+                  $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
             logging:
               type: object
               x-flatten-allOf: true
@@ -123228,7 +123290,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - &ref_26
+                - &ref_28
                   $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
             protocol:
               x-min-runtime-version: '2.4'
@@ -123239,7 +123301,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - &ref_27
+                - &ref_29
                   $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
             path:
               x-min-runtime-version: '2.4'
@@ -123447,7 +123509,10 @@ components:
             - route
           properties:
             route:
-              $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+              description: The route of the MCP server.
+              oneOf:
+                - &ref_26
+                  $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
             logging:
               type: object
               x-flatten-allOf: true
@@ -125252,7 +125317,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - *ref_26
         logging:
           additionalProperties: false
           type: object
@@ -125278,7 +125345,9 @@ components:
       description: Routing, logging, and request body size limits for the MCP Server.
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
         logging:
           additionalProperties: false
           type: object
@@ -125406,7 +125475,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - *ref_27
         logging:
           additionalProperties: false
           type: object
@@ -125457,7 +125528,7 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           allOf:
-            - *ref_26
+            - *ref_28
         protocol:
           x-min-runtime-version: '2.4'
           description: >-
@@ -125467,7 +125538,7 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           allOf:
-            - *ref_27
+            - *ref_29
         path:
           x-min-runtime-version: '2.4'
           description: >-
@@ -125536,7 +125607,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
         logging:
           additionalProperties: false
           type: object
@@ -125775,7 +125848,9 @@ components:
         - tools_cache_ttl_seconds
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
         logging:
           additionalProperties: false
           type: object
@@ -126444,7 +126519,9 @@ components:
             - route
           properties:
             route:
-              $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+              description: The route of the MCP server.
+              oneOf:
+                - *ref_27
             logging:
               additionalProperties: false
               type: object
@@ -126495,7 +126572,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - *ref_26
+                - *ref_28
             protocol:
               x-min-runtime-version: '2.4'
               description: >-
@@ -126505,7 +126582,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - *ref_27
+                - *ref_29
             path:
               x-min-runtime-version: '2.4'
               description: >-
@@ -126720,7 +126797,9 @@ components:
             - route
           properties:
             route:
-              $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+              description: The route of the MCP server.
+              oneOf:
+                - *ref_26
             logging:
               additionalProperties: false
               type: object
@@ -128462,7 +128541,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - &ref_28
+                - &ref_30
                   - sub
               description: >-
                 The claims used to derive a virtual credential, for example to
@@ -131947,7 +132026,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - *ref_28
+                - *ref_30
               description: >-
                 The claims used to derive a virtual credential, for example to
                 be consumed by the rate-limiting plugin, when consumer mapping
@@ -137391,7 +137470,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - *ref_28
+                - *ref_30
               description: >-
                 The claims used to derive a virtual credential, for example to
                 be consumed by the rate-limiting plugin, when consumer mapping
@@ -140916,7 +140995,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - *ref_28
+                - *ref_30
               description: >-
                 The claims used to derive a virtual credential, for example to
                 be consumed by the rate-limiting plugin, when consumer mapping
@@ -144781,7 +144860,7 @@ components:
           type: boolean
         credential_claims:
           default:
-            - *ref_28
+            - *ref_30
           description: >-
             The claims used to derive a virtual credential, for example to be
             consumed by the rate-limiting plugin, when consumer mapping is not
@@ -158107,6 +158186,1483 @@ components:
 
             1 to 10 filters.
       additionalProperties: false
+    AiProviderAccountUpstreamConfig:
+      type: object
+      description: >
+        Values for the upstream config fields the model library provider
+        declares in `upstream.config`, such as a
+
+        region used in the provider's upstream URL. Every required field must be
+        set. A missing required field or
+
+        a field the provider does not declare returns 400. Can be empty.
+      additionalProperties:
+        type: string
+      example:
+        region: us-east-2
+    AiProviderAccountVaultReference:
+      type: string
+      description: >
+        A reference to a secret stored in a vault, in the form
+        `{vault://<backend>/<path>}`.
+
+        The secret is resolved by the AI Gateway at runtime.
+      pattern: ^\{vault://[^{}/]+/[^{}]+\}$
+      example: '{vault://env/baseten-key}'
+    AiProviderAccountAuth:
+      description: >
+        The credentials used to call the provider. `type` must be one of the
+        auth types in the model library
+
+        provider's `auth_config_schemas`, and the fields must match that auth
+        type's schema.
+
+        Secret values must be vault references.
+      oneOf:
+        - $ref: '#/components/schemas/AiProviderAccountKeyAuth'
+        - $ref: '#/components/schemas/AiProviderAccountGenericAuth'
+    AiProviderAccountKeyAuth:
+      type: object
+      description: Key auth credentials.
+      additionalProperties: false
+      required:
+        - type
+        - config
+      properties:
+        type:
+          type: string
+          enum:
+            - key_auth
+          description: The auth type.
+        config:
+          type: object
+          description: The key auth settings.
+          additionalProperties: false
+          required:
+            - headers
+          properties:
+            headers:
+              type: object
+              description: >
+                The value of each header, keyed by a header name the model
+                library provider declares for
+
+                `key_auth`. Each value is a vault reference to that header's
+                secret.
+              minProperties: 1
+              additionalProperties:
+                $ref: '#/components/schemas/AiProviderAccountVaultReference'
+      example:
+        type: key_auth
+        config:
+          headers:
+            x-api-key: '{vault://env/anthropic-key}'
+    AiProviderAccountGenericAuth:
+      type: object
+      description: >
+        Credentials for any auth type other than `key_auth` that the model
+        library provider supports, such as
+
+        `aws_iam`, `azure_entra`, `azure_managed_identity` or
+        `gcp_service_account`. Each key in `config` is a
+
+        field in that auth type's schema. Fields the schema marks as secret must
+        be vault references.
+      additionalProperties: false
+      required:
+        - type
+        - config
+      properties:
+        type:
+          type: string
+          description: >-
+            The auth type, as named in the model library provider's
+            `auth_config_schemas`.
+          example: aws_iam
+        config:
+          type: object
+          description: The value of each auth field, keyed by field name.
+          additionalProperties:
+            $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
+      example:
+        type: aws_iam
+        config:
+          aws_region: us-east-1
+          aws_access_key_id: '{vault://env/aws-access-key-id}'
+          aws_secret_access_key: '{vault://env/aws-secret-access-key}'
+    AiProviderAccountAuthFieldValue:
+      description: The value of an auth field.
+      oneOf:
+        - type: string
+          example: us-east-1
+        - type: number
+          example: 3600
+        - type: boolean
+          example: true
+    ModelInstanceName:
+      type: string
+      description: The machine name of the model instance, unique in the organization.
+      minLength: 1
+      maxLength: 120
+      pattern: ^[0-9a-z.-]+$
+      example: baseten-glm-5-3-flash-eng
+    ModelInstanceDisplayName:
+      type: string
+      description: The display name of the model instance.
+      minLength: 1
+      maxLength: 120
+      example: GLM 5.3 Flash (Baseten, eng)
+    ModelInstanceAliases:
+      type: array
+      description: >
+        Model names callers send in requests that resolve to this instance. At
+        most one until the AI Gateway
+
+        supports multiple aliases per model.
+      maxItems: 1
+      uniqueItems: true
+      items:
+        type: string
+        minLength: 1
+        maxLength: 120
+        pattern: ^[A-Za-z0-9._/:-]+$
+      example:
+        - glm-5.3-flash
+    ModelInstanceMemberIsDefault:
+      type: boolean
+      description: >
+        Whether this member is the default member of the virtual model instance.
+        At most one member can be the
+
+        default.
+      default: false
+      example: false
+    ModelInstanceMemberWeight:
+      type: integer
+      description: >
+        The member's weight, used only by the `round-robin` and
+        `least-connections` routing algorithms. It sets
+
+        the member's share of traffic for `round-robin` and its relative
+        capacity for `least-connections`.
+
+        Defaults to `100` for those algorithms when omitted.
+
+
+        Must be omitted or `null` for the `priority`, `lowest-latency`, and
+        `lowest-usage` routing algorithms, and
+
+        is `null` for them in responses.
+      nullable: true
+      minimum: 1
+      maximum: 65535
+      example: 70
+    ModelInstanceMemberTier:
+      type: integer
+      description: >
+        The member's priority tier, used only by the `priority` routing
+        algorithm. Tier `1` is the highest
+
+        priority. Required for every member when the routing algorithm is
+        `priority`. Must be omitted or `null`
+
+        for every other routing algorithm, and is `null` for them in responses.
+      nullable: true
+      minimum: 1
+      maximum: 65535
+      example: 1
+    RoutingPolicy:
+      description: How a virtual instance picks a member for each request.
+      oneOf:
+        - $ref: '#/components/schemas/PriorityRoutingPolicy'
+        - $ref: '#/components/schemas/RoundRobinRoutingPolicy'
+        - $ref: '#/components/schemas/LeastConnectionsRoutingPolicy'
+        - $ref: '#/components/schemas/LowestLatencyRoutingPolicy'
+        - $ref: '#/components/schemas/LowestUsageRoutingPolicy'
+      discriminator:
+        propertyName: algorithm
+        mapping:
+          priority: '#/components/schemas/PriorityRoutingPolicy'
+          round-robin: '#/components/schemas/RoundRobinRoutingPolicy'
+          least-connections: '#/components/schemas/LeastConnectionsRoutingPolicy'
+          lowest-latency: '#/components/schemas/LowestLatencyRoutingPolicy'
+          lowest-usage: '#/components/schemas/LowestUsageRoutingPolicy'
+    RoutingPolicyFailoverCriteria:
+      type: array
+      description: >
+        Failures that move a request on to the next member. `http_5xx` covers
+        every 5xx response; `http_502` and
+
+        `http_503` cover only those status codes.
+      uniqueItems: true
+      items:
+        type: string
+        enum:
+          - error
+          - timeout
+          - http_429
+          - http_502
+          - http_503
+          - http_5xx
+        x-speakeasy-unknown-values: allow
+      default:
+        - error
+        - timeout
+      example:
+        - error
+        - timeout
+    RoutingPolicySessionAffinity:
+      type: object
+      description: >
+        Sends later requests in a conversation to the member that served the
+        earlier turn, if it can still take
+
+        the request, to improve reuse of the provider's prompt cache.
+      additionalProperties: false
+      properties:
+        enabled:
+          type: boolean
+          description: Whether session affinity is enabled.
+          default: true
+        ttl:
+          type: integer
+          description: How long, in seconds, a conversation's preferred member is kept.
+          default: 21600
+          minimum: 1
+          maximum: 2147483646
+        storage:
+          $ref: '#/components/schemas/RoutingPolicySessionAffinityStorage'
+    RoutingPolicySessionAffinityStorage:
+      description: >-
+        Where session affinity state is kept, discriminated on `type`. Defaults
+        to `local`.
+      oneOf:
+        - $ref: '#/components/schemas/RoutingPolicySessionAffinityLocalStorage'
+        - $ref: '#/components/schemas/RoutingPolicySessionAffinityRedisStorage'
+      discriminator:
+        propertyName: type
+        mapping:
+          local: '#/components/schemas/RoutingPolicySessionAffinityLocalStorage'
+          redis: '#/components/schemas/RoutingPolicySessionAffinityRedisStorage'
+    RoutingPolicySessionAffinityLocalStorage:
+      type: object
+      description: >
+        Each AI Gateway node keeps its own session affinity state, so a request
+        that reaches another node may be
+
+        sent to a different member.
+      additionalProperties: false
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          description: The storage type.
+          enum:
+            - local
+      example:
+        type: local
+    RoutingPolicySessionAffinityRedisStorage:
+      type: object
+      description: >-
+        Every AI Gateway node shares session affinity state through a Redis
+        datastore.
+      additionalProperties: false
+      required:
+        - type
+        - datastore
+      properties:
+        type:
+          type: string
+          description: The storage type.
+          enum:
+            - redis
+        datastore:
+          type: string
+          description: |
+            The name of an AI Gateway datastore with purpose `session-affinity`.
+          pattern: ^[a-z][a-z0-9-]*[a-z0-9]+$
+          minLength: 2
+          maxLength: 255
+          example: session-redis
+      example:
+        type: redis
+        datastore: session-redis
+    RoutingPolicyLatencyStrategy:
+      type: string
+      description: >-
+        The latency measure to compare: `tpot` (time per output token) or `e2e`
+        (end to end).
+      enum:
+        - tpot
+        - e2e
+      default: tpot
+      x-speakeasy-unknown-values: allow
+    RoutingPolicyTokensCountStrategy:
+      type: string
+      description: The usage measure to compare.
+      enum:
+        - total-tokens
+        - prompt-tokens
+        - completion-tokens
+        - cost
+        - llm-accuracy
+      default: total-tokens
+      x-speakeasy-unknown-values: allow
+    PriorityRoutingPolicy:
+      type: object
+      description: >
+        Members with the same `tier` form a priority group, and groups are tried
+        from tier `1` upwards. All
+
+        traffic goes to the highest priority group, shared equally among its
+        members, and falls back to the next
+
+        group only when every member of the group is unavailable. Every member
+        must have a `tier` and no `weight`.
+      additionalProperties: false
+      required:
+        - algorithm
+      properties:
+        algorithm:
+          type: string
+          description: The load balancing algorithm.
+          enum:
+            - priority
+        failover_criteria:
+          $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
+        session_affinity:
+          $ref: '#/components/schemas/RoutingPolicySessionAffinity'
+    RoundRobinRoutingPolicy:
+      type: object
+      description: >
+        Requests are spread across members in turn, in proportion to member
+        `weight`. Members have no `tier`.
+      additionalProperties: false
+      required:
+        - algorithm
+      properties:
+        algorithm:
+          type: string
+          description: The load balancing algorithm.
+          enum:
+            - round-robin
+        failover_criteria:
+          $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
+        session_affinity:
+          $ref: '#/components/schemas/RoutingPolicySessionAffinity'
+    LeastConnectionsRoutingPolicy:
+      type: object
+      description: >
+        Traffic goes to the member with the fewest open connections relative to
+        its member `weight`. Members
+
+        have no `tier`.
+      additionalProperties: false
+      required:
+        - algorithm
+      properties:
+        algorithm:
+          type: string
+          description: The load balancing algorithm.
+          enum:
+            - least-connections
+        failover_criteria:
+          $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
+        session_affinity:
+          $ref: '#/components/schemas/RoutingPolicySessionAffinity'
+    LowestLatencyRoutingPolicy:
+      type: object
+      description: >-
+        Traffic goes to the member with the lowest latency. Members have no
+        `weight` or `tier`.
+      additionalProperties: false
+      required:
+        - algorithm
+      properties:
+        algorithm:
+          type: string
+          description: The load balancing algorithm.
+          enum:
+            - lowest-latency
+        latency_strategy:
+          $ref: '#/components/schemas/RoutingPolicyLatencyStrategy'
+        failover_criteria:
+          $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
+        session_affinity:
+          $ref: '#/components/schemas/RoutingPolicySessionAffinity'
+    LowestUsageRoutingPolicy:
+      type: object
+      description: >-
+        Traffic goes to the member with the lowest usage. Members have no
+        `weight` or `tier`.
+      additionalProperties: false
+      required:
+        - algorithm
+      properties:
+        algorithm:
+          type: string
+          description: The load balancing algorithm.
+          enum:
+            - lowest-usage
+        tokens_count_strategy:
+          $ref: '#/components/schemas/RoutingPolicyTokensCountStrategy'
+        failover_criteria:
+          $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
+        session_affinity:
+          $ref: '#/components/schemas/RoutingPolicySessionAffinity'
+    StringAuthConfigFieldSchemaSnapshot:
+      type: object
+      required:
+        - display_name
+        - description
+        - required
+        - secret
+        - type
+      properties:
+        display_name:
+          type: string
+          description: User friendly name of the configuration field.
+        description:
+          type: string
+          description: Brief description of the configuration field.
+        required:
+          type: boolean
+          description: Denotes whether the config field is a required value.
+        secret:
+          type: boolean
+        type:
+          type: string
+          description: The field type of the config value.
+          enum:
+            - string
+        default:
+          type: string
+          description: The default value for the config field.
+      title: StringAuthConfigFieldSchema
+      description: Defines a string value config field.
+    UpstreamConfigFieldSchemaSnapshot:
+      type: object
+      required:
+        - display_name
+        - description
+        - required
+      properties:
+        display_name:
+          type: string
+          description: User friendly name of the configuration field.
+        description:
+          type: string
+          description: Brief description of the configuration field.
+        required:
+          type: boolean
+          description: Denotes whether the config field is a required value.
+    GenericAuthConfigSchemaSnapshot:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - schema
+      properties:
+        type:
+          type: string
+        schema:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/StringAuthConfigFieldSchemaSnapshot'
+    KeyAuthConfigSchemaSnapshot:
+      type: object
+      description: Auth schema for key auth.
+      additionalProperties: false
+      required:
+        - type
+        - config
+      properties:
+        type:
+          type: string
+          description: The auth type.
+          const: key_auth
+        config:
+          type: object
+          required:
+            - headers
+          properties:
+            headers:
+              type: array
+              items:
+                type: object
+                additionalProperties: false
+                required:
+                  - name
+                  - display_name
+                  - description
+                properties:
+                  name:
+                    type: string
+                  display_name:
+                    type: string
+                  description:
+                    type: string
+                  prefix:
+                    type: string
+    AiProviderAuthConfigSchemaSnapshot:
+      description: |
+        An auth method supported by the provider. `key_auth` uses the key auth
+        schema; any other `type` uses the generic auth schema.
+      oneOf:
+        - $ref: '#/components/schemas/KeyAuthConfigSchemaSnapshot'
+        - $ref: '#/components/schemas/GenericAuthConfigSchemaSnapshot'
+    AiProviderSnapshot:
+      type: object
+      description: An AI Model provider.
+      required:
+        - id
+        - canonical_name
+        - display_name
+        - upstream
+        - auth_config_schemas
+        - verified_at
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique identifier of the AI Model Provider.
+          example: ee8cae16-e9f5-4deb-8725-1f46693c2348
+        canonical_name:
+          type: string
+          description: |
+            The canonical name which uniquely identifies the AI Model Provider.
+          example: anthropic
+        display_name:
+          type: string
+          description: The display name of the AI Model Provider.
+          example: Anthropic
+        upstream:
+          type: object
+          required:
+            - url
+            - config
+          properties:
+            url:
+              type: string
+            config:
+              type: object
+              additionalProperties:
+                $ref: '#/components/schemas/UpstreamConfigFieldSchemaSnapshot'
+        auth_config_schemas:
+          type: array
+          items:
+            $ref: '#/components/schemas/AiProviderAuthConfigSchemaSnapshot'
+        verified_at:
+          description: An ISO-8601 timestamp representation of entity verified at date.
+          allOf:
+            - $ref: '#/components/schemas/UpdatedAt'
+    AiModelSnapshot:
+      type: object
+      description: An AI model from the model library.
+      required:
+        - id
+        - canonical_name
+        - author
+        - display_name
+        - family
+        - weights
+        - reasoning
+        - limit
+        - modalities
+        - release_date
+        - knowledge_cutoff
+        - verified_at
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique identifier of the AI Model.
+          example: 9ae3ef23-afcc-4dd9-9c50-d13bdba73b9d
+        canonical_name:
+          type: string
+          description: |
+            The canonical name which uniquely identifies the AI Model.
+          example: anthropic/claude-opus-5-5
+        author:
+          type: string
+          description: The author of the AI Model.
+          nullable: true
+          example: anthropic
+        display_name:
+          type: string
+          description: The display name of the AI Model.
+          example: Claude Opus 5.5
+        family:
+          type: string
+          nullable: true
+          example: claude-opus
+        weights:
+          type: string
+          description: Indicates type of weights the model uses
+          example: OPEN
+        reasoning:
+          type: boolean
+          description: Supports reasoning / chain-of-thought
+          example: true
+        limit:
+          type: object
+          description: Model limits
+          required:
+            - context
+            - input
+            - output
+          properties:
+            context:
+              type: number
+              nullable: true
+              description: Maximum context window (tokens)
+              example: 1000000
+            input:
+              type: number
+              nullable: true
+              description: Maximum input tokens
+              example: null
+            output:
+              type: number
+              nullable: true
+              description: Maximum output tokens
+              example: 128000
+        modalities:
+          type: object
+          description: Model modalities.
+          required:
+            - input
+            - output
+          properties:
+            input:
+              type: array
+              description: Supported input modalities
+              items:
+                type: string
+              example:
+                - text
+                - image
+                - pdf
+            output:
+              type: array
+              description: Supported output modalities
+              items:
+                type: string
+              example:
+                - text
+        release_date:
+          type: string
+          format: date-time
+          description: First public release date.
+          example: '2026-09-22T00:00:00.000Z'
+        knowledge_cutoff:
+          type: string
+          format: date-time
+          nullable: true
+          description: Knowledge-cutoff date.
+          example: '2026-06-01T00:00:00.000Z'
+        verified_at:
+          description: An ISO-8601 timestamp representation of entity verified at date.
+          allOf:
+            - $ref: '#/components/schemas/UpdatedAt'
+    ProviderModelEndpointsSnapshot:
+      type: object
+      description: Available provider model endpoints.
+      additionalProperties: false
+      required:
+        - path
+        - streaming_available
+      properties:
+        path:
+          type: string
+        streaming_available:
+          type: boolean
+    AiProviderModelSnapshot:
+      type: object
+      description: >-
+        A model offered by a model library provider, with its provider and model
+        resolved.
+      required:
+        - id
+        - provider
+        - model
+        - canonical_name
+        - display_name
+        - limit
+        - modalities
+        - endpoints
+        - verified_at
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique identifier of the AI Provider Model.
+          example: 9e58c42f-399e-4f4f-ba2b-5afa36b20770
+        provider:
+          $ref: '#/components/schemas/AiProviderSnapshot'
+        model:
+          $ref: '#/components/schemas/AiModelSnapshot'
+        canonical_name:
+          type: string
+          description: |
+            The model id that the provider accepts to use the referenced model
+          example: anthropic/Claude-Opus-5-5
+        display_name:
+          type: string
+          description: The display name of the AI Model Provider.
+          example: Anthropic - Claude Opus 5.5
+        limit:
+          type: object
+          description: Model limits
+          required:
+            - context
+            - input
+            - output
+          properties:
+            context:
+              type: number
+              nullable: true
+              description: Maximum context window (tokens)
+              example: 1000000
+            input:
+              type: number
+              nullable: true
+              description: Maximum input tokens
+              example: null
+            output:
+              type: number
+              nullable: true
+              description: Maximum output tokens
+              example: 128000
+        modalities:
+          type: object
+          description: Model modalities.
+          required:
+            - input
+            - output
+          properties:
+            input:
+              type: array
+              description: Supported input modalities
+              items:
+                type: string
+              example:
+                - text
+                - image
+                - pdf
+            output:
+              type: array
+              description: Supported output modalities
+              items:
+                type: string
+              example:
+                - text
+        endpoints:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProviderModelEndpointsSnapshot'
+          example:
+            - path: /chat/completions
+              streaming_available: true
+        verified_at:
+          description: An ISO-8601 timestamp representation of entity verified at date.
+          allOf:
+            - $ref: '#/components/schemas/UpdatedAt'
+    ProviderAccountSnapshot:
+      type: object
+      description: >
+        The provider account as it was when the revision was cut, with its model
+        library provider resolved
+
+        in place of the provider ID.
+      required:
+        - id
+        - name
+        - display_name
+        - labels
+        - auth
+        - upstream_config
+        - provider
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique identifier of the provider account.
+          example: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
+        name:
+          type: string
+          description: The machine name of the provider account.
+          example: anthropic-prod
+        display_name:
+          type: string
+          description: The display name of the provider account.
+          example: Anthropic (Production)
+        labels:
+          $ref: '#/components/schemas/Labels'
+        auth:
+          type: object
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/AiProviderAccountAuth'
+        upstream_config:
+          $ref: '#/components/schemas/AiProviderAccountUpstreamConfig'
+        provider:
+          $ref: '#/components/schemas/AiProviderSnapshot'
+    DirectModelInstanceSnapshot:
+      type: object
+      required:
+        - id
+        - name
+        - display_name
+        - labels
+        - aliases
+        - created_at
+        - updated_at
+        - type
+        - provider_account
+        - provider_model
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique identifier of the model instance.
+        name:
+          $ref: '#/components/schemas/ModelInstanceName'
+        display_name:
+          $ref: '#/components/schemas/ModelInstanceDisplayName'
+        labels:
+          $ref: '#/components/schemas/Labels'
+        aliases:
+          $ref: '#/components/schemas/ModelInstanceAliases'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        type:
+          type: string
+          description: The model instance type.
+          enum:
+            - direct
+        provider_account:
+          $ref: '#/components/schemas/ProviderAccountSnapshot'
+        provider_model:
+          $ref: '#/components/schemas/AiProviderModelSnapshot'
+      description: >
+        A direct model instance as it was when the revision was cut, with its
+        provider account and model
+
+        library provider model resolved in place.
+      example:
+        type: direct
+        id: 9e7a1c2d-3b4f-4a5e-8c6d-7f8091a2b3c4
+        name: claude-sonnet-4-5
+        display_name: Claude Sonnet 4.5 (Production)
+        labels:
+          env: prod
+        aliases:
+          - claude-sonnet-4-5
+        created_at: '2026-10-02T09:30:00.000Z'
+        updated_at: '2026-10-20T14:05:00.000Z'
+        provider_account:
+          id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
+          name: anthropic-prod
+          display_name: Anthropic (Production)
+          labels:
+            env: prod
+          auth:
+            type: key_auth
+            config:
+              headers:
+                x-api-key: '{vault://env/anthropic-key}'
+          upstream_config: {}
+          provider:
+            id: 363d8ddc-d367-40a7-8b89-08a5eebecb36
+            canonical_name: anthropic
+            display_name: Anthropic
+            upstream:
+              url: https://api.anthropic.com:443
+              config: {}
+            auth_config_schemas:
+              - type: key_auth
+                config:
+                  headers:
+                    - name: x-api-key
+                      display_name: API Key
+                      description: The API Key for the provider
+            verified_at: '2026-10-01T00:00:00.000Z'
+        provider_model:
+          id: 2d508e8b-55b4-4f38-8b48-f358e0899c51
+          provider:
+            id: 363d8ddc-d367-40a7-8b89-08a5eebecb36
+            canonical_name: anthropic
+            display_name: Anthropic
+            upstream:
+              url: https://api.anthropic.com:443
+              config: {}
+            auth_config_schemas:
+              - type: key_auth
+                config:
+                  headers:
+                    - name: x-api-key
+                      display_name: API Key
+                      description: The API Key for the provider
+            verified_at: '2026-10-01T00:00:00.000Z'
+          model:
+            id: b1d9a0f4-6c52-4e1c-8a73-0f5d2c9e7a11
+            canonical_name: anthropic/claude-sonnet-4-5
+            author: anthropic
+            display_name: Claude Sonnet 4.5
+            family: claude-sonnet
+            weights: CLOSED
+            reasoning: true
+            limit:
+              context: 200000
+              input: null
+              output: 64000
+            modalities:
+              input:
+                - text
+                - image
+                - pdf
+              output:
+                - text
+            release_date: '2025-09-29T00:00:00.000Z'
+            knowledge_cutoff: '2025-07-01T00:00:00.000Z'
+            verified_at: '2026-10-01T00:00:00.000Z'
+          canonical_name: claude-sonnet-4-5
+          display_name: Anthropic - Claude Sonnet 4.5
+          limit:
+            context: 200000
+            input: null
+            output: 64000
+          modalities:
+            input:
+              - text
+              - image
+              - pdf
+            output:
+              - text
+          endpoints:
+            - path: /v1/messages
+              streaming_available: true
+          verified_at: '2026-10-01T00:00:00.000Z'
+    DirectModelInstanceMemberSnapshot:
+      type: object
+      required:
+        - id
+        - name
+        - display_name
+        - labels
+        - aliases
+        - created_at
+        - updated_at
+        - type
+        - provider_account
+        - provider_model
+        - upstream_url
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique identifier of the model instance.
+        name:
+          $ref: '#/components/schemas/ModelInstanceName'
+        display_name:
+          $ref: '#/components/schemas/ModelInstanceDisplayName'
+        labels:
+          $ref: '#/components/schemas/Labels'
+        aliases:
+          $ref: '#/components/schemas/ModelInstanceAliases'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        type:
+          type: string
+          description: The model instance type.
+          enum:
+            - direct
+        provider_account:
+          $ref: '#/components/schemas/ProviderAccountSnapshot'
+        provider_model:
+          $ref: '#/components/schemas/AiProviderModelSnapshot'
+        upstream_url:
+          $ref: '#/components/schemas/ModelInstanceRevisionUpstreamUrl'
+      description: >
+        A direct model instance resolved as a member of a virtual model
+        instance. It carries its own
+
+        `upstream_url`, since each member of a virtual instance resolves its own
+        upstream.
+      example:
+        type: direct
+        id: 9e7a1c2d-3b4f-4a5e-8c6d-7f8091a2b3c4
+        name: claude-sonnet-4-5
+        display_name: Claude Sonnet 4.5 (Production)
+        labels:
+          env: prod
+        aliases:
+          - claude-sonnet-4-5
+        created_at: '2026-10-02T09:30:00.000Z'
+        updated_at: '2026-10-20T14:05:00.000Z'
+        provider_account:
+          id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
+          name: anthropic-prod
+          display_name: Anthropic (Production)
+          labels:
+            env: prod
+          auth:
+            type: key_auth
+            config:
+              headers:
+                x-api-key: '{vault://env/anthropic-key}'
+          upstream_config: {}
+          provider:
+            id: 363d8ddc-d367-40a7-8b89-08a5eebecb36
+            canonical_name: anthropic
+            display_name: Anthropic
+            upstream:
+              url: https://api.anthropic.com:443
+              config: {}
+            auth_config_schemas:
+              - type: key_auth
+                config:
+                  headers:
+                    - name: x-api-key
+                      display_name: API Key
+                      description: The API Key for the provider
+              - type: key_auth
+                config:
+                  headers:
+                    - name: x-api-key
+                      display_name: API Key
+                      description: The API Key for the provider
+            verified_at: '2026-10-01T00:00:00.000Z'
+        provider_model:
+          id: 2d508e8b-55b4-4f38-8b48-f358e0899c51
+          provider:
+            id: 363d8ddc-d367-40a7-8b89-08a5eebecb36
+            canonical_name: anthropic
+            display_name: Anthropic
+            upstream:
+              url: https://api.anthropic.com:443
+              config: {}
+            auth_config_schemas:
+              - type: key_auth
+                config:
+                  headers:
+                    - name: x-api-key
+                      display_name: API Key
+                      description: The API Key for the provider
+              - type: key_auth
+                config:
+                  headers:
+                    - name: x-api-key
+                      display_name: API Key
+                      description: The API Key for the provider
+            verified_at: '2026-10-01T00:00:00.000Z'
+          model:
+            id: b1d9a0f4-6c52-4e1c-8a73-0f5d2c9e7a11
+            canonical_name: anthropic/claude-sonnet-4-5
+            author: anthropic
+            display_name: Claude Sonnet 4.5
+            family: claude-sonnet
+            weights: CLOSED
+            reasoning: true
+            limit:
+              context: 200000
+              input: null
+              output: 64000
+            modalities:
+              input:
+                - text
+                - image
+                - pdf
+              output:
+                - text
+            release_date: '2025-09-29T00:00:00.000Z'
+            knowledge_cutoff: '2025-07-01T00:00:00.000Z'
+            verified_at: '2026-10-01T00:00:00.000Z'
+          canonical_name: claude-sonnet-4-5
+          display_name: Anthropic - Claude Sonnet 4.5
+          limit:
+            context: 200000
+            input: null
+            output: 64000
+          modalities:
+            input:
+              - text
+              - image
+              - pdf
+            output:
+              - text
+          endpoints:
+            - path: /v1/messages
+              streaming_available: true
+            - path: /v1/messages
+              streaming_available: true
+          verified_at: '2026-10-01T00:00:00.000Z'
+        upstream_url: https://api.anthropic.com:443
+    ModelInstanceMemberSnapshot:
+      type: object
+      description: >-
+        A member of a virtual model instance, pinned to a revision of the member
+        instance.
+      required:
+        - revision_id
+        - description
+        - weight
+        - tier
+        - is_default
+        - model_instance
+      properties:
+        revision_id:
+          type: string
+          format: uuid
+          description: The ID of the pinned revision of the member model instance.
+          example: 3a6f0b52-8c14-4e7d-9b21-5d0e7c4a1f68
+        description:
+          type: string
+          description: What this member is for.
+          nullable: true
+          maxLength: 2048
+          example: Primary, highest quality
+        weight:
+          $ref: '#/components/schemas/ModelInstanceMemberWeight'
+        tier:
+          $ref: '#/components/schemas/ModelInstanceMemberTier'
+        is_default:
+          $ref: '#/components/schemas/ModelInstanceMemberIsDefault'
+        model_instance:
+          $ref: '#/components/schemas/DirectModelInstanceMemberSnapshot'
+    VirtualModelInstanceSnapshot:
+      type: object
+      required:
+        - id
+        - name
+        - display_name
+        - labels
+        - aliases
+        - created_at
+        - updated_at
+        - type
+        - members
+        - routing_policy
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique identifier of the model instance.
+        name:
+          $ref: '#/components/schemas/ModelInstanceName'
+        display_name:
+          $ref: '#/components/schemas/ModelInstanceDisplayName'
+        labels:
+          $ref: '#/components/schemas/Labels'
+        aliases:
+          $ref: '#/components/schemas/ModelInstanceAliases'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        type:
+          type: string
+          description: The model instance type.
+          enum:
+            - virtual
+        members:
+          type: array
+          description: >-
+            The member instances, in order, each resolved from its pinned
+            revision.
+          items:
+            $ref: '#/components/schemas/ModelInstanceMemberSnapshot'
+        routing_policy:
+          type: object
+          description: How the virtual model instance picks a member for each request.
+          allOf:
+            - $ref: '#/components/schemas/RoutingPolicy'
+      description: >
+        A virtual model instance as it was when the revision was cut, with each
+        member resolved from its
+
+        pinned revision.
+      example:
+        type: virtual
+        id: 0c1d2e3f-4a5b-4c6d-8e7f-8091a2b3c4d5
+        name: claude-balanced
+        display_name: Claude (Balanced)
+        labels:
+          env: prod
+        aliases:
+          - claude-balanced
+        created_at: '2026-10-02T09:30:00.000Z'
+        updated_at: '2026-10-20T14:05:00.000Z'
+        members:
+          - revision_id: 3a6f0b52-8c14-4e7d-9b21-5d0e7c4a1f68
+            description: Primary, highest quality
+            weight: 70
+            tier: null
+            is_default: true
+            model_instance:
+              type: direct
+              id: 9e7a1c2d-3b4f-4a5e-8c6d-7f8091a2b3c4
+              name: claude-sonnet-4-5
+              display_name: Claude Sonnet 4.5 (Production)
+              labels:
+                env: prod
+              aliases:
+                - claude-sonnet-4-5
+              created_at: '2026-10-02T09:30:00.000Z'
+              updated_at: '2026-10-20T14:05:00.000Z'
+              provider_account:
+                id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
+                name: anthropic-prod
+                display_name: Anthropic (Production)
+                labels:
+                  env: prod
+                auth:
+                  type: key_auth
+                  config:
+                    headers:
+                      x-api-key: '{vault://env/anthropic-key}'
+                upstream_config: {}
+                provider:
+                  id: 363d8ddc-d367-40a7-8b89-08a5eebecb36
+                  canonical_name: anthropic
+                  display_name: Anthropic
+                  upstream:
+                    url: https://api.anthropic.com:443
+                    config: {}
+                  auth_config_schemas:
+                    - type: key_auth
+                      config:
+                        headers:
+                          - name: x-api-key
+                            display_name: API Key
+                            description: The API Key for the provider
+                  verified_at: '2026-10-01T00:00:00.000Z'
+              provider_model:
+                id: 2d508e8b-55b4-4f38-8b48-f358e0899c51
+                provider:
+                  id: 363d8ddc-d367-40a7-8b89-08a5eebecb36
+                  canonical_name: anthropic
+                  display_name: Anthropic
+                  upstream:
+                    url: https://api.anthropic.com:443
+                    config: {}
+                  auth_config_schemas:
+                    - type: key_auth
+                      config:
+                        headers:
+                          - name: x-api-key
+                            display_name: API Key
+                            description: The API Key for the provider
+                  verified_at: '2026-10-01T00:00:00.000Z'
+                model:
+                  id: b1d9a0f4-6c52-4e1c-8a73-0f5d2c9e7a11
+                  canonical_name: anthropic/claude-sonnet-4-5
+                  author: anthropic
+                  display_name: Claude Sonnet 4.5
+                  family: claude-sonnet
+                  weights: CLOSED
+                  reasoning: true
+                  limit:
+                    context: 200000
+                    input: null
+                    output: 64000
+                  modalities:
+                    input:
+                      - text
+                      - image
+                      - pdf
+                    output:
+                      - text
+                  release_date: '2025-09-29T00:00:00.000Z'
+                  knowledge_cutoff: '2025-07-01T00:00:00.000Z'
+                  verified_at: '2026-10-01T00:00:00.000Z'
+                canonical_name: claude-sonnet-4-5
+                display_name: Anthropic - Claude Sonnet 4.5
+                limit:
+                  context: 200000
+                  input: null
+                  output: 64000
+                modalities:
+                  input:
+                    - text
+                    - image
+                    - pdf
+                  output:
+                    - text
+                endpoints:
+                  - path: /v1/messages
+                    streaming_available: true
+                verified_at: '2026-10-01T00:00:00.000Z'
+              upstream_url: https://api.anthropic.com:443
+          - revision_id: 8d2b4f19-6e03-4a85-b7c1-0f9a3e5d2c47
+            description: Lowest cost
+            weight: 30
+            tier: null
+            is_default: false
+            model_instance:
+              type: direct
+              id: 4b8e2d6a-1c7f-4093-a5e8-3d9b0c6f7a12
+              name: claude-haiku-4-5
+              display_name: Claude Haiku 4.5 (Production)
+              labels:
+                env: prod
+              aliases:
+                - claude-haiku-4-5
+              created_at: '2026-10-02T09:30:00.000Z'
+              updated_at: '2026-10-20T14:05:00.000Z'
+              provider_account:
+                id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
+                name: anthropic-prod
+                display_name: Anthropic (Production)
+                labels:
+                  env: prod
+                auth:
+                  type: key_auth
+                  config:
+                    headers:
+                      x-api-key: '{vault://env/anthropic-key}'
+                upstream_config: {}
+                provider:
+                  id: 363d8ddc-d367-40a7-8b89-08a5eebecb36
+                  canonical_name: anthropic
+                  display_name: Anthropic
+                  upstream:
+                    url: https://api.anthropic.com:443
+                    config: {}
+                  auth_config_schemas:
+                    - type: key_auth
+                      config:
+                        headers:
+                          - name: x-api-key
+                            display_name: API Key
+                            description: The API Key for the provider
+                  verified_at: '2026-10-01T00:00:00.000Z'
+              provider_model:
+                id: e4796b1b-6aab-43a0-8470-fe31a81fd1e7
+                provider:
+                  id: 363d8ddc-d367-40a7-8b89-08a5eebecb36
+                  canonical_name: anthropic
+                  display_name: Anthropic
+                  upstream:
+                    url: https://api.anthropic.com:443
+                    config: {}
+                  auth_config_schemas:
+                    - type: key_auth
+                      config:
+                        headers:
+                          - name: x-api-key
+                            display_name: API Key
+                            description: The API Key for the provider
+                  verified_at: '2026-10-01T00:00:00.000Z'
+                model:
+                  id: d3f1c2b6-8e74-4a3e-8c95-2b7f4e1a9c33
+                  canonical_name: anthropic/claude-haiku-4-5
+                  author: anthropic
+                  display_name: Claude Haiku 4.5
+                  family: claude-haiku
+                  weights: CLOSED
+                  reasoning: true
+                  limit:
+                    context: 200000
+                    input: null
+                    output: 64000
+                  modalities:
+                    input:
+                      - text
+                      - image
+                      - pdf
+                    output:
+                      - text
+                  release_date: '2025-10-15T00:00:00.000Z'
+                  knowledge_cutoff: '2025-02-01T00:00:00.000Z'
+                  verified_at: '2026-10-01T00:00:00.000Z'
+                canonical_name: claude-haiku-4-5
+                display_name: Anthropic - Claude Haiku 4.5
+                limit:
+                  context: 200000
+                  input: null
+                  output: 64000
+                modalities:
+                  input:
+                    - text
+                    - image
+                    - pdf
+                  output:
+                    - text
+                endpoints:
+                  - path: /v1/messages
+                    streaming_available: true
+                verified_at: '2026-10-01T00:00:00.000Z'
+              upstream_url: https://api.anthropic.com:443
+        routing_policy:
+          algorithm: round-robin
+          failover_criteria:
+            - error
+            - timeout
+            - http_429
+    ModelInstanceSnapshot:
+      description: >
+        The model instance as it was when the revision was cut, with its model
+        library entities resolved in place.
+      oneOf:
+        - $ref: '#/components/schemas/DirectModelInstanceSnapshot'
+        - $ref: '#/components/schemas/VirtualModelInstanceSnapshot'
+      discriminator:
+        propertyName: type
+        mapping:
+          direct: '#/components/schemas/DirectModelInstanceSnapshot'
+          virtual: '#/components/schemas/VirtualModelInstanceSnapshot'
+    ModelInstanceRevisionUpstreamUrl:
+      type: string
+      description: >
+        The upstream URL the instance calls, derived from the provider's
+        upstream URL with the provider
+
+        account's upstream config filled into any templated variables.
+      example: https://api.anthropic.com:443
+    ModelInstanceRevision:
+      type: object
+      description: >
+        A point-in-time snapshot of a model instance and the model library
+        entities it resolves to, taken when
+
+        the revision is cut. It keeps the shape of the model instance, with its
+        provider account, provider and
+
+        model nested in place rather than referenced by ID.
+      required:
+        - id
+        - model_instance
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique identifier of the revision.
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        model_instance:
+          $ref: '#/components/schemas/ModelInstanceSnapshot'
+        upstream_url:
+          description: >
+            The fully resolved upstream URL of a direct model instance: the
+            model library provider's upstream URL
+
+            with the provider account's upstream config filled into its
+            templated variables. Not set for a virtual
+
+            model instance, where each member carries its own `upstream_url`.
+          allOf:
+            - $ref: '#/components/schemas/ModelInstanceRevisionUpstreamUrl'
     DataPlaneClientCertificate:
       x-speakeasy-entity: GatewayDataPlaneClientCertificate
       type: object
@@ -167045,6 +168601,9 @@ x-input-schemas:
   - title: Konnect Metering & Billing
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
+  - title: Konnect Model Instances
+    version: 1.4.1
+    path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.1
     path: src/konnect/definitions/notification-hub/v1/openapi.yaml

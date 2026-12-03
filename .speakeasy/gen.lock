@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 39612016ce619121bf8ffbd8eb45314f
+  docChecksum: 1f70bd82c39ff3ec5f302bb97747c1e4
   docVersion: 3.22.2
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
@@ -516,6 +516,7 @@ trackedFiles:
   docs/models/components/aigatewayagentconfig.md: {}
   docs/models/components/aigatewayagentlogging.md: {}
   docs/models/components/aigatewayagentprotocol.md: {}
+  docs/models/components/aigatewayagentroute.md: {}
   docs/models/components/aigatewayagenttype.md: {}
   docs/models/components/aigatewayallowacl.md: {}
   docs/models/components/aigatewayallowwhenacl.md: {}
@@ -866,6 +867,8 @@ trackedFiles:
   docs/models/components/aigatewaymcpserverconversionlistenerresponsecache.md: {}
   docs/models/components/aigatewaymcpserverconversionlistenerresponselogging.md: {}
   docs/models/components/aigatewaymcpserverconversionlistenerresponseprotocol.md: {}
+  docs/models/components/aigatewaymcpserverconversionlistenerresponseroute.md: {}
+  docs/models/components/aigatewaymcpserverconversionlistenerroute.md: {}
   docs/models/components/aigatewaymcpserverconversiononly.md: {}
   docs/models/components/aigatewaymcpserverconversiononlyresponse.md: {}
   docs/models/components/aigatewaymcpserverkonglistenerconfig.md: {}
@@ -882,6 +885,8 @@ trackedFiles:
   docs/models/components/aigatewaymcpserverlistenerresponseallowedversions.md: {}
   docs/models/components/aigatewaymcpserverlistenerresponsecache.md: {}
   docs/models/components/aigatewaymcpserverlistenerresponselogging.md: {}
+  docs/models/components/aigatewaymcpserverlistenerresponseroute.md: {}
+  docs/models/components/aigatewaymcpserverlistenerroute.md: {}
   docs/models/components/aigatewaymcpserverpassthroughlistener.md: {}
   docs/models/components/aigatewaymcpserverpassthroughlistenerresponse.md: {}
   docs/models/components/aigatewaymcpserverprotectedresourcemetadata.md: {}
@@ -903,6 +908,7 @@ trackedFiles:
   docs/models/components/aigatewaymcpserverupstreamserverconfiglogging.md: {}
   docs/models/components/aigatewaymcpserverupstreamserverconfigoutput.md: {}
   docs/models/components/aigatewaymcpserverupstreamserverconfigprotocol.md: {}
+  docs/models/components/aigatewaymcpserverupstreamserverconfigroute.md: {}
   docs/models/components/aigatewaymcpserverupstreamserverresponse.md: {}
   docs/models/components/aigatewaymcpserverupstreamserverserverconfig.md: {}
   docs/models/components/aigatewaymcpserverupstreamserverserverconfigclient.md: {}
@@ -920,6 +926,7 @@ trackedFiles:
   docs/models/components/aigatewaymcpserverwithupstreamconfiglogging.md: {}
   docs/models/components/aigatewaymcpserverwithupstreamconfigoutput.md: {}
   docs/models/components/aigatewaymcpserverwithupstreamconfigprotocol.md: {}
+  docs/models/components/aigatewaymcpserverwithupstreamconfigroute.md: {}
   docs/models/components/aigatewaymcpserverwithupstreamconfigserver.md: {}
   docs/models/components/aigatewaymcpserverwithupstreamconfigsession.md: {}
   docs/models/components/aigatewaymcpserverwithupstreamconfigsessionoutput.md: {}
@@ -927,6 +934,7 @@ trackedFiles:
   docs/models/components/aigatewaymcpserverwithupstreamnoproxyconfignoserverconfig.md: {}
   docs/models/components/aigatewaymcpserverwithupstreamnoproxyconfignoserverconfigoutput.md: {}
   docs/models/components/aigatewaymcpserverwithupstreamnoproxyconfignoserverconfigprotocol.md: {}
+  docs/models/components/aigatewaymcpserverwithupstreamnoproxyconfignoserverconfigroute.md: {}
   docs/models/components/aigatewaymcptoolaccess.md: {}
   docs/models/components/aigatewaymcptoolannotations.md: {}
   docs/models/components/aigatewaymcptoolparameter.md: {}
@@ -942,6 +950,7 @@ trackedFiles:
   docs/models/components/aigatewaymodelapicapabilities.md: {}
   docs/models/components/aigatewaymodelapiconfig.md: {}
   docs/models/components/aigatewaymodelapiconfigoutput.md: {}
+  docs/models/components/aigatewaymodelapiconfigroute.md: {}
   docs/models/components/aigatewaymodelbalancerconfig.md: {}
   docs/models/components/aigatewaymodelbalancerconfigoutput.md: {}
   docs/models/components/aigatewaymodelbalancerconsistenthashingconfig.md: {}
@@ -981,6 +990,7 @@ trackedFiles:
   docs/models/components/aigatewaymodelmodelconfigmodel.md: {}
   docs/models/components/aigatewaymodelmodelconfigoutput.md: {}
   docs/models/components/aigatewaymodelmodelconfigresponsestreaming.md: {}
+  docs/models/components/aigatewaymodelmodelconfigroute.md: {}
   docs/models/components/aigatewaymodelprovider.md: {}
   docs/models/components/aigatewaymodelprovideraigatewaymodelprovideranthropic.md: {}
   docs/models/components/aigatewaymodelprovideraigatewaymodelproviderazure.md: {}
@@ -2749,6 +2759,7 @@ trackedFiles:
   docs/models/components/createaigatewayagentrequestconfig.md: {}
   docs/models/components/createaigatewayagentrequestlogging.md: {}
   docs/models/components/createaigatewayagentrequestprotocol.md: {}
+  docs/models/components/createaigatewayagentrequestroute.md: {}
   docs/models/components/createaigatewayagentrequesttype.md: {}
   docs/models/components/createaigatewayauthstrategyrequest.md: {}
   docs/models/components/createaigatewaycacertificaterequest.md: {}
@@ -7198,6 +7209,7 @@ trackedFiles:
   docs/models/components/updateaigatewayagentrequestconfig.md: {}
   docs/models/components/updateaigatewayagentrequestlogging.md: {}
   docs/models/components/updateaigatewayagentrequestprotocol.md: {}
+  docs/models/components/updateaigatewayagentrequestroute.md: {}
   docs/models/components/updateaigatewayagentrequesttype.md: {}
   docs/models/components/updateaigatewayauthstrategyrequest.md: {}
   docs/models/components/updateaigatewaycacertificaterequest.md: {}
@@ -32108,6 +32120,8 @@ examples:
           application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
         "429":
           application/problem+json: {"status": 429, "title": "Too Many Requests", "type": "https://httpstatuses.com/429", "instance": "kong:trace:1234567890", "detail": "Too Many Requests"}
+        "409":
+          application/problem+json: {"status": 409, "title": "Conflict", "type": "https://httpstatuses.com/409", "instance": "kong:trace:1234567890", "detail": "Conflict"}
   delete-ai-gateway-model:
     speakeasy-default-delete-ai-gateway-model:
       parameters:
@@ -32205,6 +32219,8 @@ examples:
           application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
         "429":
           application/problem+json: {"status": 429, "title": "Too Many Requests", "type": "https://httpstatuses.com/429", "instance": "kong:trace:1234567890", "detail": "Too Many Requests"}
+        "409":
+          application/problem+json: {"status": 409, "title": "Conflict", "type": "https://httpstatuses.com/409", "instance": "kong:trace:1234567890", "detail": "Conflict"}
   delete-ai-gateway-agent:
     speakeasy-default-delete-ai-gateway-agent:
       parameters:
@@ -32625,6 +32641,8 @@ examples:
           application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
         "429":
           application/problem+json: {"status": 429, "title": "Too Many Requests", "type": "https://httpstatuses.com/429", "instance": "kong:trace:1234567890", "detail": "Too Many Requests"}
+        "409":
+          application/problem+json: {"status": 409, "title": "Conflict", "type": "https://httpstatuses.com/409", "instance": "kong:trace:1234567890", "detail": "Conflict"}
   delete-ai-gateway-mcp-server:
     speakeasy-default-delete-ai-gateway-mcp-server:
       parameters:

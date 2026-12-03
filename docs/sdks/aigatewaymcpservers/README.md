@@ -104,18 +104,20 @@ func main() {
     res, err := s.AIGatewayMCPServers.CreateAiGatewayMcpServer(ctx, "bf138ba2-c9b1-4229-b268-04d9d8a6410b", components.CreateCreateAIGatewayMCPServerRequestUpstreamServer(
         components.AIGatewayMCPServerUpstreamServer{
             Config: components.AIGatewayMCPServerUpstreamServerConfig{
-                Route: components.CreateAIGatewayMCPServerRouteWithMatcherAIGatewayMCPServerRouteWithMatcher1(
-                    components.AIGatewayMCPServerRouteWithMatcher1{
-                        Hosts: []string{
-                            "foo.example.com",
-                        },
-                        Headers: map[string]any{
-                            "version": []any{
-                                "v1",
-                                "v2",
+                Route: components.CreateAIGatewayMCPServerUpstreamServerConfigRouteAIGatewayMCPServerRouteWithMatcher(
+                    components.CreateAIGatewayMCPServerRouteWithMatcherAIGatewayMCPServerRouteWithMatcher1(
+                        components.AIGatewayMCPServerRouteWithMatcher1{
+                            Hosts: []string{
+                                "foo.example.com",
+                            },
+                            Headers: map[string]any{
+                                "version": []any{
+                                    "v1",
+                                    "v2",
+                                },
                             },
                         },
-                    },
+                    ),
                 ),
                 URL: sdkkonnectgo.Pointer("https://mcp.internal.kongair.com"),
                 ToolsCacheTTLSeconds: 93572,
@@ -278,18 +280,20 @@ func main() {
         UpdateAIGatewayMCPServerRequest: components.CreateUpdateAIGatewayMCPServerRequestUpstreamServer(
             components.AIGatewayMCPServerUpstreamServer{
                 Config: components.AIGatewayMCPServerUpstreamServerConfig{
-                    Route: components.CreateAIGatewayMCPServerRouteWithMatcherAIGatewayMCPServerRouteWithMatcher1(
-                        components.AIGatewayMCPServerRouteWithMatcher1{
-                            Hosts: []string{
-                                "foo.example.com",
-                            },
-                            Headers: map[string]any{
-                                "version": []any{
-                                    "v1",
-                                    "v2",
+                    Route: components.CreateAIGatewayMCPServerUpstreamServerConfigRouteAIGatewayMCPServerRouteWithMatcher(
+                        components.CreateAIGatewayMCPServerRouteWithMatcherAIGatewayMCPServerRouteWithMatcher1(
+                            components.AIGatewayMCPServerRouteWithMatcher1{
+                                Hosts: []string{
+                                    "foo.example.com",
+                                },
+                                Headers: map[string]any{
+                                    "version": []any{
+                                        "v1",
+                                        "v2",
+                                    },
                                 },
                             },
-                        },
+                        ),
                     ),
                     URL: sdkkonnectgo.Pointer("https://mcp.internal.kongair.com"),
                     ToolsCacheTTLSeconds: 97975,
@@ -349,6 +353,7 @@ func main() {
 | sdkerrors.UnauthorizedError    | 401                            | application/problem+json       |
 | sdkerrors.ForbiddenError       | 403                            | application/problem+json       |
 | sdkerrors.NotFoundError        | 404                            | application/problem+json       |
+| sdkerrors.ConflictError        | 409                            | application/problem+json       |
 | sdkerrors.TooManyRequestsError | 429                            | application/problem+json       |
 | sdkerrors.SDKError             | 4XX, 5XX                       | \*/\*                          |
 
