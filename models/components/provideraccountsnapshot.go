@@ -77,8 +77,9 @@ func (e *AiProviderAccountKeyAuthAuthType) UnmarshalJSON(data []byte) error {
 
 // AuthConfig - The key auth settings.
 type AuthConfig struct {
-	// The value of each header, keyed by a header name the model library provider declares for
-	// `key_auth`. Each value is a vault reference to that header's secret.
+	// The header's value, keyed by the header name the model library provider declares for
+	// `key_auth`. The value is a vault reference to the header's secret. Exactly one header is
+	// supported.
 	//
 	Headers map[string]string `json:"headers"`
 }
