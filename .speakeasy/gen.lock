@@ -1,10 +1,10 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 1f70bd82c39ff3ec5f302bb97747c1e4
+  docChecksum: 8463f56eacae29b96f26e353b2a52267
   docVersion: 3.22.2
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
   releaseVersion: 0.11.0
   configChecksum: d76d9a62c64b1d0b3b6fde8eeceecd66
 persistentEdits:
@@ -76,6 +76,7 @@ trackedFiles:
   aigatewaysettings.go: {}
   aigatewaysnis.go: {}
   aigatewayvaults.go: {}
+  aimodelinstancerevisions.go: {}
   aisettings.go: {}
   api.go:
     id: f7e02cab0db7
@@ -1259,6 +1260,8 @@ trackedFiles:
   docs/models/components/aimodellist.md: {}
   docs/models/components/aimodelreplace.md: {}
   docs/models/components/aimodels.md: {}
+  docs/models/components/aimodelsnapshot.md: {}
+  docs/models/components/aimodelsnapshotlimit.md: {}
   docs/models/components/aimodelupdate.md: {}
   docs/models/components/aimodelversion.md: {}
   docs/models/components/aimodelversioncreate.md: {}
@@ -1269,6 +1272,16 @@ trackedFiles:
   docs/models/components/aimodelversionspecwritesource.md: {}
   docs/models/components/aimodelversionspecwritespecprovider.md: {}
   docs/models/components/aimodelversionupdate.md: {}
+  docs/models/components/aiprovideraccountauthfieldvalue.md: {}
+  docs/models/components/aiprovideraccountgenericauth.md: {}
+  docs/models/components/aiprovideraccountkeyauth.md: {}
+  docs/models/components/aiprovideraccountkeyauthauthtype.md: {}
+  docs/models/components/aiproviderauthconfigschemasnapshot.md: {}
+  docs/models/components/aiprovidermodelsnapshot.md: {}
+  docs/models/components/aiprovidermodelsnapshotlimit.md: {}
+  docs/models/components/aiprovidermodelsnapshotmodalities.md: {}
+  docs/models/components/aiprovidersnapshot.md: {}
+  docs/models/components/aiprovidersnapshotupstream.md: {}
   docs/models/components/aisearch.md: {}
   docs/models/components/aisettings.md: {}
   docs/models/components/aisettingsfeatures.md: {}
@@ -1668,6 +1681,7 @@ trackedFiles:
   docs/models/components/auth0registration.md:
     id: a7a63e271eee
     pristine_git_object: 7ba91e3b31d0262a438d9982a9dabea7064ac3d5
+  docs/models/components/authconfig.md: {}
   docs/models/components/authenticationsettings.md:
     id: f573e765ffa9
     pristine_git_object: 9e8ee17774b4e899e557550edb8be458fcb56cce
@@ -3529,6 +3543,10 @@ trackedFiles:
   docs/models/components/dimensions.md:
     id: 30df06acad8b
     pristine_git_object: bcd0e7cb6459eb0b0f02250320267f48a61cdd94
+  docs/models/components/directmodelinstancemembersnapshot.md: {}
+  docs/models/components/directmodelinstancemembersnapshottype.md: {}
+  docs/models/components/directmodelinstancesnapshot.md: {}
+  docs/models/components/directmodelinstancesnapshottype.md: {}
   docs/models/components/directories.md: {}
   docs/models/components/directoryid.md: {}
   docs/models/components/disablesession.md: {}
@@ -3894,6 +3912,7 @@ trackedFiles:
     id: fbd822678467
     pristine_git_object: a584f1987b3750213af953b61b76e12eea03d154
   docs/models/components/gemini.md: {}
+  docs/models/components/genericauthconfigschemasnapshot.md: {}
   docs/models/components/getapplicationregistrationresponse.md:
     id: 31ef24ec955e
     pristine_git_object: dfd8613615751028ae1e656bc8e0d5bab7c33f81
@@ -4309,6 +4328,9 @@ trackedFiles:
   docs/models/components/keyauthapplicationportal.md:
     id: 6cb429843a8a
     pristine_git_object: bcbaaf58d40942c11f5b900ff65f3511f941e324
+  docs/models/components/keyauthconfigschemasnapshot.md: {}
+  docs/models/components/keyauthconfigschemasnapshotconfig.md: {}
+  docs/models/components/keyauthconfigschemasnapshotheaders.md: {}
   docs/models/components/keyauthconsumer.md:
     id: ac8c5e2bc93c
     pristine_git_object: c7bb668cbb6b5d3100bd7c027a0784ba86195e06
@@ -4398,6 +4420,8 @@ trackedFiles:
     pristine_git_object: 32e12f31088a9ffd00878642ccff0928eee33bb1
   docs/models/components/latencystrategy.md: {}
   docs/models/components/layout.md: {}
+  docs/models/components/leastconnectionsroutingpolicy.md: {}
+  docs/models/components/leastconnectionsroutingpolicyalgorithm.md: {}
   docs/models/components/legacystringfieldfilter.md:
     id: ec3dc72d07a5
     pristine_git_object: e05757d4016faf3d67a0bb6a8668c41b66e02e41
@@ -4878,6 +4902,10 @@ trackedFiles:
   docs/models/components/lookupbyoidc.md: {}
   docs/models/components/lookupbyoidcclaim.md: {}
   docs/models/components/lookupprincipalbody.md: {}
+  docs/models/components/lowestlatencyroutingpolicy.md: {}
+  docs/models/components/lowestlatencyroutingpolicyalgorithm.md: {}
+  docs/models/components/lowestusageroutingpolicy.md: {}
+  docs/models/components/lowestusageroutingpolicyalgorithm.md: {}
   docs/models/components/maintainer.md:
     id: b3db33ce705a
     pristine_git_object: 48b8c15f43c0f3f71b05d04c11bcf0f998fd4104
@@ -5075,12 +5103,16 @@ trackedFiles:
     pristine_git_object: 07e887c8f6119d0466904b38a0708acc8edc3c39
   docs/models/components/mistralformat.md: {}
   docs/models/components/modal.md: {}
+  docs/models/components/modalities.md: {}
   docs/models/components/mode.md:
     id: ecad6afdf106
     pristine_git_object: 6af65e0480df6238ecfb6e7a71ee81eaaab06e1f
   docs/models/components/model.md: {}
   docs/models/components/modeladmin.md: {}
   docs/models/components/modelcreator.md: {}
+  docs/models/components/modelinstancemembersnapshot.md: {}
+  docs/models/components/modelinstancerevision.md: {}
+  docs/models/components/modelinstancesnapshot.md: {}
   docs/models/components/modelmaintainer.md: {}
   docs/models/components/modelviewer.md: {}
   docs/models/components/movedocumentrequestpayload.md:
@@ -5735,6 +5767,8 @@ trackedFiles:
   docs/models/components/principals.md: {}
   docs/models/components/principalscache.md: {}
   docs/models/components/principalviewer.md: {}
+  docs/models/components/priorityroutingpolicy.md: {}
+  docs/models/components/priorityroutingpolicyalgorithm.md: {}
   docs/models/components/privatednsattachmentconfig.md:
     id: 9a002b53b4ad
     pristine_git_object: da5c01f2c8e5464876ee87434c76681169c30444
@@ -5795,6 +5829,9 @@ trackedFiles:
   docs/models/components/provideraccountsfilterparameters.md:
     id: 7e9e7889b4a3
     pristine_git_object: e8047e04898f84177935ae7a45facdaccc989388
+  docs/models/components/provideraccountsnapshot.md: {}
+  docs/models/components/provideraccountsnapshotauth.md: {}
+  docs/models/components/providermodelendpointssnapshot.md: {}
   docs/models/components/providername.md:
     id: 0e51a390af7c
     pristine_git_object: becc0498c3b130f09333950364c10d675adb6c02
@@ -6622,6 +6659,8 @@ trackedFiles:
     pristine_git_object: bf010803285e3313d18da413270a431fe69f1687
   docs/models/components/rolesworkspaceid.md: {}
   docs/models/components/roundingmode.md: {}
+  docs/models/components/roundrobinroutingpolicy.md: {}
+  docs/models/components/roundrobinroutingpolicyalgorithm.md: {}
   docs/models/components/route.md:
     id: 417a5f4979b4
     pristine_git_object: 7e8d36fdeaf9b63e23e79f48665a2c2a27516418
@@ -6654,6 +6693,16 @@ trackedFiles:
   docs/models/components/routewithoutparents.md:
     id: e03d9c07c452
     pristine_git_object: 7cc4dd15d223a0c4fcb6b13f42177dbf30a7d25b
+  docs/models/components/routingpolicy.md: {}
+  docs/models/components/routingpolicyfailovercriteria.md: {}
+  docs/models/components/routingpolicylatencystrategy.md: {}
+  docs/models/components/routingpolicysessionaffinity.md: {}
+  docs/models/components/routingpolicysessionaffinitylocalstorage.md: {}
+  docs/models/components/routingpolicysessionaffinitylocalstoragetype.md: {}
+  docs/models/components/routingpolicysessionaffinityredisstorage.md: {}
+  docs/models/components/routingpolicysessionaffinityredisstoragetype.md: {}
+  docs/models/components/routingpolicysessionaffinitystorage.md: {}
+  docs/models/components/routingpolicytokenscountstrategy.md: {}
   docs/models/components/rule.md:
     id: 96943514f0e3
     pristine_git_object: 613a0fac5bc98059bec6480925e10e3d3e34da9d
@@ -6939,6 +6988,8 @@ trackedFiles:
   docs/models/components/strategytype.md:
     id: ac1fdc512b83
     pristine_git_object: 4b749efbd2c3ac2c4663822863a8588eed3733ca
+  docs/models/components/stringauthconfigfieldschemasnapshot.md: {}
+  docs/models/components/stringauthconfigfieldschemasnapshottype.md: {}
   docs/models/components/stringconfigfieldschema.md:
     id: ca0ce2668170
     pristine_git_object: 108e53717ae0331c3622b00b27bd4e7c8fbfa5e2
@@ -7522,6 +7573,7 @@ trackedFiles:
   docs/models/components/upstreamclientcertificate.md:
     id: ff471b92d499
     pristine_git_object: ebaa4c7ecc02632fb860356b4eaa2ba42fd138af
+  docs/models/components/upstreamconfigfieldschemasnapshot.md: {}
   docs/models/components/upstreamheaders.md: {}
   docs/models/components/upstreamhealthcheckstype.md:
     id: b7f717808587
@@ -7651,6 +7703,8 @@ trackedFiles:
   docs/models/components/virtualclusterreferencebyname.md: {}
   docs/models/components/virtualclustertopicalias.md: {}
   docs/models/components/virtualclustertopicaliasconflict.md: {}
+  docs/models/components/virtualmodelinstancesnapshot.md: {}
+  docs/models/components/virtualmodelinstancesnapshottype.md: {}
   docs/models/components/visibility.md:
     id: 962ed2bda620
     pristine_git_object: b04805eff89eb1e6ca6db33ff1b74b443ddece89
@@ -9259,6 +9313,8 @@ trackedFiles:
   docs/models/operations/getaigatewayvaultresponse.md: {}
   docs/models/operations/getaimodelimplementationrequest.md: {}
   docs/models/operations/getaimodelimplementationresponse.md: {}
+  docs/models/operations/getaimodelinstancerevisionrequest.md: {}
+  docs/models/operations/getaimodelinstancerevisionresponse.md: {}
   docs/models/operations/getaimodelrequest.md: {}
   docs/models/operations/getaimodelresponse.md: {}
   docs/models/operations/getaimodelspecrequest.md: {}
@@ -12524,6 +12580,7 @@ trackedFiles:
   docs/sdks/aigatewaysettings/README.md: {}
   docs/sdks/aigatewaysnis/README.md: {}
   docs/sdks/aigatewayvaults/README.md: {}
+  docs/sdks/aimodelinstancerevisions/README.md: {}
   docs/sdks/aisettings/README.md: {}
   docs/sdks/api/README.md:
     id: e1dcc8c5df0f
@@ -13397,6 +13454,7 @@ trackedFiles:
   models/components/aimodelimplementationlist.go: {}
   models/components/aimodellist.go: {}
   models/components/aimodelreplace.go: {}
+  models/components/aimodelsnapshot.go: {}
   models/components/aimodelupdate.go: {}
   models/components/aimodelversion.go: {}
   models/components/aimodelversioncreate.go: {}
@@ -13404,6 +13462,10 @@ trackedFiles:
   models/components/aimodelversionspec.go: {}
   models/components/aimodelversionspecwrite.go: {}
   models/components/aimodelversionupdate.go: {}
+  models/components/aiprovideraccountauthfieldvalue.go: {}
+  models/components/aiproviderauthconfigschemasnapshot.go: {}
+  models/components/aiprovidermodelsnapshot.go: {}
+  models/components/aiprovidersnapshot.go: {}
   models/components/aisettings.go: {}
   models/components/aisettingsfeatures.go: {}
   models/components/aisettingsrequestfeatures.go: {}
@@ -14522,6 +14584,8 @@ trackedFiles:
   models/components/deviceconfirmationrequest.go:
     id: 57e6e08c7a25
     pristine_git_object: c59e82644bec90bbc93811c4fe6337097e9aa0dc
+  models/components/directmodelinstancemembersnapshot.go: {}
+  models/components/directmodelinstancesnapshot.go: {}
   models/components/dnsrecord.go:
     id: f9ddc807ac98
     pristine_git_object: ac1ad1d1cfd2fa2e2416c2af7607bb7af714b6f2
@@ -14761,6 +14825,7 @@ trackedFiles:
   models/components/gcpvpcpeeringtransitgateway.go:
     id: 12a692123261
     pristine_git_object: 234f040f7b23d63ef72e8131816cde92354fb654
+  models/components/genericauthconfigschemasnapshot.go: {}
   models/components/getapplicationregistrationresponse.go:
     id: afa41135e6b8
     pristine_git_object: d967ac0b6bfd49188b7d2b1455db419e6ebc9859
@@ -14945,6 +15010,7 @@ trackedFiles:
   models/components/keyauthapplication.go:
     id: 13dfdb63e0fe
     pristine_git_object: f264687145170a1398677823e9622e75bde25cce
+  models/components/keyauthconfigschemasnapshot.go: {}
   models/components/keyauthwithoutparents.go:
     id: 9d2df91c368e
     pristine_git_object: 9cee4b9c0639f19c432bbe1484ca6e500d58687f
@@ -15000,6 +15066,7 @@ trackedFiles:
   models/components/labelsfieldfilter.go:
     id: a865309282f6
     pristine_git_object: 8be13c801c6d249ab8ae779ddf42118f114c0efb
+  models/components/leastconnectionsroutingpolicy.go: {}
   models/components/legacystringfieldfilter.go:
     id: 078c6d3f9afe
     pristine_git_object: bddb45360c4a0e8faadc2b156a6b729d3318e890
@@ -15303,6 +15370,8 @@ trackedFiles:
   models/components/lookupbycustom.go: {}
   models/components/lookupbyoidc.go: {}
   models/components/lookupprincipalbody.go: {}
+  models/components/lowestlatencyroutingpolicy.go: {}
+  models/components/lowestusageroutingpolicy.go: {}
   models/components/managedcache.go: {}
   models/components/managedcacheaddonconfigresponse.go:
     id: 2114dd3e2ec4
@@ -15389,6 +15458,9 @@ trackedFiles:
   models/components/missingpermission.go:
     id: ef3b0ab03df1
     pristine_git_object: f170cd04429369b83c64be1199819aa256dacc49
+  models/components/modelinstancemembersnapshot.go: {}
+  models/components/modelinstancerevision.go: {}
+  models/components/modelinstancesnapshot.go: {}
   models/components/movedocumentrequestpayload.go:
     id: 812559e57d22
     pristine_git_object: 8ac84f29f3c4883ce36297d5fdf61f84886530ce
@@ -15763,6 +15835,7 @@ trackedFiles:
     id: 906b4e4ca508
     pristine_git_object: bcc75d062cae2b2c246591e58014bda8a161c16c
   models/components/pricepagepaginatedresponse.go: {}
+  models/components/priorityroutingpolicy.go: {}
   models/components/privatednsfilterparameters.go:
     id: 1341d1836dbd
     pristine_git_object: 7677c0bf86fbd81702d12115788a3eff12110e0a
@@ -15798,6 +15871,8 @@ trackedFiles:
   models/components/provideraccountsfilterparameters.go:
     id: aad10ede70a9
     pristine_git_object: 040e31a20e6ede5d06227c2b3588395ac40013db
+  models/components/provideraccountsnapshot.go: {}
+  models/components/providermodelendpointssnapshot.go: {}
   models/components/providername.go:
     id: 7ecf3a6869c5
     pristine_git_object: d66c32fbb61bc636fdb2baa3db7dd7da71d87f91
@@ -15872,6 +15947,7 @@ trackedFiles:
     pristine_git_object: 04f6127da61dc6dd75883783776c29124996e53c
   models/components/rolesapisroles.go: {}
   models/components/rolescontrolplanesrolessniadminname.go: {}
+  models/components/roundrobinroutingpolicy.go: {}
   models/components/route.go:
     id: a9c2c979b72d
     pristine_git_object: 56de29695400f6b7a4dd4ee662aa1cc3e7787730
@@ -15884,6 +15960,13 @@ trackedFiles:
   models/components/routewithoutparents.go:
     id: dbd67bd3596c
     pristine_git_object: 1193347ba59d5cc2ec5a34e7167f3567c4e6e46d
+  models/components/routingpolicyfailovercriteria.go: {}
+  models/components/routingpolicylatencystrategy.go: {}
+  models/components/routingpolicysessionaffinity.go: {}
+  models/components/routingpolicysessionaffinitylocalstorage.go: {}
+  models/components/routingpolicysessionaffinityredisstorage.go: {}
+  models/components/routingpolicysessionaffinitystorage.go: {}
+  models/components/routingpolicytokenscountstrategy.go: {}
   models/components/samlidentityproviderconfig.go:
     id: 1cef54c7f1cc
     pristine_git_object: a99024dfa2360261a544581bcd0e5190ee016b2a
@@ -16010,6 +16093,7 @@ trackedFiles:
     id: b6a2eea3ab1a
     pristine_git_object: 9d0e76052aba72df8f3fa7009e71053d281de01f
   models/components/statusfieldfilter.go: {}
+  models/components/stringauthconfigfieldschemasnapshot.go: {}
   models/components/stringconfigfieldschema.go:
     id: dd11b7e67e4f
     pristine_git_object: 2093be62ea4399d1839adab936c22e1ca374a002
@@ -16356,6 +16440,7 @@ trackedFiles:
   models/components/upstream.go:
     id: b40d106023b9
     pristine_git_object: fcd58657cd0f777d7ce3c546637964d4f7fc6b13
+  models/components/upstreamconfigfieldschemasnapshot.go: {}
   models/components/user.go:
     id: 972e0ca973c7
     pristine_git_object: 81746c539c0f6b6d676cbbd075b11da33a70e836
@@ -16437,6 +16522,7 @@ trackedFiles:
   models/components/virtualclusterreferencebyname.go: {}
   models/components/virtualclustertopicalias.go: {}
   models/components/virtualclustertopicaliasconflict.go: {}
+  models/components/virtualmodelinstancesnapshot.go: {}
   models/components/visibilitystatus.go:
     id: 12bf7192bc81
     pristine_git_object: 254f6f7d1e0b5b5f028c59ff38200d2cb061b7e6
@@ -17255,6 +17341,7 @@ trackedFiles:
   models/operations/getaigatewayvault.go: {}
   models/operations/getaimodel.go: {}
   models/operations/getaimodelimplementation.go: {}
+  models/operations/getaimodelinstancerevision.go: {}
   models/operations/getaimodelspec.go: {}
   models/operations/getaimodelversionspec.go: {}
   models/operations/getaisettings.go: {}
@@ -44591,6 +44678,21 @@ examples:
           application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "pause giving absentmindedly freely premise unwieldy suffocate statue", "kind": "user", "metadata": {"key": "<value>"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "source": "body", "reason": "is a required field"}]}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "404":
+          application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+  get-ai-model-instance-revision:
+    speakeasy-default-get-ai-model-instance-revision:
+      parameters:
+        path:
+          modelId: "9e7a1c2d-3b4f-4a5e-8c6d-7f8091a2b3c4"
+          revisionId: "023b61a8-29d7-4a23-acb7-d2a4fbeb21c6"
+      responses:
+        "200":
+          application/json: {"id": "9662373a-8ded-435a-bdad-0b4038936694", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "model_instance": {"id": "9e7a1c2d-3b4f-4a5e-8c6d-7f8091a2b3c4", "name": "claude-sonnet-4-5", "display_name": "Claude Sonnet 4.5 (Production)", "labels": {"env": "prod"}, "aliases": ["claude-sonnet-4-5"], "created_at": "2026-10-02T09:30:00.000Z", "updated_at": "2026-10-20T14:05:00.000Z", "type": "direct", "provider_account": {"id": "5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c", "name": "anthropic-prod", "display_name": "Anthropic (Production)", "labels": {"env": "prod"}, "auth": {"type": "key_auth", "config": {"headers": {"x-api-key": "{vault://env/anthropic-key}"}}}, "upstream_config": {}, "provider": {"id": "363d8ddc-d367-40a7-8b89-08a5eebecb36", "canonical_name": "anthropic", "display_name": "Anthropic", "upstream": {"url": "https://api.anthropic.com:443", "config": {}}, "auth_config_schemas": [{"type": "key_auth", "config": {"headers": [{"name": "x-api-key", "display_name": "API Key", "description": "The API Key for the provider"}]}}], "verified_at": "2026-10-01T00:00:00.000Z"}}, "provider_model": {"id": "2d508e8b-55b4-4f38-8b48-f358e0899c51", "provider": {"id": "363d8ddc-d367-40a7-8b89-08a5eebecb36", "canonical_name": "anthropic", "display_name": "Anthropic", "upstream": {"url": "https://api.anthropic.com:443", "config": {}}, "auth_config_schemas": [{"type": "key_auth", "config": {"headers": [{"name": "x-api-key", "display_name": "API Key", "description": "The API Key for the provider"}]}}], "verified_at": "2026-10-01T00:00:00.000Z"}, "model": {"id": "b1d9a0f4-6c52-4e1c-8a73-0f5d2c9e7a11", "canonical_name": "anthropic/claude-sonnet-4-5", "author": "anthropic", "display_name": "Claude Sonnet 4.5", "family": "claude-sonnet", "weights": "CLOSED", "reasoning": true, "limit": {"context": 200000, "input": null, "output": 64000}, "modalities": {"input": ["text", "image", "pdf"], "output": ["text"]}, "release_date": "2025-09-29T00:00:00.000Z", "knowledge_cutoff": "2025-07-01T00:00:00.000Z", "verified_at": "2026-10-01T00:00:00.000Z"}, "canonical_name": "claude-sonnet-4-5", "display_name": "Anthropic - Claude Sonnet 4.5", "limit": {"context": 200000, "input": null, "output": 64000}, "modalities": {"input": ["text", "image", "pdf"], "output": ["text"]}, "endpoints": [{"path": "/v1/messages", "streaming_available": true}], "verified_at": "2026-10-01T00:00:00.000Z"}}, "upstream_url": "https://api.anthropic.com:443"}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":

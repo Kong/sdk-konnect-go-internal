@@ -2,7 +2,7 @@
 
 package sdkkonnectgo
 
-// Generated from OpenAPI doc version 3.22.2 and generator version 2.969.4
+// Generated from OpenAPI doc version 3.22.2 and generator version 2.969.7
 
 import (
 	"context"
@@ -442,6 +442,8 @@ type SDK struct {
 	Exports *Exports
 	// The attribution plugin turns request headers and identity claims into cost tags on an AI Gateway. These operations install, update, and remove it per AI Gateway, and list the installations.
 	AttributionPlugins *AttributionPlugins
+	// Revision of an AI Model Instance
+	AIModelInstanceRevisions *AIModelInstanceRevisions
 	// DP Nodes
 	DPNodes *DPNodes
 	// DP Certificates
@@ -627,9 +629,9 @@ func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
 		SDKVersion: "0.11.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.11.0 2.969.4 3.22.2 github.com/Kong/sdk-konnect-go",
+			UserAgent:         "speakeasy-sdk/go 0.11.0 2.969.7 3.22.2 github.com/Kong/sdk-konnect-go",
 			SDKVersion:        "0.11.0",
-			GenVersion:        "2.969.4",
+			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "3.22.2",
 			ServerList:        ServerList,
 		},
@@ -812,6 +814,7 @@ func New(opts ...SDKOption) *SDK {
 	sdk.NotificationChannels = newNotificationChannels(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Exports = newExports(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AttributionPlugins = newAttributionPlugins(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.AIModelInstanceRevisions = newAIModelInstanceRevisions(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DPNodes = newDPNodes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DPCertificates = newDPCertificates(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.CustomPluginSchemas = newCustomPluginSchemas(sdk, sdk.sdkConfiguration, sdk.hooks)
