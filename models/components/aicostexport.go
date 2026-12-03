@@ -21,6 +21,14 @@ func (e AICostExport2Format) ToPointer() *AICostExport2Format {
 	return &e
 }
 
+// AICostExport2FormatValues returns every known AICostExport2Format value in schema order.
+func AICostExport2FormatValues() []AICostExport2Format {
+	return []AICostExport2Format{
+		AICostExport2FormatParquet,
+		AICostExport2FormatCsv,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AICostExport2Format) IsExact() bool {
 	if e != nil {
@@ -43,6 +51,15 @@ const (
 
 func (e AICostExport2Compression) ToPointer() *AICostExport2Compression {
 	return &e
+}
+
+// AICostExport2CompressionValues returns every known AICostExport2Compression value in schema order.
+func AICostExport2CompressionValues() []AICostExport2Compression {
+	return []AICostExport2Compression{
+		AICostExport2CompressionNone,
+		AICostExport2CompressionGzip,
+		AICostExport2CompressionZstd,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -68,6 +85,14 @@ func (e AICostExportDataset) ToPointer() *AICostExportDataset {
 	return &e
 }
 
+// AICostExportDatasetValues returns every known AICostExportDataset value in schema order.
+func AICostExportDatasetValues() []AICostExportDataset {
+	return []AICostExportDataset{
+		AICostExportDatasetUsageEvents,
+		AICostExportDatasetFocus,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AICostExportDataset) IsExact() bool {
 	if e != nil {
@@ -91,6 +116,14 @@ func (e AICostExportSchemaVersion) ToPointer() *AICostExportSchemaVersion {
 	return &e
 }
 
+// AICostExportSchemaVersionValues returns every known AICostExportSchemaVersion value in schema order.
+func AICostExportSchemaVersionValues() []AICostExportSchemaVersion {
+	return []AICostExportSchemaVersion{
+		AICostExportSchemaVersionOne,
+		AICostExportSchemaVersionTwo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AICostExportSchemaVersion) IsExact() bool {
 	if e != nil {
@@ -100,6 +133,79 @@ func (e *AICostExportSchemaVersion) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AICostExportFocusType string
+
+const (
+	AICostExportFocusTypeAICostFocusOptions AICostExportFocusType = "AICostFocusOptions"
+	AICostExportFocusTypeStr                AICostExportFocusType = "str"
+)
+
+// AICostExportFocus - The FOCUS options of the export, with defaults applied.
+//
+// `null` unless `dataset` is `focus`.
+type AICostExportFocus struct {
+	AICostFocusOptions *AICostFocusOptions `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+
+	Type AICostExportFocusType
+}
+
+func CreateAICostExportFocusAICostFocusOptions(aiCostFocusOptions AICostFocusOptions) AICostExportFocus {
+	typ := AICostExportFocusTypeAICostFocusOptions
+
+	return AICostExportFocus{
+		AICostFocusOptions: &aiCostFocusOptions,
+		Type:               typ,
+	}
+}
+
+func CreateAICostExportFocusStr(str string) AICostExportFocus {
+	typ := AICostExportFocusTypeStr
+
+	return AICostExportFocus{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func (u *AICostExportFocus) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AICostExportFocus{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var aiCostFocusOptions AICostFocusOptions = AICostFocusOptions{}
+	if err := utils.UnmarshalJSON(data, &aiCostFocusOptions, "", true, nil); err == nil {
+		u.AICostFocusOptions = &aiCostFocusOptions
+		u.Type = AICostExportFocusTypeAICostFocusOptions
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AICostExportFocusTypeStr
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AICostExportFocus", string(data))
+}
+
+func (u AICostExportFocus) MarshalJSON() ([]byte, error) {
+	if u.AICostFocusOptions != nil {
+		return utils.MarshalJSON(u.AICostFocusOptions, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AICostExportFocus: all fields are null")
 }
 
 // AICostExport2Schedule - The schedule that created the export.
@@ -144,6 +250,17 @@ const (
 
 func (e AICostExport2Status) ToPointer() *AICostExport2Status {
 	return &e
+}
+
+// AICostExport2StatusValues returns every known AICostExport2Status value in schema order.
+func AICostExport2StatusValues() []AICostExport2Status {
+	return []AICostExport2Status{
+		AICostExport2StatusPending,
+		AICostExport2StatusRunning,
+		AICostExport2StatusSucceeded,
+		AICostExport2StatusFailed,
+		AICostExport2StatusExpired,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -223,7 +340,7 @@ type AICostExport2 struct {
 	// The FOCUS options of the export, with defaults applied.
 	//
 	// `null` unless `dataset` is `focus`.
-	Focus *AICostFocusOptions `json:"focus"`
+	Focus *AICostExportFocus `json:"focus"`
 	// The start of the range, inclusive, as an RFC 3339 timestamp in UTC. The export holds the events whose `time` is at or after `starts_at`.
 	StartsAt time.Time `json:"starts_at"`
 	// The end of the range, exclusive, as an RFC 3339 timestamp in UTC. The export holds the events whose `time` is before `ends_at`.
@@ -318,7 +435,7 @@ func (a *AICostExport2) GetSchemaVersion() AICostExportSchemaVersion {
 	return a.SchemaVersion
 }
 
-func (a *AICostExport2) GetFocus() *AICostFocusOptions {
+func (a *AICostExport2) GetFocus() *AICostExportFocus {
 	if a == nil {
 		return nil
 	}
@@ -452,6 +569,14 @@ func (e AICostExportFormat) ToPointer() *AICostExportFormat {
 	return &e
 }
 
+// AICostExportFormatValues returns every known AICostExportFormat value in schema order.
+func AICostExportFormatValues() []AICostExportFormat {
+	return []AICostExportFormat{
+		AICostExportFormatParquet,
+		AICostExportFormatCsv,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AICostExportFormat) IsExact() bool {
 	if e != nil {
@@ -474,6 +599,15 @@ const (
 
 func (e AICostExportCompression) ToPointer() *AICostExportCompression {
 	return &e
+}
+
+// AICostExportCompressionValues returns every known AICostExportCompression value in schema order.
+func AICostExportCompressionValues() []AICostExportCompression {
+	return []AICostExportCompression{
+		AICostExportCompressionNone,
+		AICostExportCompressionGzip,
+		AICostExportCompressionZstd,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -499,6 +633,14 @@ func (e Dataset) ToPointer() *Dataset {
 	return &e
 }
 
+// DatasetValues returns every known Dataset value in schema order.
+func DatasetValues() []Dataset {
+	return []Dataset{
+		DatasetUsageEvents,
+		DatasetFocus,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Dataset) IsExact() bool {
 	if e != nil {
@@ -522,6 +664,14 @@ func (e SchemaVersion) ToPointer() *SchemaVersion {
 	return &e
 }
 
+// SchemaVersionValues returns every known SchemaVersion value in schema order.
+func SchemaVersionValues() []SchemaVersion {
+	return []SchemaVersion{
+		SchemaVersionOne,
+		SchemaVersionTwo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SchemaVersion) IsExact() bool {
 	if e != nil {
@@ -531,6 +681,79 @@ func (e *SchemaVersion) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type FocusType string
+
+const (
+	FocusTypeAICostFocusOptions FocusType = "AICostFocusOptions"
+	FocusTypeStr                FocusType = "str"
+)
+
+// Focus - The FOCUS options of the export, with defaults applied.
+//
+// `null` unless `dataset` is `focus`.
+type Focus struct {
+	AICostFocusOptions *AICostFocusOptions `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+
+	Type FocusType
+}
+
+func CreateFocusAICostFocusOptions(aiCostFocusOptions AICostFocusOptions) Focus {
+	typ := FocusTypeAICostFocusOptions
+
+	return Focus{
+		AICostFocusOptions: &aiCostFocusOptions,
+		Type:               typ,
+	}
+}
+
+func CreateFocusStr(str string) Focus {
+	typ := FocusTypeStr
+
+	return Focus{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func (u *Focus) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = Focus{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var aiCostFocusOptions AICostFocusOptions = AICostFocusOptions{}
+	if err := utils.UnmarshalJSON(data, &aiCostFocusOptions, "", true, nil); err == nil {
+		u.AICostFocusOptions = &aiCostFocusOptions
+		u.Type = FocusTypeAICostFocusOptions
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = FocusTypeStr
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Focus", string(data))
+}
+
+func (u Focus) MarshalJSON() ([]byte, error) {
+	if u.AICostFocusOptions != nil {
+		return utils.MarshalJSON(u.AICostFocusOptions, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type Focus: all fields are null")
 }
 
 // Schedule - The schedule that created the export.
@@ -572,6 +795,17 @@ const (
 
 func (e AICostExportStatus) ToPointer() *AICostExportStatus {
 	return &e
+}
+
+// AICostExportStatusValues returns every known AICostExportStatus value in schema order.
+func AICostExportStatusValues() []AICostExportStatus {
+	return []AICostExportStatus{
+		AICostExportStatusPending,
+		AICostExportStatusRunning,
+		AICostExportStatusSucceeded,
+		AICostExportStatusFailed,
+		AICostExportStatusExpired,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -651,7 +885,7 @@ type AICostExport1 struct {
 	// The FOCUS options of the export, with defaults applied.
 	//
 	// `null` unless `dataset` is `focus`.
-	Focus *AICostFocusOptions `json:"focus"`
+	Focus *Focus `json:"focus"`
 	// The start of the range, inclusive, as an RFC 3339 timestamp in UTC. The export holds the events whose `time` is at or after `starts_at`.
 	StartsAt time.Time `json:"starts_at"`
 	// The end of the range, exclusive, as an RFC 3339 timestamp in UTC. The export holds the events whose `time` is before `ends_at`.
@@ -746,7 +980,7 @@ func (a *AICostExport1) GetSchemaVersion() SchemaVersion {
 	return a.SchemaVersion
 }
 
-func (a *AICostExport1) GetFocus() *AICostFocusOptions {
+func (a *AICostExport1) GetFocus() *Focus {
 	if a == nil {
 		return nil
 	}

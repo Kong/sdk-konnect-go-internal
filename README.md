@@ -328,6 +328,14 @@ func main() {
 * [DeleteAiGatewayPolicy](docs/sdks/aigatewaypolicies/README.md#deleteaigatewaypolicy) - Delete an AI Gateway Policy
 * [ListAiGatewayPolicyUsage](docs/sdks/aigatewaypolicies/README.md#listaigatewaypolicyusage) - List AI Gateway Policy Usage
 
+### [AIGatewaySettings](docs/sdks/aigatewaysettings/README.md)
+
+* [GetAiGatewaySettings](docs/sdks/aigatewaysettings/README.md#getaigatewaysettings) - Get AI Gateway Settings
+* [UpdateAiGatewaySettings](docs/sdks/aigatewaysettings/README.md#updateaigatewaysettings) - Update AI Gateway Settings
+* [PatchAiGatewaySettings](docs/sdks/aigatewaysettings/README.md#patchaigatewaysettings) - Patch AI Gateway Settings
+* [ListAiGatewayEffectiveSettings](docs/sdks/aigatewaysettings/README.md#listaigatewayeffectivesettings) - List AI Gateway Effective Settings
+* [GetAiGatewayEffectiveSettingsAggregations](docs/sdks/aigatewaysettings/README.md#getaigatewayeffectivesettingsaggregations) - Get AI Gateway Effective Settings Counts
+
 ### [AIGatewaySNIs](docs/sdks/aigatewaysnis/README.md)
 
 * [ListAiGatewaySnisForCertificate](docs/sdks/aigatewaysnis/README.md#listaigatewaysnisforcertificate) - List AI Gateway SNIs for a Certificate
@@ -514,6 +522,7 @@ func main() {
 * [ListDevelopersByApplication](docs/sdks/applications/README.md#listdevelopersbyapplication) - List Developers by Application
 * [GetApplicationUnscoped](docs/sdks/applications/README.md#getapplicationunscoped) - Get an Application
 * [ListCredentialsByApplication](docs/sdks/applications/README.md#listcredentialsbyapplication) - List Credentials by Application
+* [ImportApplicationCredential](docs/sdks/applications/README.md#importapplicationcredential) - Import an Application Credential
 
 ### [Assets](docs/sdks/assets/README.md)
 
@@ -1226,6 +1235,7 @@ func main() {
 
 * [CreatePrincipal](docs/sdks/kongprincipal/README.md#createprincipal) - Create a Principal in a Directory
 * [ListPrincipals](docs/sdks/kongprincipal/README.md#listprincipals) - List all the Principals of a Directory
+* [FetchPrincipal](docs/sdks/kongprincipal/README.md#fetchprincipal) - Look up a Principal by identity
 * [ImportOrgChart](docs/sdks/kongprincipal/README.md#importorgchart) - Import user principals from a canonical CSV
 * [UpdatePrincipal](docs/sdks/kongprincipal/README.md#updateprincipal) - Update a Principal
 * [ReplacePrincipal](docs/sdks/kongprincipal/README.md#replaceprincipal) - Replace a Principal
@@ -1563,6 +1573,10 @@ func main() {
 * [GetPluginWithService](docs/sdks/plugins/README.md#getpluginwithservice) - Get a Plugin associated with a Service in a workspace
 * [UpsertPluginWithService](docs/sdks/plugins/README.md#upsertpluginwithservice) - Upsert a Plugin associated with a Service in a workspace
 * [FetchPluginSchema](docs/sdks/plugins/README.md#fetchpluginschema) - Get plugin schema
+
+### [PluginService](docs/sdks/pluginservice/README.md)
+
+* [ListAvailablePlugins](docs/sdks/pluginservice/README.md#listavailableplugins) - List all available plugin names for a control plane
 
 ### [PortalAuditLogs](docs/sdks/portalauditlogs/README.md)
 

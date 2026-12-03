@@ -10,6 +10,7 @@ Each principal can have associated metadata and API keys for authentication purp
 
 * [CreatePrincipal](#createprincipal) - Create a Principal in a Directory
 * [ListPrincipals](#listprincipals) - List all the Principals of a Directory
+* [FetchPrincipal](#fetchprincipal) - Look up a Principal by identity
 * [ImportOrgChart](#importorgchart) - Import user principals from a canonical CSV
 * [UpdatePrincipal](#updateprincipal) - Update a Principal
 * [ReplacePrincipal](#replaceprincipal) - Replace a Principal
@@ -152,6 +153,88 @@ func main() {
 | --------------------------- | --------------------------- | --------------------------- |
 | sdkerrors.UnauthorizedError | 401                         | application/problem+json    |
 | sdkerrors.ForbiddenError    | 403                         | application/problem+json    |
+| sdkerrors.SDKError          | 4XX, 5XX                    | \*/\*                       |
+
+## FetchPrincipal
+
+Resolves the single principal that holds the requested identity.
+Read-only: the endpoint never creates or modifies principals or
+identities.
+
+The per-directory uniqueness of identities guarantees at most one
+match. `404` when no principal holds the identity.
+
+By default only active principals resolve; set `include_inactive` to
+also resolve inactive (deactivated) principals. The response's
+`active` field reports the state either way.
+
+For `custom` identities, reserved `kong:` keys match
+case-insensitively; customer-defined keys match exactly.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="fetchPrincipal" method="post" path="/v2/directories/{directoryId}/fetch-principal" -->
+```go
+package main
+
+import(
+	"context"
+	"github.com/Kong/sdk-konnect-go/models/components"
+	sdkkonnectgo "github.com/Kong/sdk-konnect-go"
+	"github.com/Kong/sdk-konnect-go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := sdkkonnectgo.New(
+        sdkkonnectgo.WithSecurity(components.Security{
+            PersonalAccessToken: sdkkonnectgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
+    )
+
+    res, err := s.KongPrincipal.FetchPrincipal(ctx, operations.FetchPrincipalRequest{
+        DirectoryID: "b74dc1d1-f613-44c2-ac08-60fa0ae804f8",
+        LookupPrincipalBody: components.LookupPrincipalBody{
+            FetchBy: components.CreateLookupByAuthServerClient(
+                components.LookupByAuthServerClient{
+                    AuthServerID: "d810d20e-f763-4167-bcba-4ddaea5816a0",
+                    ClientID: "<id>",
+                },
+            ),
+        },
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.KongPrincipal != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `ctx`                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                | :heavy_check_mark:                                                                   | The context to use for the request.                                                  |
+| `request`                                                                            | [operations.FetchPrincipalRequest](../../models/operations/fetchprincipalrequest.md) | :heavy_check_mark:                                                                   | The request object to use for the request.                                           |
+| `opts`                                                                               | [][operations.Option](../../models/operations/option.md)                             | :heavy_minus_sign:                                                                   | The options for this request.                                                        |
+
+### Response
+
+**[*operations.FetchPrincipalResponse](../../models/operations/fetchprincipalresponse.md), error**
+
+### Errors
+
+| Error Type                  | Status Code                 | Content Type                |
+| --------------------------- | --------------------------- | --------------------------- |
+| sdkerrors.BadRequestError   | 400                         | application/problem+json    |
+| sdkerrors.UnauthorizedError | 401                         | application/problem+json    |
+| sdkerrors.ForbiddenError    | 403                         | application/problem+json    |
+| sdkerrors.NotFoundError     | 404                         | application/problem+json    |
 | sdkerrors.SDKError          | 4XX, 5XX                    | \*/\*                       |
 
 ## ImportOrgChart

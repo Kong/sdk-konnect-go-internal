@@ -15,7 +15,7 @@ type UpdateGroupKeyRequest struct {
 	// Unique identifier of the API key (UUID format)
 	APIKeyID string `pathParam:"style=simple,explode=false,name=apiKeyId"`
 	// Key to be updated
-	UpdatePrincipalKeyBody components.UpdatePrincipalKeyBody `request:"mediaType=application/json"`
+	UpdateGroupKeyBody components.UpdateGroupKeyBody `request:"mediaType=application/json"`
 }
 
 func (u *UpdateGroupKeyRequest) GetDirectoryID() string {
@@ -39,11 +39,11 @@ func (u *UpdateGroupKeyRequest) GetAPIKeyID() string {
 	return u.APIKeyID
 }
 
-func (u *UpdateGroupKeyRequest) GetUpdatePrincipalKeyBody() components.UpdatePrincipalKeyBody {
+func (u *UpdateGroupKeyRequest) GetUpdateGroupKeyBody() components.UpdateGroupKeyBody {
 	if u == nil {
-		return components.UpdatePrincipalKeyBody{}
+		return components.UpdateGroupKeyBody{}
 	}
-	return u.UpdatePrincipalKeyBody
+	return u.UpdateGroupKeyBody
 }
 
 type UpdateGroupKeyResponse struct {
@@ -53,8 +53,8 @@ type UpdateGroupKeyResponse struct {
 	StatusCode int
 	// Raw HTTP response; suitable for custom response parsing
 	RawResponse *http.Response
-	// A Kong Principal Key
-	KongPrincipalKey *components.KongPrincipalKey
+	// A Kong Group Key
+	KongGroupKey *components.KongGroupKey
 }
 
 func (u *UpdateGroupKeyResponse) GetContentType() string {
@@ -78,9 +78,9 @@ func (u *UpdateGroupKeyResponse) GetRawResponse() *http.Response {
 	return u.RawResponse
 }
 
-func (u *UpdateGroupKeyResponse) GetKongPrincipalKey() *components.KongPrincipalKey {
+func (u *UpdateGroupKeyResponse) GetKongGroupKey() *components.KongGroupKey {
 	if u == nil {
 		return nil
 	}
-	return u.KongPrincipalKey
+	return u.KongGroupKey
 }

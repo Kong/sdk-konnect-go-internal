@@ -19,6 +19,13 @@ const (
 func (e Specversion) ToPointer() *Specversion {
 	return &e
 }
+
+// SpecversionValues returns every known Specversion value in schema order.
+func SpecversionValues() []Specversion {
+	return []Specversion{
+		SpecversionOneDot0,
+	}
+}
 func (e *Specversion) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -43,6 +50,13 @@ const (
 func (e AICostUsageEventType) ToPointer() *AICostUsageEventType {
 	return &e
 }
+
+// AICostUsageEventTypeValues returns every known AICostUsageEventType value in schema order.
+func AICostUsageEventTypeValues() []AICostUsageEventType {
+	return []AICostUsageEventType{
+		AICostUsageEventTypeAiUsageV1,
+	}
+}
 func (e *AICostUsageEventType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -66,6 +80,13 @@ const (
 
 func (e AICostUsageEventDatacontenttype) ToPointer() *AICostUsageEventDatacontenttype {
 	return &e
+}
+
+// AICostUsageEventDatacontenttypeValues returns every known AICostUsageEventDatacontenttype value in schema order.
+func AICostUsageEventDatacontenttypeValues() []AICostUsageEventDatacontenttype {
+	return []AICostUsageEventDatacontenttype{
+		AICostUsageEventDatacontenttypeApplicationJSON,
+	}
 }
 func (e *AICostUsageEventDatacontenttype) UnmarshalJSON(data []byte) error {
 	var v string
@@ -285,14 +306,16 @@ func (q *Quantities) GetReportedTotalTokens() string {
 	return q.ReportedTotalTokens
 }
 
-// Context - What served the invocation and how: the `provider` and `model`, the model's registry identifier in `model_id`, the `request_mode`, the provider's `region`, and the calling tool in `client`.
+// Context - What served the invocation and how: the `provider`, the `model` the producer chose to call and the `served_model` the provider reported, the model's registry identifier in `model_id`, the `request_mode`, the provider's `region`, and the calling tool in `client`.
 //
 // The producer omits each field it doesn't know. A field that's present is never empty.
 type Context struct {
 	// The AI provider that served the invocation.
 	Provider *string `json:"provider,omitempty"`
-	// The model that served the invocation, as the provider reports it, after any alias resolution, route selection, fallback, or enforced downgrade. When the provider doesn't report it, the producer omits `model` rather than putting the requested model in its place.
+	// The model the producer chose to call. A gateway reports the model of the target that handled the invocation; when the target names a model, it prices the invocation at that model. When the producer doesn't know which model it called, `model` is the model the provider reported serving.
 	Model *string `json:"model,omitempty"`
+	// The model the provider reported serving, after its own alias resolution, fallback, or downgrade, such as a dated version of an alias. When the provider doesn't report one, the producer omits `served_model` rather than repeating `model`.
+	ServedModel *string `json:"served_model,omitempty"`
 	// The producer's stable identifier for the model in its model registry.
 	ModelID *string `json:"model_id,omitempty"`
 	// How the invocation was served: `stream`, `oneshot`, or `realtime`.
@@ -315,6 +338,13 @@ func (c *Context) GetModel() *string {
 		return nil
 	}
 	return c.Model
+}
+
+func (c *Context) GetServedModel() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ServedModel
 }
 
 func (c *Context) GetModelID() *string {
@@ -544,7 +574,7 @@ type AICostUsageEventData struct {
 	//
 	// An omitted value is unknown, not zero. The event list returns it with a `value` of `"0"`.
 	ReportedCacheCost AICostMoney `json:"reported_cache_cost"`
-	// What served the invocation and how: the `provider` and `model`, the model's registry identifier in `model_id`, the `request_mode`, the provider's `region`, and the calling tool in `client`.
+	// What served the invocation and how: the `provider`, the `model` the producer chose to call and the `served_model` the provider reported, the model's registry identifier in `model_id`, the `request_mode`, the provider's `region`, and the calling tool in `client`.
 	//
 	// The producer omits each field it doesn't know. A field that's present is never empty.
 	Context Context `json:"context"`

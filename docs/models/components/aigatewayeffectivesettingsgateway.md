@@ -1,0 +1,12 @@
+# AIGatewayEffectiveSettingsGateway
+
+The AI Gateway the settings belong to.
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            | Example                                                                                |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `ID`                                                                                   | `string`                                                                               | :heavy_check_mark:                                                                     | Contains a unique identifier used for this resource.                                   | 5f9fd312-a987-4628-b4c5-bb4f4fddd5f7                                                   |
+| `Name`                                                                                 | `string`                                                                               | :heavy_check_mark:                                                                     | Identifier for an AI Gateway entity. In some cases, this may be the entity name or ID. | my-entity-name                                                                         |
+| `DisplayName`                                                                          | `string`                                                                               | :heavy_check_mark:                                                                     | The display name of the AI Gateway.                                                    | Production AI Gateway                                                                  |

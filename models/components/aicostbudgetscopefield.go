@@ -9,7 +9,7 @@ package components
 // - `subject_type`: the subject's identity system: `principal`, `consumer`, or `oidc`.
 // - `group`: the usage's group references. Usage can carry several groups. `eq` and `in` match when any of them matches. `neq` and `nin` match only usage with at least one group, and exclude it when any of its groups matches.
 // - `team`: the usage's Kong Identity team references, with the membership rules of `group`.
-// - `model`: the model that the provider reports as served.
+// - `model`: the model the producer chose to call. For a gateway, that is the model of the target that handled the invocation.
 // - `provider`: the provider that served the invocation.
 // - `request_mode`: how the invocation was served: `stream`, `oneshot`, or `realtime`.
 // - `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It isn't the ledger of a funded budget. Usage has at most one, so `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
@@ -31,6 +31,21 @@ const (
 
 func (e AICostBudgetScopeField) ToPointer() *AICostBudgetScopeField {
 	return &e
+}
+
+// AICostBudgetScopeFieldValues returns every known AICostBudgetScopeField value in schema order.
+func AICostBudgetScopeFieldValues() []AICostBudgetScopeField {
+	return []AICostBudgetScopeField{
+		AICostBudgetScopeFieldSubjectType,
+		AICostBudgetScopeFieldSubject,
+		AICostBudgetScopeFieldSubjectID,
+		AICostBudgetScopeFieldGroup,
+		AICostBudgetScopeFieldTeam,
+		AICostBudgetScopeFieldModel,
+		AICostBudgetScopeFieldProvider,
+		AICostBudgetScopeFieldRequestMode,
+		AICostBudgetScopeFieldCostCenter,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

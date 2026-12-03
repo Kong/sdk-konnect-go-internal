@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 1e8ddf31137c5b6cc1b60f5fbe9dc0a0
-  docVersion: 3.21.6
-  speakeasyVersion: 1.812.1
-  generationVersion: 2.968.17
-  releaseVersion: 0.10.0
-  configChecksum: d3c936a4fb96561ef29851c19d422123
+  docChecksum: 39612016ce619121bf8ffbd8eb45314f
+  docVersion: 3.22.2
+  speakeasyVersion: 1.813.1
+  generationVersion: 2.969.4
+  releaseVersion: 0.11.0
+  configChecksum: d76d9a62c64b1d0b3b6fde8eeceecd66
 persistentEdits:
   generation_id: 13c2163a-60e6-4c35-b896-a9ea41a6dd75
   pristine_commit_hash: 14753c7fba454bec4419143dc7ad13be13ff031f
@@ -73,6 +73,7 @@ trackedFiles:
   aigatewaynodes.go: {}
   aigatewaypolicies.go: {}
   aigateways.go: {}
+  aigatewaysettings.go: {}
   aigatewaysnis.go: {}
   aigatewayvaults.go: {}
   aisettings.go: {}
@@ -251,6 +252,7 @@ trackedFiles:
   docs/models/components/active.md:
     id: d9161da5c763
     pristine_git_object: a05ab5589d8a6ae5ac8aa2a45a19b78d536ca6dc
+  docs/models/components/actors.md: {}
   docs/models/components/actortoken.md: {}
   docs/models/components/addaigatewayconsumertogrouprequest.md: {}
   docs/models/components/addaigatewayconsumertogroupresponse.md: {}
@@ -350,6 +352,8 @@ trackedFiles:
   docs/models/components/aicostattributionpluginprefixmapping.md: {}
   docs/models/components/aicostbudget.md: {}
   docs/models/components/aicostbudgetbalancefilterparameters.md: {}
+  docs/models/components/aicostbudgetenforcement.md: {}
+  docs/models/components/aicostbudgetenforcementstate.md: {}
   docs/models/components/aicostbudgetreference.md: {}
   docs/models/components/aicostbudgetscopefield.md: {}
   docs/models/components/aicostcurrency.md: {}
@@ -371,6 +375,7 @@ trackedFiles:
   docs/models/components/aicostexportcompression.md: {}
   docs/models/components/aicostexportdataset.md: {}
   docs/models/components/aicostexportfiles.md: {}
+  docs/models/components/aicostexportfocus.md: {}
   docs/models/components/aicostexportformat.md: {}
   docs/models/components/aicostexportinput.md: {}
   docs/models/components/aicostexportinput1.md: {}
@@ -388,12 +393,14 @@ trackedFiles:
   docs/models/components/aicostexportschedule2.md: {}
   docs/models/components/aicostexportschedule2compression.md: {}
   docs/models/components/aicostexportschedule2dataset.md: {}
+  docs/models/components/aicostexportschedule2focus.md: {}
   docs/models/components/aicostexportschedule2format.md: {}
   docs/models/components/aicostexportschedule2schemaversion.md: {}
   docs/models/components/aicostexportschedule2status.md: {}
   docs/models/components/aicostexportschedulecadence.md: {}
   docs/models/components/aicostexportschedulecompression.md: {}
   docs/models/components/aicostexportscheduledataset.md: {}
+  docs/models/components/aicostexportschedulefocus.md: {}
   docs/models/components/aicostexportscheduleformat.md: {}
   docs/models/components/aicostexportscheduleinput.md: {}
   docs/models/components/aicostexportscheduleinput1.md: {}
@@ -420,6 +427,11 @@ trackedFiles:
   docs/models/components/aicostfocusoptionsinputversion.md: {}
   docs/models/components/aicostfocusoptionsversion.md: {}
   docs/models/components/aicostgrouplistfilter.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannel.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannelinput.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannelinputkonnectwebhook.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannelreplaceinput.md: {}
+  docs/models/components/aicostkonnectwebhooknotificationchannelreplaceinputkonnectwebhook.md: {}
   docs/models/components/aicostlimitbudget.md: {}
   docs/models/components/aicostlimitbudgetinput.md: {}
   docs/models/components/aicostlimitbudgetinputposture.md: {}
@@ -446,7 +458,22 @@ trackedFiles:
   docs/models/components/aicostnotificationdeliverystatusfieldneqfilter.md: {}
   docs/models/components/aicostnotificationdeliverystatusfieldneqfilterneq.md: {}
   docs/models/components/aicostnotificationeventfilterparameters.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverydelivered.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverydeliveredrecipient.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverydeliveredstatus.md: {}
+  docs/models/components/aicostnotificationrecipientdeliveryfailed.md: {}
+  docs/models/components/aicostnotificationrecipientdeliveryfailederror.md: {}
+  docs/models/components/aicostnotificationrecipientdeliveryfailedrecipient.md: {}
+  docs/models/components/aicostnotificationrecipientdeliveryfailedstatus.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverypending.md: {}
+  docs/models/components/aicostnotificationrecipientdeliverypendingstatus.md: {}
   docs/models/components/aicostnotificationrule.md: {}
+  docs/models/components/aicostnotificationruleaction.md: {}
+  docs/models/components/aicostnotificationruleactionchannels.md: {}
+  docs/models/components/aicostnotificationruleactioninput.md: {}
+  docs/models/components/aicostnotificationruleactioninputchannels.md: {}
+  docs/models/components/aicostnotificationruleactioninputteammanager.md: {}
+  docs/models/components/aicostnotificationrulerecipients.md: {}
   docs/models/components/aicostnotificationtestevent.md: {}
   docs/models/components/aicostnotificationtesteventdelivered.md: {}
   docs/models/components/aicostnotificationtesteventdeliveredkind.md: {}
@@ -494,17 +521,31 @@ trackedFiles:
   docs/models/components/aigatewayallowwhenacl.md: {}
   docs/models/components/aigatewayauthstrategy.md: {}
   docs/models/components/aigatewayauthstrategykeyauth.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthauthprovider.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthcloudauthentication.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthclusternodes.md: {}
   docs/models/components/aigatewayauthstrategykeyauthconfig.md: {}
   docs/models/components/aigatewayauthstrategykeyauthidentityrealms.md: {}
   docs/models/components/aigatewayauthstrategykeyauthprincipals.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthprincipalscache.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthredis.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponse.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponseauthprovider.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponsecloudauthentication.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponseclusternodes.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponseconfig.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponseidentityrealms.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponseprincipals.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponseprincipalscache.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponseredis.md: {}
   docs/models/components/aigatewayauthstrategykeyauthresponsescope.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponsesentinelnodes.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthresponsesentinelrole.md: {}
   docs/models/components/aigatewayauthstrategykeyauthscope.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthsentinelnodes.md: {}
+  docs/models/components/aigatewayauthstrategykeyauthsentinelrole.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnect.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectactors.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectactortoken.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectauthmethods.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectauthorizationcookiesamesite.md: {}
@@ -553,6 +594,7 @@ trackedFiles:
   docs/models/components/aigatewayauthstrategyopenidconnectrefreshtokenparamtype.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectrequest.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponse.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectresponseactors.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseactortoken.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseauthmethods.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseauthorizationcookiesamesite.md: {}
@@ -611,10 +653,12 @@ trackedFiles:
   docs/models/components/aigatewayauthstrategyopenidconnectresponsesessionresponseheaders.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsesessionstorage.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsesource.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectresponsesources.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsesubjecttokenissuers.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsetokenendpointauthmethod.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsetokenexchange.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponsetokenheadersgrants.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectresponsetype.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseupstreamheaders.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectresponseuserinfoaccept.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectrevocationendpointauthmethod.md: {}
@@ -626,10 +670,12 @@ trackedFiles:
   docs/models/components/aigatewayauthstrategyopenidconnectsessionresponseheaders.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectsessionstorage.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectsource.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnectsources.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectsubjecttokenissuers.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnecttokenendpointauthmethod.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnecttokenexchange.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnecttokenheadersgrants.md: {}
+  docs/models/components/aigatewayauthstrategyopenidconnecttype.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectupstreamheaders.md: {}
   docs/models/components/aigatewayauthstrategyopenidconnectuserinfoaccept.md: {}
   docs/models/components/aigatewayavailablepolicy.md: {}
@@ -675,6 +721,9 @@ trackedFiles:
   docs/models/components/aigatewaydatastorevectordbdatastore.md: {}
   docs/models/components/aigatewaydenyacl.md: {}
   docs/models/components/aigatewaydenywhenacl.md: {}
+  docs/models/components/aigatewayeffectivesettingsaggregations.md: {}
+  docs/models/components/aigatewayeffectivesettingsentry.md: {}
+  docs/models/components/aigatewayeffectivesettingsgateway.md: {}
   docs/models/components/aigatewayembeddingsmodelconfig.md: {}
   docs/models/components/aigatewayexpectedconfigversion.md: {}
   docs/models/components/aigatewayfailovercriteria.md: {}
@@ -683,14 +732,28 @@ trackedFiles:
   docs/models/components/aigatewayid.md: {}
   docs/models/components/aigatewayidentityprovider.md: {}
   docs/models/components/aigatewayidentityproviderkeyauth.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthauthprovider.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthcloudauthentication.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthclusternodes.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthconfig.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthidentityrealms.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthprincipals.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthprincipalscache.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthredis.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthresponse.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponseauthprovider.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponsecloudauthentication.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponseclusternodes.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthresponseconfig.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponseredis.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthresponsescope.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponsesentinelnodes.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthresponsesentinelrole.md: {}
   docs/models/components/aigatewayidentityproviderkeyauthscope.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthsentinelnodes.md: {}
+  docs/models/components/aigatewayidentityproviderkeyauthsentinelrole.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnect.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectactors.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectactortoken.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectauthmethods.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectauthorizationcookiesamesite.md: {}
@@ -729,6 +792,7 @@ trackedFiles:
   docs/models/components/aigatewayidentityprovideropenidconnectmapidentitiesfrom.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectpasswordparamtype.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectprincipals.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectprincipalscache.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectproofofpossessiondpop.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectproofofpossessionmtls.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectprotectedresourcemetadata.md: {}
@@ -751,11 +815,14 @@ trackedFiles:
   docs/models/components/aigatewayidentityprovideropenidconnectresponsegranttype.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsemode.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponseprincipals.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectresponseprincipalscache.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponseprovider.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsesentinelnodes.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsesentinelrole.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsesource.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectresponsesources.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectresponsetokenendpointauthmethod.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectresponsetype.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectrevocationendpointauthmethod.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsentinelnodes.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsentinelrole.md: {}
@@ -765,10 +832,12 @@ trackedFiles:
   docs/models/components/aigatewayidentityprovideropenidconnectsessionresponseheaders.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsessionstorage.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsource.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnectsources.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectsubjecttokenissuers.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnecttokenendpointauthmethod.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnecttokenexchange.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnecttokenheadersgrants.md: {}
+  docs/models/components/aigatewayidentityprovideropenidconnecttype.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectupstreamheaders.md: {}
   docs/models/components/aigatewayidentityprovideropenidconnectuserinfoaccept.md: {}
   docs/models/components/aigatewayloggingconfig.md: {}
@@ -857,6 +926,7 @@ trackedFiles:
   docs/models/components/aigatewaymcpserverwithupstreamconfigstrategy.md: {}
   docs/models/components/aigatewaymcpserverwithupstreamnoproxyconfignoserverconfig.md: {}
   docs/models/components/aigatewaymcpserverwithupstreamnoproxyconfignoserverconfigoutput.md: {}
+  docs/models/components/aigatewaymcpserverwithupstreamnoproxyconfignoserverconfigprotocol.md: {}
   docs/models/components/aigatewaymcptoolaccess.md: {}
   docs/models/components/aigatewaymcptoolannotations.md: {}
   docs/models/components/aigatewaymcptoolparameter.md: {}
@@ -888,12 +958,19 @@ trackedFiles:
   docs/models/components/aigatewaymodelbalancerintelligentconfigoutput.md: {}
   docs/models/components/aigatewaymodelbalancerintelligentconfigversion.md: {}
   docs/models/components/aigatewaymodelbalancerleastconnectionsconfig.md: {}
+  docs/models/components/aigatewaymodelbalancerleastconnectionsconfigoutput.md: {}
   docs/models/components/aigatewaymodelbalancerlowestlatencyconfig.md: {}
+  docs/models/components/aigatewaymodelbalancerlowestlatencyconfigoutput.md: {}
   docs/models/components/aigatewaymodelbalancerlowestusageconfig.md: {}
+  docs/models/components/aigatewaymodelbalancerlowestusageconfigoutput.md: {}
   docs/models/components/aigatewaymodelbalancerpriorityconfig.md: {}
+  docs/models/components/aigatewaymodelbalancerpriorityconfigoutput.md: {}
   docs/models/components/aigatewaymodelbalancerroundrobinconfig.md: {}
+  docs/models/components/aigatewaymodelbalancerroundrobinconfigoutput.md: {}
   docs/models/components/aigatewaymodelbalancersemanticconfig.md: {}
   docs/models/components/aigatewaymodelbalancersemanticconfigoutput.md: {}
+  docs/models/components/aigatewaymodelbalancersessionaffinity.md: {}
+  docs/models/components/aigatewaymodelbalancersessionaffinityoutput.md: {}
   docs/models/components/aigatewaymodeldatastoreref.md: {}
   docs/models/components/aigatewaymodelformat.md: {}
   docs/models/components/aigatewaymodelformattype.md: {}
@@ -1038,9 +1115,16 @@ trackedFiles:
   docs/models/components/aigatewaymodelvectordbconfigpgvectorversion.md: {}
   docs/models/components/aigatewaymodelvectordbconfigredis.md: {}
   docs/models/components/aigatewaymodelvectordbconfigrediscloudauthentication.md: {}
+  docs/models/components/aigatewaymodelvectordbconfigrediscloudauthenticationoutput.md: {}
+  docs/models/components/aigatewaymodelvectordbconfigrediscluster.md: {}
   docs/models/components/aigatewaymodelvectordbconfigredisdistancemetric.md: {}
+  docs/models/components/aigatewaymodelvectordbconfigrediskeepalive.md: {}
   docs/models/components/aigatewaymodelvectordbconfigredisnodes.md: {}
   docs/models/components/aigatewaymodelvectordbconfigredisoutput.md: {}
+  docs/models/components/aigatewaymodelvectordbconfigredisport.md: {}
+  docs/models/components/aigatewaymodelvectordbconfigredisrole.md: {}
+  docs/models/components/aigatewaymodelvectordbconfigredissentinel.md: {}
+  docs/models/components/aigatewaymodelvectordbconfigredissentinelnodes.md: {}
   docs/models/components/aigatewayollamaembeddingsmodelconfig.md: {}
   docs/models/components/aigatewayopenaiembeddingsmodelconfig.md: {}
   docs/models/components/aigatewaypolicy.md: {}
@@ -1073,6 +1157,26 @@ trackedFiles:
   docs/models/components/aigatewaysadmin.md: {}
   docs/models/components/aigatewayscreator.md: {}
   docs/models/components/aigatewayservicetierfactor.md: {}
+  docs/models/components/aigatewaysessionaffinitystorage.md: {}
+  docs/models/components/aigatewaysessionaffinitystoragelocal.md: {}
+  docs/models/components/aigatewaysessionaffinitystorageoutput.md: {}
+  docs/models/components/aigatewaysessionaffinitystorageredis.md: {}
+  docs/models/components/aigatewaysessionaffinitystoragerediscloudauthentication.md: {}
+  docs/models/components/aigatewaysessionaffinitystorageredisnodes.md: {}
+  docs/models/components/aigatewaysessionaffinitystorageredisoutput.md: {}
+  docs/models/components/aigatewaysettings.md: {}
+  docs/models/components/aigatewaysettingsaccesspolicyengine.md: {}
+  docs/models/components/aigatewaysettingsaccesspolicyengineaggregations.md: {}
+  docs/models/components/aigatewaysettingsaggregations.md: {}
+  docs/models/components/aigatewaysettingsbudgetstatus.md: {}
+  docs/models/components/aigatewaysettingsbudgetstatusaggregations.md: {}
+  docs/models/components/aigatewaysettingsobservability.md: {}
+  docs/models/components/aigatewaysettingsobservabilityaccesslogs.md: {}
+  docs/models/components/aigatewaysettingsobservabilityaccesslogsaggregations.md: {}
+  docs/models/components/aigatewaysettingsobservabilityaggregations.md: {}
+  docs/models/components/aigatewaysettingsobservabilitypayloadcapture.md: {}
+  docs/models/components/aigatewaysettingsobservabilitypayloadcaptureaggregations.md: {}
+  docs/models/components/aigatewaysettingsview.md: {}
   docs/models/components/aigatewaysni.md: {}
   docs/models/components/aigatewaysviewer.md: {}
   docs/models/components/aigatewaytarget.md: {}
@@ -1581,18 +1685,10 @@ trackedFiles:
   docs/models/components/authstrategyclientcredentials.md:
     id: f7351b8b0f30
     pristine_git_object: c9b594e81161af7af6655963d54f5606f35030af
-  docs/models/components/authstrategykeyauth.md:
-    id: e0e53aac556e
-    pristine_git_object: 08f922eb6c471d3d0d796aadca35676f0c1611c6
-  docs/models/components/authstrategykeyauthcredentialtype.md:
-    id: 158361ee7fa6
-    pristine_git_object: ccad6ae8d848d785ee5574b4a63295bb5a012ab2
-  docs/models/components/authstrategykeyauthttl.md:
-    id: 15f039d95eac
-    pristine_git_object: 4bae4751f15bed50a5a1eefbf1cee7c166c9441e
-  docs/models/components/authstrategykeyauthunit.md:
-    id: 4baf462e66ab
-    pristine_git_object: ca3662ca172aa4e16c0364114c0f328618322c8a
+  docs/models/components/authstrategykeyauthadmin.md: {}
+  docs/models/components/authstrategykeyauthadmincredentialtype.md: {}
+  docs/models/components/authstrategykeyauthadminttl.md: {}
+  docs/models/components/authstrategykeyauthadminunit.md: {}
   docs/models/components/authstrategyprincipals.md: {}
   docs/models/components/authtype.md:
     id: c42595c2a799
@@ -2024,6 +2120,7 @@ trackedFiles:
   docs/models/components/billinginvoiceline.md: {}
   docs/models/components/billinginvoicelineamountdiscount.md: {}
   docs/models/components/billinginvoicelineamountdiscountexternalreferences.md: {}
+  docs/models/components/billinginvoicelineamountdiscountreason.md: {}
   docs/models/components/billinginvoicelinecreditsapplied.md: {}
   docs/models/components/billinginvoicelineusagediscount.md: {}
   docs/models/components/billinginvoicelineusagediscountexternalreferences.md: {}
@@ -2631,6 +2728,7 @@ trackedFiles:
   docs/models/components/controlplanesortquery.md: {}
   docs/models/components/controlplanetype.md: {}
   docs/models/components/conversionoperation.md: {}
+  docs/models/components/coreentityavailableplugins.md: {}
   docs/models/components/costbasis.md: {}
   docs/models/components/costbasismode.md: {}
   docs/models/components/costbasispagepaginatedresponse.md: {}
@@ -2907,6 +3005,10 @@ trackedFiles:
     id: b3422911c541
     pristine_git_object: a40df54f2f0b404617be85d7b2c146beb1872608
   docs/models/components/creategroupbody.md: {}
+  docs/models/components/creategroupbodykind.md: {}
+  docs/models/components/creategroupkeybody.md: {}
+  docs/models/components/creategroupkeybodyimported.md: {}
+  docs/models/components/creategroupkeybodyv1.md: {}
   docs/models/components/creategroupmembershipentrybody.md: {}
   docs/models/components/creategrouptype.md: {}
   docs/models/components/createidentityprovider.md:
@@ -2973,6 +3075,7 @@ trackedFiles:
     pristine_git_object: ba2b9dc9ae5d953a1bf6e19e48f1500929e1933e
   docs/models/components/createportalsourceiprestriction.md: {}
   docs/models/components/createprincipalbody.md: {}
+  docs/models/components/createprincipalbodykind.md: {}
   docs/models/components/createprincipalkeybody.md: {}
   docs/models/components/createprincipalkeybodyimported.md: {}
   docs/models/components/createprincipalkeybodyv1.md: {}
@@ -3731,6 +3834,7 @@ trackedFiles:
     id: be92131899b5
     pristine_git_object: 443e40238ba901746fe3833d8bfe4dd97584b1d7
   docs/models/components/flatpricecomponent.md: {}
+  docs/models/components/focus.md: {}
   docs/models/components/forbiddenerrorstatus.md: {}
   docs/models/components/format.md: {}
   docs/models/components/formresponseentry.md: {}
@@ -4021,6 +4125,7 @@ trackedFiles:
     pristine_git_object: 8156de6a7fac565cb1cb0966b1a95e84f22399a2
   docs/models/components/imagetype.md: {}
   docs/models/components/imagetypeschema.md: {}
+  docs/models/components/importapplicationcredentialrequest.md: {}
   docs/models/components/importprincipalsrequest.md: {}
   docs/models/components/in.md: {}
   docs/models/components/ingest.md: {}
@@ -4223,9 +4328,18 @@ trackedFiles:
   docs/models/components/kongbasicauth.md: {}
   docs/models/components/kongdirectory.md: {}
   docs/models/components/kongentitiesresponse.md: {}
+  docs/models/components/kongentitytype.md: {}
   docs/models/components/konggroup.md: {}
+  docs/models/components/konggroupentitygroupmember.md: {}
+  docs/models/components/konggroupentitygroupmemberentitytype.md: {}
+  docs/models/components/konggroupfilterparameters.md: {}
+  docs/models/components/konggroupfilterparameterskind.md: {}
+  docs/models/components/konggroupfilterparameterstype.md: {}
+  docs/models/components/konggroupkey.md: {}
+  docs/models/components/konggroupkeywithsecret.md: {}
+  docs/models/components/konggroupkind.md: {}
   docs/models/components/konggroupmember.md: {}
-  docs/models/components/konggroupmemberinput.md: {}
+  docs/models/components/konggroupmemberrequest.md: {}
   docs/models/components/konggroupmembershipentry.md: {}
   docs/models/components/konggroupmembershiptype.md: {}
   docs/models/components/konggrouptype.md: {}
@@ -4236,6 +4350,8 @@ trackedFiles:
   docs/models/components/kongpassword.md: {}
   docs/models/components/kongpasswordwithsecret.md: {}
   docs/models/components/kongprincipal.md: {}
+  docs/models/components/kongprincipalentitygroupmember.md: {}
+  docs/models/components/kongprincipalentitygroupmemberentitytype.md: {}
   docs/models/components/kongprincipalgroup.md: {}
   docs/models/components/kongprincipalidentity.md: {}
   docs/models/components/kongprincipalidentityauthserverclient.md: {}
@@ -4251,6 +4367,7 @@ trackedFiles:
   docs/models/components/kongprincipalidentityoidcresponseclaim.md: {}
   docs/models/components/kongprincipalkey.md: {}
   docs/models/components/kongprincipalkeywithsecret.md: {}
+  docs/models/components/kongprincipalkind.md: {}
   docs/models/components/kongprincipaltype.md: {}
   docs/models/components/kongroute.md: {}
   docs/models/components/kongrouteservice.md: {}
@@ -4260,6 +4377,7 @@ trackedFiles:
   docs/models/components/konnectconfigstorevaultaigatewayvaultconfig.md: {}
   docs/models/components/konnectconfigstorevaultconfig.md: {}
   docs/models/components/konnectcplegacyerrordetail.md: {}
+  docs/models/components/konnectwebhook.md: {}
   docs/models/components/kv.md: {}
   docs/models/components/labelselectorparams.md:
     id: 78d8f824af73
@@ -4296,6 +4414,7 @@ trackedFiles:
   docs/models/components/listaigatewaydataplanenodesresponse.md: {}
   docs/models/components/listaigatewaydatastoresresponse.md: {}
   docs/models/components/listaigatewaydatastoreusageresponse.md: {}
+  docs/models/components/listaigatewayeffectivesettingsresponse.md: {}
   docs/models/components/listaigatewayidentityprovidersresponse.md: {}
   docs/models/components/listaigatewaymcpserversresponse.md: {}
   docs/models/components/listaigatewaymodelprovidersresponse.md: {}
@@ -4568,6 +4687,7 @@ trackedFiles:
   docs/models/components/listinvoicesparamsfilterulidfieldfilter2.md: {}
   docs/models/components/listkongbasicauths.md: {}
   docs/models/components/listkongdirectories.md: {}
+  docs/models/components/listkonggroupkeys.md: {}
   docs/models/components/listkonggroupmembership.md: {}
   docs/models/components/listkonggroups.md: {}
   docs/models/components/listkongpasswords.md: {}
@@ -4740,6 +4860,13 @@ trackedFiles:
   docs/models/components/logoutresponse.md:
     id: 01e6ee913c16
     pristine_git_object: fd4f36c0ed68cd0b9197964c1f85b53dd6592dfb
+  docs/models/components/lookupby.md: {}
+  docs/models/components/lookupbyauthserverclient.md: {}
+  docs/models/components/lookupbycpconsumer.md: {}
+  docs/models/components/lookupbycustom.md: {}
+  docs/models/components/lookupbyoidc.md: {}
+  docs/models/components/lookupbyoidcclaim.md: {}
+  docs/models/components/lookupprincipalbody.md: {}
   docs/models/components/maintainer.md:
     id: b3db33ce705a
     pristine_git_object: 48b8c15f43c0f3f71b05d04c11bcf0f998fd4104
@@ -5131,6 +5258,7 @@ trackedFiles:
   docs/models/components/orgsubscriptioncreatepayload.md: {}
   docs/models/components/orgsubscriptionlistresponse.md: {}
   docs/models/components/orgsubscriptionupdatepayload.md: {}
+  docs/models/components/outrankedby.md: {}
   docs/models/components/overridableconfig.md:
     id: f351fb2cd580
     pristine_git_object: 5a6f6879ca060d604ff55c1c36a2b05e59b928c0
@@ -5246,6 +5374,7 @@ trackedFiles:
     pristine_git_object: 370bd89875f021d204c594113d724c27372924be
   docs/models/components/passwordparamtype.md: {}
   docs/models/components/patchaigatewayrequest.md: {}
+  docs/models/components/patchaigatewaysettingsrequest.md: {}
   docs/models/components/patchaisettingsrequest.md: {}
   docs/models/components/patchapicapabilitycontrols.md: {}
   docs/models/components/patchapicapabilitycontrolsdeny.md: {}
@@ -5706,6 +5835,9 @@ trackedFiles:
     pristine_git_object: 7b6af5a416ce8be77dac6ea25bf5784759154d5f
   docs/models/components/realtimetotals.md: {}
   docs/models/components/reason.md: {}
+  docs/models/components/recipient.md: {}
+  docs/models/components/recipientdeliveries.md: {}
+  docs/models/components/recipients.md: {}
   docs/models/components/recurrence.md: {}
   docs/models/components/recurringperiod.md: {}
   docs/models/components/redirectoncompletion.md: {}
@@ -5732,6 +5864,7 @@ trackedFiles:
   docs/models/components/replaceclient.md: {}
   docs/models/components/replacedirectorybody.md: {}
   docs/models/components/replacegroupbody.md: {}
+  docs/models/components/replacegroupbodykind.md: {}
   docs/models/components/replacegroupbodytype.md: {}
   docs/models/components/replaceimagerequestschema.md: {}
   docs/models/components/replacepasswordbody.md: {}
@@ -5743,6 +5876,7 @@ trackedFiles:
     pristine_git_object: bfe7ef258e0ecf92c3693bf9c397bb4fefa6118f
   docs/models/components/replaceportalnavigationrequest.md: {}
   docs/models/components/replaceprincipalbody.md: {}
+  docs/models/components/replaceprincipalbodykind.md: {}
   docs/models/components/replacetrustedidpbody.md: {}
   docs/models/components/replacevaultproviderbody.md: {}
   docs/models/components/reportid.md: {}
@@ -6924,6 +7058,7 @@ trackedFiles:
   docs/models/components/teamgroupmappingcollection.md:
     id: e865e4dd77e5
     pristine_git_object: 58ff475f764ec9322ed2dc4467ba2192e10e8626
+  docs/models/components/teammanager.md: {}
   docs/models/components/teammapping.md:
     id: 7a4d2db2c7b8
     pristine_git_object: 4645f32fcdd59f1ff11f2bd5e33186275012272e
@@ -7056,6 +7191,7 @@ trackedFiles:
   docs/models/components/unitcosttokentype.md: {}
   docs/models/components/unitcosttype.md: {}
   docs/models/components/unitpricecomponent.md: {}
+  docs/models/components/unreadfields.md: {}
   docs/models/components/updateaddonconfig.md: {}
   docs/models/components/updateaddonrequest.md: {}
   docs/models/components/updateaigatewayagentrequest.md: {}
@@ -7081,6 +7217,7 @@ trackedFiles:
   docs/models/components/updateaigatewaymodelrequest.md: {}
   docs/models/components/updateaigatewaypolicyrequest.md: {}
   docs/models/components/updateaigatewayrequest.md: {}
+  docs/models/components/updateaigatewaysettingsrequest.md: {}
   docs/models/components/updateaigatewaysniforcertificaterequest.md: {}
   docs/models/components/updateaigatewaysnirequest.md: {}
   docs/models/components/updateaigatewayvaultrequest.md: {}
@@ -7185,6 +7322,7 @@ trackedFiles:
   docs/models/components/updategoogleanalytics4integrationtype.md: {}
   docs/models/components/updategoogletagmanagerintegration.md: {}
   docs/models/components/updategoogletagmanagerintegrationtype.md: {}
+  docs/models/components/updategroupkeybody.md: {}
   docs/models/components/updateidentityprovider.md:
     id: f67955bf1ac7
     pristine_git_object: 7465c2338ca39ff581989f33c6f741526f6bd67e
@@ -7285,6 +7423,7 @@ trackedFiles:
   docs/models/components/updatepricevolume.md: {}
   docs/models/components/updatepricevolumetype.md: {}
   docs/models/components/updateprincipalbody.md: {}
+  docs/models/components/updateprincipalbodykind.md: {}
   docs/models/components/updateprincipalidentitybody.md: {}
   docs/models/components/updateprincipalidentitybodyclaim.md: {}
   docs/models/components/updateprincipalkeybody.md: {}
@@ -8993,6 +9132,8 @@ trackedFiles:
   docs/models/operations/fetchpluginschemaresponse.md:
     id: 14e4c6327b7c
     pristine_git_object: af01066e80a34b38c952ee9b3f33c1fc4388aed7
+  docs/models/operations/fetchprincipalrequest.md: {}
+  docs/models/operations/fetchprincipalresponse.md: {}
   docs/models/operations/fetchpublicationrequest.md:
     id: 868a6e1f6436
     pristine_git_object: e150eb67bc2fc8db2a0caf0d3d9b7211b3ee4b48
@@ -9073,6 +9214,7 @@ trackedFiles:
   docs/models/operations/getaigatewaydatastoreresponse.md: {}
   docs/models/operations/getaigatewaydebugcpoutputrequest.md: {}
   docs/models/operations/getaigatewaydebugcpoutputresponse.md: {}
+  docs/models/operations/getaigatewayeffectivesettingsaggregationsresponse.md: {}
   docs/models/operations/getaigatewayexpectedconfigversionrequest.md: {}
   docs/models/operations/getaigatewayexpectedconfigversionresponse.md: {}
   docs/models/operations/getaigatewayidentityproviderrequest.md: {}
@@ -9095,6 +9237,8 @@ trackedFiles:
   docs/models/operations/getaigatewayresponse.md: {}
   docs/models/operations/getaigatewayruntimedefaultrequest.md: {}
   docs/models/operations/getaigatewayruntimedefaultresponse.md: {}
+  docs/models/operations/getaigatewaysettingsrequest.md: {}
+  docs/models/operations/getaigatewaysettingsresponse.md: {}
   docs/models/operations/getaigatewaysniforcertificaterequest.md: {}
   docs/models/operations/getaigatewaysniforcertificateresponse.md: {}
   docs/models/operations/getaigatewaysnirequest.md: {}
@@ -10032,6 +10176,8 @@ trackedFiles:
   docs/models/operations/getworkspacerequest.md: {}
   docs/models/operations/getworkspaceresponse.md: {}
   docs/models/operations/granularity.md: {}
+  docs/models/operations/importapplicationcredentialrequest.md: {}
+  docs/models/operations/importapplicationcredentialresponse.md: {}
   docs/models/operations/importorgchartrequest.md: {}
   docs/models/operations/importorgchartresponse.md: {}
   docs/models/operations/ingestmeteringeventsrequestbody.md: {}
@@ -10098,6 +10244,8 @@ trackedFiles:
   docs/models/operations/listaigatewaydatastoresresponse.md: {}
   docs/models/operations/listaigatewaydatastoreusagerequest.md: {}
   docs/models/operations/listaigatewaydatastoreusageresponse.md: {}
+  docs/models/operations/listaigatewayeffectivesettingsrequest.md: {}
+  docs/models/operations/listaigatewayeffectivesettingsresponse.md: {}
   docs/models/operations/listaigatewayidentityprovidersrequest.md: {}
   docs/models/operations/listaigatewayidentityprovidersresponse.md: {}
   docs/models/operations/listaigatewaymcpserversrequest.md: {}
@@ -10229,6 +10377,8 @@ trackedFiles:
   docs/models/operations/listauthserversqueryparamfilter.md: {}
   docs/models/operations/listauthserversrequest.md: {}
   docs/models/operations/listauthserversresponse.md: {}
+  docs/models/operations/listavailablepluginsrequest.md: {}
+  docs/models/operations/listavailablepluginsresponse.md: {}
   docs/models/operations/listbasicauthrequest.md:
     id: dd62aa4a40d3
     pristine_git_object: d1dcc0b7af7ec90e800a3e450974c3b63bb2cc2e
@@ -10600,7 +10750,6 @@ trackedFiles:
   docs/models/operations/listgroupmembershipqueryparamfilter.md: {}
   docs/models/operations/listgroupmembershiprequest.md: {}
   docs/models/operations/listgroupmembershipresponse.md: {}
-  docs/models/operations/listgroupsqueryparamfilter.md: {}
   docs/models/operations/listgroupsrequest.md: {}
   docs/models/operations/listgroupsresponse.md: {}
   docs/models/operations/listhmacauthrequest.md:
@@ -10622,7 +10771,6 @@ trackedFiles:
     id: 84107e283572
     pristine_git_object: 06e7a7a194a2876c662463ce785d43a6ec1d00e6
   docs/models/operations/listidentitiesqueryparamfilter.md: {}
-  docs/models/operations/listidentitiesqueryparamtype.md: {}
   docs/models/operations/listidentitiesrequest.md: {}
   docs/models/operations/listidentitiesresponse.md: {}
   docs/models/operations/listidpteamgroupmappingsrequest.md: {}
@@ -11238,6 +11386,8 @@ trackedFiles:
   docs/models/operations/page.md: {}
   docs/models/operations/patchaigatewayrequest.md: {}
   docs/models/operations/patchaigatewayresponse.md: {}
+  docs/models/operations/patchaigatewaysettingsrequest.md: {}
+  docs/models/operations/patchaigatewaysettingsresponse.md: {}
   docs/models/operations/patchaisettingsrequest.md: {}
   docs/models/operations/patchaisettingsresponse.md: {}
   docs/models/operations/patchapipackagerequest.md:
@@ -11398,6 +11548,8 @@ trackedFiles:
     id: 7177b5f612f0
     pristine_git_object: 6e4c131ef882504e5dfc731054e75cfd03419200
   docs/models/operations/queryparamtype.md: {}
+  docs/models/operations/recipientdeliveries.md: {}
+  docs/models/operations/recipients.md: {}
   docs/models/operations/refreshtokenresponse.md:
     id: 04fab0f7d52e
     pristine_git_object: 495b525ba7ef0d6ca85d935c6521e6165fd5263e
@@ -11529,6 +11681,7 @@ trackedFiles:
   docs/models/operations/sort.md: {}
   docs/models/operations/specversion.md: {}
   docs/models/operations/status.md: {}
+  docs/models/operations/teammanager.md: {}
   docs/models/operations/teamsassignrolerequest.md:
     id: b166a96c1bde
     pristine_git_object: aef6ec67e5f986fa43232440954eb59363d3ce28
@@ -11594,6 +11747,8 @@ trackedFiles:
   docs/models/operations/updateaigatewayresponse.md: {}
   docs/models/operations/updateaigatewayruntimedefaultrequest.md: {}
   docs/models/operations/updateaigatewayruntimedefaultresponse.md: {}
+  docs/models/operations/updateaigatewaysettingsrequest.md: {}
+  docs/models/operations/updateaigatewaysettingsresponse.md: {}
   docs/models/operations/updateaigatewaysniforcertificaterequest.md: {}
   docs/models/operations/updateaigatewaysniforcertificateresponse.md: {}
   docs/models/operations/updateaigatewaysnirequest.md: {}
@@ -12354,6 +12509,7 @@ trackedFiles:
   docs/sdks/aigatewaynodes/README.md: {}
   docs/sdks/aigatewaypolicies/README.md: {}
   docs/sdks/aigateways/README.md: {}
+  docs/sdks/aigatewaysettings/README.md: {}
   docs/sdks/aigatewaysnis/README.md: {}
   docs/sdks/aigatewayvaults/README.md: {}
   docs/sdks/aisettings/README.md: {}
@@ -12611,6 +12767,7 @@ trackedFiles:
   docs/sdks/plugins/README.md:
     id: f8fac123dae9
     pristine_git_object: 28dfb6631411eb71622fec98d6696c907c2f4b3c
+  docs/sdks/pluginservice/README.md: {}
   docs/sdks/portalauditlogs/README.md:
     id: 924e6cb9415f
     pristine_git_object: fee9476fa0b4cc9ecb40407dbb63335700c69e0f
@@ -12902,6 +13059,7 @@ trackedFiles:
   models/components/aicostattributionpluginprefixmapping.go: {}
   models/components/aicostbudget.go: {}
   models/components/aicostbudgetbalancefilterparameters.go: {}
+  models/components/aicostbudgetenforcement.go: {}
   models/components/aicostbudgetreference.go: {}
   models/components/aicostbudgetscopefield.go: {}
   models/components/aicostcurrency.go: {}
@@ -12916,6 +13074,9 @@ trackedFiles:
   models/components/aicostfocusoptions.go: {}
   models/components/aicostfocusoptionsinput.go: {}
   models/components/aicostgrouplistfilter.go: {}
+  models/components/aicostkonnectwebhooknotificationchannel.go: {}
+  models/components/aicostkonnectwebhooknotificationchannelinput.go: {}
+  models/components/aicostkonnectwebhooknotificationchannelreplaceinput.go: {}
   models/components/aicostlimitbudget.go: {}
   models/components/aicostlimitbudgetinput.go: {}
   models/components/aicostmapkeyfieldfilter.go: {}
@@ -12931,7 +13092,13 @@ trackedFiles:
   models/components/aicostnotificationdeliverystatusfieldfilter.go: {}
   models/components/aicostnotificationdeliverystatusfieldneqfilter.go: {}
   models/components/aicostnotificationeventfilterparameters.go: {}
+  models/components/aicostnotificationrecipientdeliverydelivered.go: {}
+  models/components/aicostnotificationrecipientdeliveryfailed.go: {}
+  models/components/aicostnotificationrecipientdeliverypending.go: {}
   models/components/aicostnotificationrule.go: {}
+  models/components/aicostnotificationruleaction.go: {}
+  models/components/aicostnotificationruleactioninput.go: {}
+  models/components/aicostnotificationrulerecipients.go: {}
   models/components/aicostnotificationtestevent.go: {}
   models/components/aicostnotificationtesteventdelivered.go: {}
   models/components/aicostnotificationtesteventfailed.go: {}
@@ -12997,6 +13164,9 @@ trackedFiles:
   models/components/aigatewaydatastoreusageentry.go: {}
   models/components/aigatewaydenyacl.go: {}
   models/components/aigatewaydenywhenacl.go: {}
+  models/components/aigatewayeffectivesettingsaggregations.go: {}
+  models/components/aigatewayeffectivesettingsentry.go: {}
+  models/components/aigatewayeffectivesettingsgateway.go: {}
   models/components/aigatewayembeddingsmodelconfig.go: {}
   models/components/aigatewayexpectedconfigversion.go: {}
   models/components/aigatewayfailovercriteria.go: {}
@@ -13074,11 +13244,16 @@ trackedFiles:
   models/components/aigatewaymodelbalancerintelligentclassifieroutput.go: {}
   models/components/aigatewaymodelbalancerintelligentconfigoutput.go: {}
   models/components/aigatewaymodelbalancerleastconnectionsconfig.go: {}
-  models/components/aigatewaymodelbalancerlowestlatencyconfig.go: {}
-  models/components/aigatewaymodelbalancerlowestusageconfig.go: {}
+  models/components/aigatewaymodelbalancerleastconnectionsconfigoutput.go: {}
+  models/components/aigatewaymodelbalancerlowestlatencyconfigoutput.go: {}
+  models/components/aigatewaymodelbalancerlowestusageconfigoutput.go: {}
   models/components/aigatewaymodelbalancerpriorityconfig.go: {}
+  models/components/aigatewaymodelbalancerpriorityconfigoutput.go: {}
   models/components/aigatewaymodelbalancerroundrobinconfig.go: {}
+  models/components/aigatewaymodelbalancerroundrobinconfigoutput.go: {}
   models/components/aigatewaymodelbalancersemanticconfigoutput.go: {}
+  models/components/aigatewaymodelbalancersessionaffinity.go: {}
+  models/components/aigatewaymodelbalancersessionaffinityoutput.go: {}
   models/components/aigatewaymodeldatastoreref.go: {}
   models/components/aigatewaymodelformat.go: {}
   models/components/aigatewaymodelmodel.go: {}
@@ -13139,6 +13314,23 @@ trackedFiles:
   models/components/aigatewayruntimedefault.go: {}
   models/components/aigatewayruntimedefaultdeploymenttype.go: {}
   models/components/aigatewayservicetierfactor.go: {}
+  models/components/aigatewaysessionaffinitystorage.go: {}
+  models/components/aigatewaysessionaffinitystoragelocal.go: {}
+  models/components/aigatewaysessionaffinitystorageoutput.go: {}
+  models/components/aigatewaysessionaffinitystorageredisoutput.go: {}
+  models/components/aigatewaysettings.go: {}
+  models/components/aigatewaysettingsaccesspolicyengine.go: {}
+  models/components/aigatewaysettingsaccesspolicyengineaggregations.go: {}
+  models/components/aigatewaysettingsaggregations.go: {}
+  models/components/aigatewaysettingsbudgetstatus.go: {}
+  models/components/aigatewaysettingsbudgetstatusaggregations.go: {}
+  models/components/aigatewaysettingsobservability.go: {}
+  models/components/aigatewaysettingsobservabilityaccesslogs.go: {}
+  models/components/aigatewaysettingsobservabilityaccesslogsaggregations.go: {}
+  models/components/aigatewaysettingsobservabilityaggregations.go: {}
+  models/components/aigatewaysettingsobservabilitypayloadcapture.go: {}
+  models/components/aigatewaysettingsobservabilitypayloadcaptureaggregations.go: {}
+  models/components/aigatewaysettingsview.go: {}
   models/components/aigatewaysni.go: {}
   models/components/aigatewaytarget.go: {}
   models/components/aigatewaytargetanthropicconfig.go: {}
@@ -13412,9 +13604,7 @@ trackedFiles:
   models/components/authstrategyclientcredentials.go:
     id: e017bde03a9f
     pristine_git_object: bf6d9d0bc12e51697ebce4f3d2b1377da9d6539b
-  models/components/authstrategykeyauth.go:
-    id: f904feb47d7c
-    pristine_git_object: 0f9aa50de21e806ee86fe11fe9727729950698db
+  models/components/authstrategykeyauthadmin.go: {}
   models/components/authstrategyprincipals.go: {}
   models/components/availabilitydocument.go:
     id: 26ed4d6feed9
@@ -13862,6 +14052,7 @@ trackedFiles:
     id: eb6dbcc54668
     pristine_git_object: f49bde261c65eea5198578794c239c7498196af1
   models/components/controlplanesortquery.go: {}
+  models/components/coreentityavailableplugins.go: {}
   models/components/costbasispagepaginatedresponse.go: {}
   models/components/costmanagementtags.go: {}
   models/components/costtagheader.go: {}
@@ -14034,6 +14225,9 @@ trackedFiles:
     id: 2191aec14a59
     pristine_git_object: 7cd23f7be05446a7b947f9cdb08c68b38f319d9d
   models/components/creategroupbody.go: {}
+  models/components/creategroupkeybody.go: {}
+  models/components/creategroupkeybodyimported.go: {}
+  models/components/creategroupkeybodyv1.go: {}
   models/components/creategroupmembershipentrybody.go: {}
   models/components/creategrouptype.go: {}
   models/components/createidentityprovider.go:
@@ -14658,6 +14852,7 @@ trackedFiles:
   models/components/idpteamgroupmapping.go: {}
   models/components/idpteamgroupmappingscollection.go: {}
   models/components/imagetypeschema.go: {}
+  models/components/importapplicationcredentialrequest.go: {}
   models/components/importprincipalsrequest.go: {}
   models/components/ingestedeventpaginatedresponse.go: {}
   models/components/instancetype.go:
@@ -14750,9 +14945,15 @@ trackedFiles:
   models/components/kongbasicauth.go: {}
   models/components/kongdirectory.go: {}
   models/components/kongentitiesresponse.go: {}
+  models/components/kongentitytype.go: {}
   models/components/konggroup.go: {}
+  models/components/konggroupentitygroupmember.go: {}
+  models/components/konggroupfilterparameters.go: {}
+  models/components/konggroupkey.go: {}
+  models/components/konggroupkeywithsecret.go: {}
+  models/components/konggroupkind.go: {}
   models/components/konggroupmember.go: {}
-  models/components/konggroupmemberinput.go: {}
+  models/components/konggroupmemberrequest.go: {}
   models/components/konggroupmembershipentry.go: {}
   models/components/konggroupmembershiptype.go: {}
   models/components/konggrouptype.go: {}
@@ -14763,6 +14964,7 @@ trackedFiles:
   models/components/kongpassword.go: {}
   models/components/kongpasswordwithsecret.go: {}
   models/components/kongprincipal.go: {}
+  models/components/kongprincipalentitygroupmember.go: {}
   models/components/kongprincipalgroup.go: {}
   models/components/kongprincipalidentity.go: {}
   models/components/kongprincipalidentityauthserverclient.go: {}
@@ -14776,6 +14978,7 @@ trackedFiles:
   models/components/kongprincipalidentityoidcresponse.go: {}
   models/components/kongprincipalkey.go: {}
   models/components/kongprincipalkeywithsecret.go: {}
+  models/components/kongprincipalkind.go: {}
   models/components/kongprincipaltype.go: {}
   models/components/kongroute.go: {}
   models/components/kongservice.go: {}
@@ -14809,6 +15012,7 @@ trackedFiles:
   models/components/listaigatewaydataplanenodesresponse.go: {}
   models/components/listaigatewaydatastoresresponse.go: {}
   models/components/listaigatewaydatastoreusageresponse.go: {}
+  models/components/listaigatewayeffectivesettingsresponse.go: {}
   models/components/listaigatewayidentityprovidersresponse.go: {}
   models/components/listaigatewaymcpserversresponse.go: {}
   models/components/listaigatewaymodelprovidersresponse.go: {}
@@ -14975,6 +15179,7 @@ trackedFiles:
   models/components/listinvoicesparamsfilter.go: {}
   models/components/listkongbasicauths.go: {}
   models/components/listkongdirectories.go: {}
+  models/components/listkonggroupkeys.go: {}
   models/components/listkonggroupmembership.go: {}
   models/components/listkonggroups.go: {}
   models/components/listkongpasswords.go: {}
@@ -15080,6 +15285,12 @@ trackedFiles:
   models/components/logoutresponse.go:
     id: 48465c299ed5
     pristine_git_object: 38a0f53d8bb9e82b79b2969e7314a4df9108e1f6
+  models/components/lookupby.go: {}
+  models/components/lookupbyauthserverclient.go: {}
+  models/components/lookupbycpconsumer.go: {}
+  models/components/lookupbycustom.go: {}
+  models/components/lookupbyoidc.go: {}
+  models/components/lookupprincipalbody.go: {}
   models/components/managedcache.go: {}
   models/components/managedcacheaddonconfigresponse.go:
     id: 2114dd3e2ec4
@@ -15329,6 +15540,7 @@ trackedFiles:
     pristine_git_object: 8ef8b76eb80eb3d91e95ca5e466d1baa011b73a9
   models/components/partialvectordb.go: {}
   models/components/patchaigatewayrequest.go: {}
+  models/components/patchaigatewaysettingsrequest.go: {}
   models/components/patchaisettingsrequest.go: {}
   models/components/patchapicapabilitycontrols.go: {}
   models/components/patchapicapabilitycontrolsdeny.go: {}
@@ -15938,6 +16150,7 @@ trackedFiles:
   models/components/updateaigatewaymodelrequest.go: {}
   models/components/updateaigatewaypolicyrequest.go: {}
   models/components/updateaigatewayrequest.go: {}
+  models/components/updateaigatewaysettingsrequest.go: {}
   models/components/updateaigatewaysniforcertificaterequest.go: {}
   models/components/updateaigatewaysnirequest.go: {}
   models/components/updateaigatewayvaultrequest.go: {}
@@ -16027,6 +16240,7 @@ trackedFiles:
   models/components/updategatewayrequest.go: {}
   models/components/updategoogleanalytics4integration.go: {}
   models/components/updategoogletagmanagerintegration.go: {}
+  models/components/updategroupkeybody.go: {}
   models/components/updateidentityprovider.go:
     id: 58b0695daf0a
     pristine_git_object: f9a4ed98ac22ee7c0d16f945fa39ec2c41912ec3
@@ -16975,6 +17189,7 @@ trackedFiles:
   models/operations/fetchpluginschema.go:
     id: f8625348be58
     pristine_git_object: 838176e8bfb24596ed22c6df5467f01e04a97e90
+  models/operations/fetchprincipal.go: {}
   models/operations/fetchpublication.go:
     id: faf87a411c0a
     pristine_git_object: b946a36210fd66fc12a98c1da7546b7941706427
@@ -17011,6 +17226,7 @@ trackedFiles:
   models/operations/getaigatewaydataplanecertificate.go: {}
   models/operations/getaigatewaydatastore.go: {}
   models/operations/getaigatewaydebugcpoutput.go: {}
+  models/operations/getaigatewayeffectivesettingsaggregations.go: {}
   models/operations/getaigatewayexpectedconfigversion.go: {}
   models/operations/getaigatewayidentityprovider.go: {}
   models/operations/getaigatewaymcpserver.go: {}
@@ -17021,6 +17237,7 @@ trackedFiles:
   models/operations/getaigatewaypolicy.go: {}
   models/operations/getaigatewaypolicyschema.go: {}
   models/operations/getaigatewayruntimedefault.go: {}
+  models/operations/getaigatewaysettings.go: {}
   models/operations/getaigatewaysni.go: {}
   models/operations/getaigatewaysniforcertificate.go: {}
   models/operations/getaigatewayvault.go: {}
@@ -17489,6 +17706,7 @@ trackedFiles:
   models/operations/getvaultprovider.go: {}
   models/operations/getvaultprovidercredential.go: {}
   models/operations/getworkspace.go: {}
+  models/operations/importapplicationcredential.go: {}
   models/operations/importorgchart.go: {}
   models/operations/ingestmeteringevents.go: {}
   models/operations/installapp.go: {}
@@ -17521,6 +17739,7 @@ trackedFiles:
   models/operations/listaigatewaydataplanecertificates.go: {}
   models/operations/listaigatewaydatastores.go: {}
   models/operations/listaigatewaydatastoreusage.go: {}
+  models/operations/listaigatewayeffectivesettings.go: {}
   models/operations/listaigatewayidentityproviders.go: {}
   models/operations/listaigatewaymcpservers.go: {}
   models/operations/listaigatewaymodelproviders.go: {}
@@ -17583,6 +17802,7 @@ trackedFiles:
   models/operations/listauthserverclienttokens.go: {}
   models/operations/listauthservers.go: {}
   models/operations/listauthserverscopes.go: {}
+  models/operations/listavailableplugins.go: {}
   models/operations/listbasicauth.go:
     id: 956645aaf7cb
     pristine_git_object: 317759d239059bd9551c71a537e583409e3ccd26
@@ -18009,6 +18229,7 @@ trackedFiles:
     pristine_git_object: 505b2261c96db7e11d272d276a262eaf5c2fccef
   models/operations/overridecustomerentitlement.go: {}
   models/operations/patchaigateway.go: {}
+  models/operations/patchaigatewaysettings.go: {}
   models/operations/patchaisettings.go: {}
   models/operations/patchapipackage.go:
     id: a8d1bc622fda
@@ -18185,6 +18406,7 @@ trackedFiles:
   models/operations/updateaigatewaymodelprovider.go: {}
   models/operations/updateaigatewaypolicy.go: {}
   models/operations/updateaigatewayruntimedefault.go: {}
+  models/operations/updateaigatewaysettings.go: {}
   models/operations/updateaigatewaysni.go: {}
   models/operations/updateaigatewaysniforcertificate.go: {}
   models/operations/updateaigatewayvault.go: {}
@@ -18635,6 +18857,7 @@ trackedFiles:
   plugins.go:
     id: acdf5ead447c
     pristine_git_object: 2749e81cf486d1196311fa84f2c745da9f165ba7
+  pluginservice.go: {}
   portalauditlogs.go:
     id: f82459f6803b
     pristine_git_object: f60f899e5eae186388adab72b104cdecce255a64
@@ -19793,10 +20016,10 @@ examples:
   create-app-auth-strategy:
     speakeasy-default-create-app-auth-strategy:
       requestBody:
-        application/json: {"name": "<value>", "display_name": "Theo_Boyer", "strategy_type": "key_auth", "configs": {"key-auth": {}}}
+        application/json: {"name": "<value>", "display_name": "Theo_Boyer", "strategy_type": "key_auth", "configs": {"key-auth": {"allow_key_import": false}}}
       responses:
         "201":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "display_name": "Joana.Mann", "strategy_type": "key_auth", "configs": {"key-auth": {}}, "active": true, "dcr_provider": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "provider_type": "http"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "supports_multiple_credentials": true}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "display_name": "Joana.Mann", "strategy_type": "key_auth", "configs": {"key-auth": {"allow_key_import": false}}, "active": true, "dcr_provider": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "provider_type": "http"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "supports_multiple_credentials": true}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -19825,7 +20048,7 @@ examples:
           authStrategyId: "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "display_name": "Abdiel_Pacocha", "strategy_type": "key_auth", "configs": {"key-auth": {}}, "active": true, "dcr_provider": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "provider_type": "curity"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "supports_multiple_credentials": true}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "display_name": "Abdiel_Pacocha", "strategy_type": "key_auth", "configs": {"key-auth": {"allow_key_import": false}}, "active": true, "dcr_provider": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "provider_type": "curity"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "supports_multiple_credentials": true}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -19861,7 +20084,7 @@ examples:
         application/json: {"labels": {"env": "test"}}
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "display_name": "Ora_MacGyver-Waelchi", "strategy_type": "key_auth", "configs": {"key-auth": {}}, "active": false, "dcr_provider": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "provider_type": "azureAd"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "supports_multiple_credentials": true}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "display_name": "Ora_MacGyver-Waelchi", "strategy_type": "key_auth", "configs": {"key-auth": {"allow_key_import": false}}, "active": false, "dcr_provider": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "provider_type": "azureAd"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "supports_multiple_credentials": true}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -23512,7 +23735,7 @@ examples:
           applicationId: "bc3b2496-bca7-405d-87d7-f1f939c83744"
       responses:
         "200":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"]}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -23546,7 +23769,7 @@ examples:
           applicationId: "1e48f599-4da4-4b26-8f1d-0bc5457ba8ea"
       responses:
         "200":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"]}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -29142,7 +29365,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"]}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4, "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4, "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -42247,7 +42470,7 @@ examples:
         application/json: {"labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "active": true}
       responses:
         "201":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "crushing quarrelsomely behind after ouch stock as detective", "metadata": null, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "crushing quarrelsomely behind after ouch stock as detective", "kind": "user", "metadata": null, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -42301,7 +42524,7 @@ examples:
         application/json: {"labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "active": true}
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "skyline as pish unlike", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "skyline as pish unlike", "kind": "agent", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -42320,7 +42543,7 @@ examples:
         application/json: {"labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "active": true}
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "less given lay a ultimately", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "less given lay a ultimately", "kind": "user", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "max_length", "maximum": 8, "source": "body", "reason": "must not have more than 8 characters"}]}
         "401":
@@ -42337,7 +42560,7 @@ examples:
           principalId: "4b099dd9-8e28-4467-8220-56decc9f8657"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "around meh gah consequently upside-down legging analogy psst psst restfully", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "around meh gah consequently upside-down legging analogy psst psst restfully", "kind": "agent", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -42977,7 +43200,7 @@ examples:
           sort: "created_at desc"
       responses:
         "200":
-          application/json: {"meta": {"page": {"next": "/Library", "previous": "/selinux", "size": 10}}, "data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "blissfully tightly darn huzzah", "metadata": {"key": "<value>"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}]}
+          application/json: {"meta": {"page": {"next": "/Library", "previous": "/selinux", "size": 10}}, "data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "blissfully tightly darn huzzah", "kind": "user", "metadata": {"key": "<value>"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}]}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -42993,7 +43216,7 @@ examples:
         application/json: {"name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}}
       responses:
         "201":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "description": "dreamily rout as", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "team_manager": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "display_name": "josh", "email": "josh@acme.com"}}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "description": "dreamily rout as", "kind": "group", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "team_manager": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "display_name": "josh", "email": "josh@acme.com"}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -43014,7 +43237,7 @@ examples:
           sort: "created_at desc"
       responses:
         "200":
-          application/json: {"meta": {"page": {"next": "/srv", "previous": "/usr/ports", "size": 10}}, "data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "description": "wonderfully squid aw polished zowie redevelop", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "team_manager": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "display_name": "josh", "email": "josh@acme.com"}}]}
+          application/json: {"meta": {"page": {"next": "/srv", "previous": "/usr/ports", "size": 10}}, "data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "description": "wonderfully squid aw polished zowie redevelop", "kind": "team", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "team_manager": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "display_name": "josh", "email": "josh@acme.com"}}]}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -43027,7 +43250,7 @@ examples:
           groupId: "25a6da92-84da-492f-95e8-e70d01b3b4fa"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "description": "quirkily fiercely hard-to-find perky while fooey gee", "metadata": {"key": true}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "team_manager": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "display_name": "josh", "email": "josh@acme.com"}}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "description": "quirkily fiercely hard-to-find perky while fooey gee", "kind": "group", "metadata": {"key": true}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "team_manager": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "display_name": "josh", "email": "josh@acme.com"}}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -43044,7 +43267,7 @@ examples:
         application/json: {"name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}}
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "description": "geez shovel pause", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "team_manager": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "display_name": "josh", "email": "josh@acme.com"}}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "description": "geez shovel pause", "kind": "group", "metadata": {}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "team_manager": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "display_name": "josh", "email": "josh@acme.com"}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -43078,7 +43301,7 @@ examples:
           page: {"size": 10, "after": "ewogICJpZCI6ICJoZWxsbyB3b3JsZCIKfQ", "before": "ewogICJpZCI6ICJoZWxsbyB3b3JsZCIKfQ"}
       responses:
         "200":
-          application/json: {"meta": {"page": {"next": null, "previous": "/private/tmp", "size": 10}}, "data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "type": "principal"}, "created_at": "2022-11-04T20:10:06.927Z"}]}
+          application/json: {"meta": {"page": {"next": null, "previous": "/private/tmp", "size": 10}}, "data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "type": "principal", "entity_type": "principal", "kind": "agent"}, "created_at": "2022-11-04T20:10:06.927Z"}]}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -43092,10 +43315,10 @@ examples:
           directoryId: "5bd0e5c2-a2dc-4dbd-a623-64d8dca780bf"
           groupId: "abdaa2cb-9f3e-46ba-a3b6-89a1b8f72bf5"
       requestBody:
-        application/json: {"member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "type": "principal"}}
+        application/json: {"member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}}
       responses:
         "201":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "type": "principal"}, "created_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "type": "principal", "entity_type": "principal", "kind": "user"}, "created_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -43136,7 +43359,7 @@ examples:
           groupMembershipId: "9716bc2e-781f-442a-b0e6-5d601345bc8a"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "type": "group"}, "created_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "type": "group", "entity_type": "principal", "kind": "user"}, "created_at": "2022-11-04T20:10:06.927Z"}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -43685,7 +43908,7 @@ examples:
           page[size]: 20
       responses:
         "200":
-          application/json: {"data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 41050, "created_by": "ddab8ad0-7c78-4ae9-ae2b-fd0aa34b135f", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}}], "meta": {"page": {"next": "/var", "previous": "/opt/include", "size": 10}}}
+          application/json: {"data": [{"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 41050, "created_by": "ddab8ad0-7c78-4ae9-ae2b-fd0aa34b135f", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}, "enforcement": {"state": "blocking", "reason": "scope_not_evaluable", "outranked_by": {"id": "eddab8ad-07c7-48ae-b9e2-bfd0aa34b135"}, "withheld_count": 257389, "unread_fields": []}}], "meta": {"page": {"next": "/var", "previous": "/opt/include", "size": 10}}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -43698,7 +43921,7 @@ examples:
         application/json: {"name": "<value>", "priority": 100, "scope": {"filters": "<value>"}, "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory"}
       responses:
         "201":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 745391, "created_by": "781e388a-1373-40b1-8121-81c403d76066", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 745391, "created_by": "781e388a-1373-40b1-8121-81c403d76066", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}, "enforcement": {"state": "not_enforced", "reason": "scope_not_evaluable", "outranked_by": "<value>", "withheld_count": 487308, "unread_fields": []}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "dependent_fields", "reason": "is a required field", "dependents": ["<value 1>", "<value 2>"], "source": "body"}]}
         "401":
@@ -43712,7 +43935,7 @@ examples:
           budgetId: "bcf6e5b6-0072-497e-b048-c7ef21426f0c"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 192078, "created_by": "7962ebb6-53d0-4f13-b72b-facd913ddbc3", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory", "validity": null}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 192078, "created_by": "7962ebb6-53d0-4f13-b72b-facd913ddbc3", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory", "validity": null, "enforcement": {"state": "blocking", "reason": "rule_limit", "outranked_by": "<value>", "withheld_count": 707854, "unread_fields": []}}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -43728,7 +43951,7 @@ examples:
         application/json: {"name": "<value>", "priority": 100, "scope": {"filters": "<value>"}, "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory"}
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 206179, "created_by": "0ae3f426-eceb-494b-b1a6-10545399db49", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "<value>"}, "priority": 206179, "created_by": "0ae3f426-eceb-494b-b1a6-10545399db49", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "exempt", "limit": null, "window": null, "posture": null, "validity": {"starts_at": "<value>", "ends_at": "<value>"}, "enforcement": {"state": "off", "reason": null, "outranked_by": null, "withheld_count": null, "unread_fields": ["subject_type"]}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "to", "rule": "min_time", "minimum": "2026-10-01T00:00:00Z", "source": "body", "reason": "must be no earlier than 2026-10-01T00:00:00Z"}]}
         "401":
@@ -43787,7 +44010,7 @@ examples:
           budgetId: "96073acc-35ba-4b16-b806-5d6bbefdb11d"
       responses:
         "200":
-          application/json: {"budget": {"id": "6e1d57f8-c4d7-4db6-a549-9fdb894e40e5"}, "thresholds": [], "channels": [], "message": null, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"budget": {"id": "6e1d57f8-c4d7-4db6-a549-9fdb894e40e5"}, "thresholds": [], "channels": [], "recipients": {"subject": false, "team_manager": {"levels": 8498}}, "actions": [], "message": null, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "to", "rule": "min_time", "minimum": "2026-10-01T00:00:00Z", "source": "body", "reason": "must be no earlier than 2026-10-01T00:00:00Z"}]}
         "401":
@@ -43802,10 +44025,10 @@ examples:
         path:
           budgetId: "b6423463-cf85-4ad1-a987-ef1ddbb33771"
       requestBody:
-        application/json: {"thresholds": [{"percent": 690517}], "managed_by": {"owner": "terraform"}}
+        application/json: {"managed_by": {"owner": "terraform"}}
       responses:
         "200":
-          application/json: {"budget": {"id": "136719bb-85b3-42ce-a352-a64ec00872cd"}, "thresholds": [], "channels": [], "message": {"subject": "<value>", "body": "<value>"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"budget": {"id": "136719bb-85b3-42ce-a352-a64ec00872cd"}, "thresholds": [], "channels": [], "recipients": {"subject": false, "team_manager": {"levels": 744483}}, "actions": [], "message": {"subject": "<value>", "body": "<value>"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "max_items", "maximum": 8, "source": "body", "reason": "must not have more than 8 characters"}]}
         "401":
@@ -43868,7 +44091,7 @@ examples:
           eventId: "d9231635-1342-4b3f-9d8d-3954c292bc2e"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "budget": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "labels": {"env": "test"}, "managed_by": {"owner": "terraform"}, "scope": {"filters": "<value>", "each": "team"}, "priority": 473593, "created_by": "16fecfdf-f1ec-438c-8b80-7fda9b5e0f34", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "effect": "limit", "limit": {"value": "<value>", "currency": "USD"}, "window": {"type": "fixed", "interval": "<value>", "anchored_at": "<value>"}, "posture": "advisory", "validity": null}, "threshold": {"percent": 553546}, "value": "<value>", "window": {"starts_at": "2025-03-28T21:59:20.603Z", "ends_at": "2025-04-27T19:48:13.287Z"}, "limit": {"value": "<value>", "currency": "USD"}, "consumed": {"value": "<value>", "currency": "USD"}, "fired_at": "2026-09-11T00:52:59.608Z", "deliveries": [], "kind": "threshold"}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "budget": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}, "threshold": {"percent": 553546}, "value": "<value>", "window": {"starts_at": "2025-03-28T21:59:20.603Z", "ends_at": "2025-04-27T19:48:13.287Z"}, "limit": {"value": "<value>", "currency": "USD"}, "consumed": {"value": "<value>", "currency": "USD"}, "fired_at": "2026-09-11T00:52:59.608Z", "deliveries": [], "recipient_deliveries": [{"recipient": "subject", "updated_at": "2022-11-04T20:10:06.927Z", "status": "pending", "error": null, "addresses_published": null, "managers_truncated": null}], "kind": "threshold"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "dependent_fields", "reason": "is a required field", "dependents": ["<value 1>", "<value 2>"], "source": "body"}]}
         "401":
@@ -43962,6 +44185,8 @@ examples:
           application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
         "404":
           application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "max_length", "maximum": 8, "source": "body", "reason": "must not have more than 8 characters"}]}
   list-cost-exports:
     speakeasy-default-list-cost-exports:
       parameters:
@@ -44205,6 +44430,149 @@ examples:
           application/json: {}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "404":
+          application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+  list-available-plugins:
+    speakeasy-default-list-available-plugins:
+      parameters:
+        path:
+          controlPlaneId: "9524ec7d-36d9-465d-a8c5-83a3c9390458"
+      responses:
+        "200":
+          application/json: {"names": ["<value 1>", "<value 2>", "<value 3>"]}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "to", "rule": "max_time", "maximum": "2026-10-31T23:59:59Z", "source": "body", "reason": "must be no later than 2026-10-31T23:59:59Z"}]}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+  import-application-credential:
+    speakeasy-default-import-application-credential:
+      parameters:
+        path:
+          portalId: "f32d905a-ed33-46a3-a093-d8f536af9a8a"
+          applicationId: "0f5765f3-e025-482e-9de4-5f2a1532280d"
+      requestBody:
+        application/json: {"key": "example-key-4f8a2c9e1b7d3056af92ce48bd710e5c", "display_name": "My API Key"}
+      responses:
+        "201":
+          application/json: {"type": "api_key", "id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "display_name": "Jacquelyn_Pagac56", "created_at": "2022-11-04T20:10:06.927Z"}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "404":
+          application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+        "409":
+          application/problem+json: {"status": 409, "title": "Conflict", "type": "https://httpstatuses.com/409", "instance": "kong:trace:1234567890", "detail": "Conflict"}
+  get-ai-gateway-settings:
+    speakeasy-default-get-ai-gateway-settings:
+      parameters:
+        path:
+          gatewayId: "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
+        query:
+          view: "stored"
+      responses:
+        "200":
+          application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "to", "rule": "min_time", "minimum": "2026-10-01T00:00:00Z", "source": "body", "reason": "must be no earlier than 2026-10-01T00:00:00Z"}]}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "404":
+          application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+        "429":
+          application/problem+json: {"status": 429, "title": "Too Many Requests", "type": "https://httpstatuses.com/429", "instance": "kong:trace:1234567890", "detail": "Too Many Requests"}
+  update-ai-gateway-settings:
+    speakeasy-default-update-ai-gateway-settings:
+      parameters:
+        path:
+          gatewayId: "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
+      requestBody:
+        application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}}
+      responses:
+        "200":
+          application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "404":
+          application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+        "429":
+          application/problem+json: {"status": 429, "title": "Too Many Requests", "type": "https://httpstatuses.com/429", "instance": "kong:trace:1234567890", "detail": "Too Many Requests"}
+  patch-ai-gateway-settings:
+    speakeasy-default-patch-ai-gateway-settings:
+      parameters:
+        path:
+          gatewayId: "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
+      requestBody:
+        application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}}
+      responses:
+        "200":
+          application/json: {"observability": {"access_logs": {"enabled": true}, "payload_capture": {"enabled": true, "sampling_rule": "consumer.username == 'support-bot'"}}, "budget_status": {"exposed": false}, "access_policy_engine": {"enabled": true}, "labels": {"category": "finance"}, "managed_by": {"owner": "terraform"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "dependent_fields", "reason": "is a required field", "dependents": ["<value 1>"], "source": "body"}]}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "404":
+          application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+        "429":
+          application/problem+json: {"status": 429, "title": "Too Many Requests", "type": "https://httpstatuses.com/429", "instance": "kong:trace:1234567890", "detail": "Too Many Requests"}
+  list-ai-gateway-effective-settings:
+    speakeasy-default-list-ai-gateway-effective-settings:
+      parameters:
+        query:
+          page[size]: 10
+          page[number]: 1
+      responses:
+        "200":
+          application/json: {"data": [], "meta": {"page": {"number": 1, "size": 10, "total": 100}}}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "enum", "reason": "is a required field", "choices": ["<value 1>", "<value 2>", "<value 3>"], "source": "body"}]}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "429":
+          application/problem+json: {"status": 429, "title": "Too Many Requests", "type": "https://httpstatuses.com/429", "instance": "kong:trace:1234567890", "detail": "Too Many Requests"}
+  get-ai-gateway-effective-settings-aggregations:
+    speakeasy-default-get-ai-gateway-effective-settings-aggregations:
+      responses:
+        "200":
+          application/json: {"total_gateways": 12, "settings": {"access_policy_engine": {"enabled_count": 4}, "budget_status": {"exposed_count": 12}, "observability": {"access_logs": {"enabled_count": 9}, "payload_capture": {"enabled_count": 2}}}}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "429":
+          application/problem+json: {"status": 429, "title": "Too Many Requests", "type": "https://httpstatuses.com/429", "instance": "kong:trace:1234567890", "detail": "Too Many Requests"}
+  fetchPrincipal:
+    speakeasy-default-fetch-principal:
+      parameters:
+        path:
+          directoryId: "b74dc1d1-f613-44c2-ac08-60fa0ae804f8"
+        query:
+          include_inactive: false
+      requestBody:
+        application/json: {"fetch_by": {"type": "auth_server_client", "auth_server_id": "d810d20e-f763-4167-bcba-4ddaea5816a0", "client_id": "<id>"}}
+      responses:
+        "200":
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "description": "pause giving absentmindedly freely premise unwieldy suffocate statue", "kind": "user", "metadata": {"key": "<value>"}, "labels": {"env": "test"}, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "provisioned_by": "konnect_user", "active": true}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "source": "body", "reason": "is a required field"}]}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":

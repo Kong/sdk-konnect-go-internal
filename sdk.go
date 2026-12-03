@@ -2,7 +2,7 @@
 
 package sdkkonnectgo
 
-// Generated from OpenAPI doc version 3.21.6 and generator version 2.968.17
+// Generated from OpenAPI doc version 3.22.2 and generator version 2.969.4
 
 import (
 	"context"
@@ -412,6 +412,8 @@ type SDK struct {
 	AIGatewayConfigStores *AIGatewayConfigStores
 	// Datastores that back AI Gateway policies and models, such as Redis and vector database connections.
 	AIGatewayDatastores *AIGatewayDatastores
+	// Settings that apply to all traffic of an AI Gateway.
+	AIGatewaySettings *AIGatewaySettings
 	// Configure which request headers are captured as cost tags on AI usage events. The configuration applies to the organization in the region the request is sent to.
 	AIGatewayCostManagementTags *AIGatewayCostManagementTags
 	Dashboards                  *Dashboards
@@ -434,7 +436,7 @@ type SDK struct {
 	UsageEvents *UsageEvents
 	// Budgets set spending limits, or exemptions from them, for parts of the organization's usage. These operations manage budgets and their notification rules, and read balances, firings, and notification events.
 	Budgets *Budgets
-	// Notification channels are the email recipient lists and Slack incoming webhooks that budget alerts go to. These operations manage the channels and send test messages.
+	// Notification channels are the email recipient lists, Slack incoming webhooks, and Konnect webhook channels that budget alerts go to. These operations manage the channels and send test messages.
 	NotificationChannels *NotificationChannels
 	// Exports copy the organization's cost and usage data into files to download. These operations manage one-time exports and export schedules, and download the files.
 	Exports *Exports
@@ -446,6 +448,7 @@ type SDK struct {
 	DPCertificates *DPCertificates
 	// Custom Plugin Schemas
 	CustomPluginSchemas *CustomPluginSchemas
+	PluginService       *PluginService
 	// A target is an IP address or hostname with a port that identifies an instance of a backend service. Every upstream can have many targets, and the targets can be dynamically added, modified, or deleted. Changes take effect on the fly.
 	// <br><br>
 	// To disable a target, post a new one with `weight=0`, or use the `DELETE` method to accomplish the same.
@@ -622,12 +625,12 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "0.10.0",
+		SDKVersion: "0.11.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.10.0 2.968.17 3.21.6 github.com/Kong/sdk-konnect-go",
-			SDKVersion:        "0.10.0",
-			GenVersion:        "2.968.17",
-			OpenAPIDocVersion: "3.21.6",
+			UserAgent:         "speakeasy-sdk/go 0.11.0 2.969.4 3.22.2 github.com/Kong/sdk-konnect-go",
+			SDKVersion:        "0.11.0",
+			GenVersion:        "2.969.4",
+			OpenAPIDocVersion: "3.22.2",
 			ServerList:        ServerList,
 		},
 		hooks: hooks.New(),
@@ -793,6 +796,7 @@ func New(opts ...SDKOption) *SDK {
 	sdk.AIGatewayAuthStrategies = newAIGatewayAuthStrategies(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewayConfigStores = newAIGatewayConfigStores(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewayDatastores = newAIGatewayDatastores(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.AIGatewaySettings = newAIGatewaySettings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewayCostManagementTags = newAIGatewayCostManagementTags(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Dashboards = newDashboards(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Mesh = newMesh(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -811,6 +815,7 @@ func New(opts ...SDKOption) *SDK {
 	sdk.DPNodes = newDPNodes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DPCertificates = newDPCertificates(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.CustomPluginSchemas = newCustomPluginSchemas(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.PluginService = newPluginService(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Targets = newTargets(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ConfigStores = newConfigStores(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ConfigStoreSecrets = newConfigStoreSecrets(sdk, sdk.sdkConfiguration, sdk.hooks)

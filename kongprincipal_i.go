@@ -19,6 +19,21 @@ type KongPrincipalSDK interface {
 	// Retrieves a paginated list of all principals within the specified directory.
 	// Results can be sorted by display_name, created_at, or updated_at.
 	ListPrincipals(ctx context.Context, request operations.ListPrincipalsRequest, opts ...operations.Option) (*operations.ListPrincipalsResponse, error)
+	// FetchPrincipal - Look up a Principal by identity
+	// Resolves the single principal that holds the requested identity.
+	// Read-only: the endpoint never creates or modifies principals or
+	// identities.
+	//
+	// The per-directory uniqueness of identities guarantees at most one
+	// match. `404` when no principal holds the identity.
+	//
+	// By default only active principals resolve; set `include_inactive` to
+	// also resolve inactive (deactivated) principals. The response's
+	// `active` field reports the state either way.
+	//
+	// For `custom` identities, reserved `kong:` keys match
+	// case-insensitively; customer-defined keys match exactly.
+	FetchPrincipal(ctx context.Context, request operations.FetchPrincipalRequest, opts ...operations.Option) (*operations.FetchPrincipalResponse, error)
 	// ImportOrgChart - Import user principals from a canonical CSV
 	// Imports user principals in bulk from a canonical CSV file. Each row
 	// creates one user principal — tagged hris_import, stamped with the

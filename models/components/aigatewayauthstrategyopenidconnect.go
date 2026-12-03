@@ -24,6 +24,21 @@ func (e AIGatewayAuthStrategyOpenIDConnectAuthMethods) ToPointer() *AIGatewayAut
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectAuthMethodsValues returns every known AIGatewayAuthStrategyOpenIDConnectAuthMethods value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectAuthMethodsValues() []AIGatewayAuthStrategyOpenIDConnectAuthMethods {
+	return []AIGatewayAuthStrategyOpenIDConnectAuthMethods{
+		AIGatewayAuthStrategyOpenIDConnectAuthMethodsAuthorizationCode,
+		AIGatewayAuthStrategyOpenIDConnectAuthMethodsBearer,
+		AIGatewayAuthStrategyOpenIDConnectAuthMethodsClientCredentials,
+		AIGatewayAuthStrategyOpenIDConnectAuthMethodsIntrospection,
+		AIGatewayAuthStrategyOpenIDConnectAuthMethodsKongOauth2,
+		AIGatewayAuthStrategyOpenIDConnectAuthMethodsPassword,
+		AIGatewayAuthStrategyOpenIDConnectAuthMethodsRefreshToken,
+		AIGatewayAuthStrategyOpenIDConnectAuthMethodsSession,
+		AIGatewayAuthStrategyOpenIDConnectAuthMethodsUserinfo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectAuthMethods) IsExact() bool {
 	if e != nil {
@@ -49,6 +64,16 @@ func (e AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSite) ToPointer
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSiteValues returns every known AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSite value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSiteValues() []AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSite {
+	return []AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSite{
+		AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSiteDefault,
+		AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSiteLax,
+		AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSiteNone,
+		AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSiteStrict,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectAuthorizationCookieSameSite) IsExact() bool {
 	if e != nil {
@@ -71,6 +96,16 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectBearerTokenParamType) ToPointer() *AIGatewayAuthStrategyOpenIDConnectBearerTokenParamType {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectBearerTokenParamTypeValues returns every known AIGatewayAuthStrategyOpenIDConnectBearerTokenParamType value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectBearerTokenParamTypeValues() []AIGatewayAuthStrategyOpenIDConnectBearerTokenParamType {
+	return []AIGatewayAuthStrategyOpenIDConnectBearerTokenParamType{
+		AIGatewayAuthStrategyOpenIDConnectBearerTokenParamTypeBody,
+		AIGatewayAuthStrategyOpenIDConnectBearerTokenParamTypeCookie,
+		AIGatewayAuthStrategyOpenIDConnectBearerTokenParamTypeHeader,
+		AIGatewayAuthStrategyOpenIDConnectBearerTokenParamTypeQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -106,6 +141,25 @@ func (e AIGatewayAuthStrategyOpenIDConnectClientAlg) ToPointer() *AIGatewayAuthS
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectClientAlgValues returns every known AIGatewayAuthStrategyOpenIDConnectClientAlg value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectClientAlgValues() []AIGatewayAuthStrategyOpenIDConnectClientAlg {
+	return []AIGatewayAuthStrategyOpenIDConnectClientAlg{
+		AIGatewayAuthStrategyOpenIDConnectClientAlgEs256,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgEs384,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgEs512,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgEdDsa,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgHs256,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgHs384,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgHs512,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgPs256,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgPs384,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgPs512,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgRs256,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgRs384,
+		AIGatewayAuthStrategyOpenIDConnectClientAlgRs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectClientAlg) IsExact() bool {
 	if e != nil {
@@ -133,6 +187,19 @@ func (e AIGatewayAuthStrategyOpenIDConnectClientAuth) ToPointer() *AIGatewayAuth
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectClientAuthValues returns every known AIGatewayAuthStrategyOpenIDConnectClientAuth value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectClientAuthValues() []AIGatewayAuthStrategyOpenIDConnectClientAuth {
+	return []AIGatewayAuthStrategyOpenIDConnectClientAuth{
+		AIGatewayAuthStrategyOpenIDConnectClientAuthClientSecretBasic,
+		AIGatewayAuthStrategyOpenIDConnectClientAuthClientSecretJwt,
+		AIGatewayAuthStrategyOpenIDConnectClientAuthClientSecretPost,
+		AIGatewayAuthStrategyOpenIDConnectClientAuthNone,
+		AIGatewayAuthStrategyOpenIDConnectClientAuthPrivateKeyJwt,
+		AIGatewayAuthStrategyOpenIDConnectClientAuthSelfSignedTLSClientAuth,
+		AIGatewayAuthStrategyOpenIDConnectClientAuthTLSClientAuth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectClientAuth) IsExact() bool {
 	if e != nil {
@@ -154,6 +221,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamType) ToPointer() *AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamType {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamTypeValues returns every known AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamType value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamTypeValues() []AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamType {
+	return []AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamType{
+		AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamTypeBody,
+		AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamTypeHeader,
+		AIGatewayAuthStrategyOpenIDConnectClientCredentialsParamTypeQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -394,6 +470,15 @@ func (e AIGatewayAuthStrategyOpenIDConnectAuthProvider) ToPointer() *AIGatewayAu
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectAuthProviderValues returns every known AIGatewayAuthStrategyOpenIDConnectAuthProvider value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectAuthProviderValues() []AIGatewayAuthStrategyOpenIDConnectAuthProvider {
+	return []AIGatewayAuthStrategyOpenIDConnectAuthProvider{
+		AIGatewayAuthStrategyOpenIDConnectAuthProviderAws,
+		AIGatewayAuthStrategyOpenIDConnectAuthProviderAzure,
+		AIGatewayAuthStrategyOpenIDConnectAuthProviderGcp,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectAuthProvider) IsExact() bool {
 	if e != nil {
@@ -603,6 +688,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectSentinelRole) ToPointer() *AIGatewayAuthStrategyOpenIDConnectSentinelRole {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectSentinelRoleValues returns every known AIGatewayAuthStrategyOpenIDConnectSentinelRole value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectSentinelRoleValues() []AIGatewayAuthStrategyOpenIDConnectSentinelRole {
+	return []AIGatewayAuthStrategyOpenIDConnectSentinelRole{
+		AIGatewayAuthStrategyOpenIDConnectSentinelRoleAny,
+		AIGatewayAuthStrategyOpenIDConnectSentinelRoleMaster,
+		AIGatewayAuthStrategyOpenIDConnectSentinelRoleSlave,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -840,6 +934,14 @@ func (e AIGatewayAuthStrategyOpenIDConnectClusterCacheStrategy) ToPointer() *AIG
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectClusterCacheStrategyValues returns every known AIGatewayAuthStrategyOpenIDConnectClusterCacheStrategy value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectClusterCacheStrategyValues() []AIGatewayAuthStrategyOpenIDConnectClusterCacheStrategy {
+	return []AIGatewayAuthStrategyOpenIDConnectClusterCacheStrategy{
+		AIGatewayAuthStrategyOpenIDConnectClusterCacheStrategyOff,
+		AIGatewayAuthStrategyOpenIDConnectClusterCacheStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectClusterCacheStrategy) IsExact() bool {
 	if e != nil {
@@ -861,6 +963,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectConsumerBy) ToPointer() *AIGatewayAuthStrategyOpenIDConnectConsumerBy {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectConsumerByValues returns every known AIGatewayAuthStrategyOpenIDConnectConsumerBy value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectConsumerByValues() []AIGatewayAuthStrategyOpenIDConnectConsumerBy {
+	return []AIGatewayAuthStrategyOpenIDConnectConsumerBy{
+		AIGatewayAuthStrategyOpenIDConnectConsumerByCustomID,
+		AIGatewayAuthStrategyOpenIDConnectConsumerByID,
+		AIGatewayAuthStrategyOpenIDConnectConsumerByUsername,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -890,6 +1001,21 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectDisableSession) ToPointer() *AIGatewayAuthStrategyOpenIDConnectDisableSession {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectDisableSessionValues returns every known AIGatewayAuthStrategyOpenIDConnectDisableSession value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectDisableSessionValues() []AIGatewayAuthStrategyOpenIDConnectDisableSession {
+	return []AIGatewayAuthStrategyOpenIDConnectDisableSession{
+		AIGatewayAuthStrategyOpenIDConnectDisableSessionAuthorizationCode,
+		AIGatewayAuthStrategyOpenIDConnectDisableSessionBearer,
+		AIGatewayAuthStrategyOpenIDConnectDisableSessionClientCredentials,
+		AIGatewayAuthStrategyOpenIDConnectDisableSessionIntrospection,
+		AIGatewayAuthStrategyOpenIDConnectDisableSessionKongOauth2,
+		AIGatewayAuthStrategyOpenIDConnectDisableSessionPassword,
+		AIGatewayAuthStrategyOpenIDConnectDisableSessionRefreshToken,
+		AIGatewayAuthStrategyOpenIDConnectDisableSessionSession,
+		AIGatewayAuthStrategyOpenIDConnectDisableSessionUserinfo,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -947,6 +1073,15 @@ func (e AIGatewayAuthStrategyOpenIDConnectIDTokenParamType) ToPointer() *AIGatew
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectIDTokenParamTypeValues returns every known AIGatewayAuthStrategyOpenIDConnectIDTokenParamType value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectIDTokenParamTypeValues() []AIGatewayAuthStrategyOpenIDConnectIDTokenParamType {
+	return []AIGatewayAuthStrategyOpenIDConnectIDTokenParamType{
+		AIGatewayAuthStrategyOpenIDConnectIDTokenParamTypeBody,
+		AIGatewayAuthStrategyOpenIDConnectIDTokenParamTypeHeader,
+		AIGatewayAuthStrategyOpenIDConnectIDTokenParamTypeQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectIDTokenParamType) IsExact() bool {
 	if e != nil {
@@ -974,6 +1109,19 @@ func (e AIGatewayAuthStrategyOpenIDConnectIgnoreSignature) ToPointer() *AIGatewa
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectIgnoreSignatureValues returns every known AIGatewayAuthStrategyOpenIDConnectIgnoreSignature value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectIgnoreSignatureValues() []AIGatewayAuthStrategyOpenIDConnectIgnoreSignature {
+	return []AIGatewayAuthStrategyOpenIDConnectIgnoreSignature{
+		AIGatewayAuthStrategyOpenIDConnectIgnoreSignatureAuthorizationCode,
+		AIGatewayAuthStrategyOpenIDConnectIgnoreSignatureClientCredentials,
+		AIGatewayAuthStrategyOpenIDConnectIgnoreSignatureIntrospection,
+		AIGatewayAuthStrategyOpenIDConnectIgnoreSignaturePassword,
+		AIGatewayAuthStrategyOpenIDConnectIgnoreSignatureRefreshToken,
+		AIGatewayAuthStrategyOpenIDConnectIgnoreSignatureSession,
+		AIGatewayAuthStrategyOpenIDConnectIgnoreSignatureUserinfo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectIgnoreSignature) IsExact() bool {
 	if e != nil {
@@ -996,6 +1144,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectIntrospectionAccept) ToPointer() *AIGatewayAuthStrategyOpenIDConnectIntrospectionAccept {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectIntrospectionAcceptValues returns every known AIGatewayAuthStrategyOpenIDConnectIntrospectionAccept value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectIntrospectionAcceptValues() []AIGatewayAuthStrategyOpenIDConnectIntrospectionAccept {
+	return []AIGatewayAuthStrategyOpenIDConnectIntrospectionAccept{
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionAcceptApplicationJSON,
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionAcceptApplicationJwt,
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionAcceptApplicationTokenIntrospectionPlusJwt,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1026,6 +1183,19 @@ func (e AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethod) ToPoi
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethodValues returns every known AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethod value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethodValues() []AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethod {
+	return []AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethod{
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethodClientSecretBasic,
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethodClientSecretJwt,
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethodClientSecretPost,
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethodNone,
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethodPrivateKeyJwt,
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethodSelfSignedTLSClientAuth,
+		AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethodTLSClientAuth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectIntrospectionEndpointAuthMethod) IsExact() bool {
 	if e != nil {
@@ -1048,6 +1218,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectLoginAction) ToPointer() *AIGatewayAuthStrategyOpenIDConnectLoginAction {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectLoginActionValues returns every known AIGatewayAuthStrategyOpenIDConnectLoginAction value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectLoginActionValues() []AIGatewayAuthStrategyOpenIDConnectLoginAction {
+	return []AIGatewayAuthStrategyOpenIDConnectLoginAction{
+		AIGatewayAuthStrategyOpenIDConnectLoginActionRedirect,
+		AIGatewayAuthStrategyOpenIDConnectLoginActionResponse,
+		AIGatewayAuthStrategyOpenIDConnectLoginActionUpstream,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1079,6 +1258,21 @@ func (e AIGatewayAuthStrategyOpenIDConnectLoginMethods) ToPointer() *AIGatewayAu
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectLoginMethodsValues returns every known AIGatewayAuthStrategyOpenIDConnectLoginMethods value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectLoginMethodsValues() []AIGatewayAuthStrategyOpenIDConnectLoginMethods {
+	return []AIGatewayAuthStrategyOpenIDConnectLoginMethods{
+		AIGatewayAuthStrategyOpenIDConnectLoginMethodsAuthorizationCode,
+		AIGatewayAuthStrategyOpenIDConnectLoginMethodsBearer,
+		AIGatewayAuthStrategyOpenIDConnectLoginMethodsClientCredentials,
+		AIGatewayAuthStrategyOpenIDConnectLoginMethodsIntrospection,
+		AIGatewayAuthStrategyOpenIDConnectLoginMethodsKongOauth2,
+		AIGatewayAuthStrategyOpenIDConnectLoginMethodsPassword,
+		AIGatewayAuthStrategyOpenIDConnectLoginMethodsRefreshToken,
+		AIGatewayAuthStrategyOpenIDConnectLoginMethodsSession,
+		AIGatewayAuthStrategyOpenIDConnectLoginMethodsUserinfo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectLoginMethods) IsExact() bool {
 	if e != nil {
@@ -1100,6 +1294,14 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectLoginRedirectMode) ToPointer() *AIGatewayAuthStrategyOpenIDConnectLoginRedirectMode {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectLoginRedirectModeValues returns every known AIGatewayAuthStrategyOpenIDConnectLoginRedirectMode value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectLoginRedirectModeValues() []AIGatewayAuthStrategyOpenIDConnectLoginRedirectMode {
+	return []AIGatewayAuthStrategyOpenIDConnectLoginRedirectMode{
+		AIGatewayAuthStrategyOpenIDConnectLoginRedirectModeFragment,
+		AIGatewayAuthStrategyOpenIDConnectLoginRedirectModeQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1127,6 +1329,17 @@ func (e AIGatewayAuthStrategyOpenIDConnectLoginTokens) ToPointer() *AIGatewayAut
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectLoginTokensValues returns every known AIGatewayAuthStrategyOpenIDConnectLoginTokens value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectLoginTokensValues() []AIGatewayAuthStrategyOpenIDConnectLoginTokens {
+	return []AIGatewayAuthStrategyOpenIDConnectLoginTokens{
+		AIGatewayAuthStrategyOpenIDConnectLoginTokensAccessToken,
+		AIGatewayAuthStrategyOpenIDConnectLoginTokensIDToken,
+		AIGatewayAuthStrategyOpenIDConnectLoginTokensIntrospection,
+		AIGatewayAuthStrategyOpenIDConnectLoginTokensRefreshToken,
+		AIGatewayAuthStrategyOpenIDConnectLoginTokensTokens,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectLoginTokens) IsExact() bool {
 	if e != nil {
@@ -1148,6 +1361,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectLogoutMethods) ToPointer() *AIGatewayAuthStrategyOpenIDConnectLogoutMethods {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectLogoutMethodsValues returns every known AIGatewayAuthStrategyOpenIDConnectLogoutMethods value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectLogoutMethodsValues() []AIGatewayAuthStrategyOpenIDConnectLogoutMethods {
+	return []AIGatewayAuthStrategyOpenIDConnectLogoutMethods{
+		AIGatewayAuthStrategyOpenIDConnectLogoutMethodsDelete,
+		AIGatewayAuthStrategyOpenIDConnectLogoutMethodsGet,
+		AIGatewayAuthStrategyOpenIDConnectLogoutMethodsPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1173,6 +1395,15 @@ func (e AIGatewayAuthStrategyOpenIDConnectPasswordParamType) ToPointer() *AIGate
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectPasswordParamTypeValues returns every known AIGatewayAuthStrategyOpenIDConnectPasswordParamType value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectPasswordParamTypeValues() []AIGatewayAuthStrategyOpenIDConnectPasswordParamType {
+	return []AIGatewayAuthStrategyOpenIDConnectPasswordParamType{
+		AIGatewayAuthStrategyOpenIDConnectPasswordParamTypeBody,
+		AIGatewayAuthStrategyOpenIDConnectPasswordParamTypeHeader,
+		AIGatewayAuthStrategyOpenIDConnectPasswordParamTypeQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectPasswordParamType) IsExact() bool {
 	if e != nil {
@@ -1182,6 +1413,124 @@ func (e *AIGatewayAuthStrategyOpenIDConnectPasswordParamType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+// AIGatewayAuthStrategyOpenIDConnectType - `client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.
+type AIGatewayAuthStrategyOpenIDConnectType string
+
+const (
+	AIGatewayAuthStrategyOpenIDConnectTypeActChain AIGatewayAuthStrategyOpenIDConnectType = "act_chain"
+	AIGatewayAuthStrategyOpenIDConnectTypeClaim    AIGatewayAuthStrategyOpenIDConnectType = "claim"
+	AIGatewayAuthStrategyOpenIDConnectTypeClientID AIGatewayAuthStrategyOpenIDConnectType = "client_id"
+)
+
+func (e AIGatewayAuthStrategyOpenIDConnectType) ToPointer() *AIGatewayAuthStrategyOpenIDConnectType {
+	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectTypeValues returns every known AIGatewayAuthStrategyOpenIDConnectType value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectTypeValues() []AIGatewayAuthStrategyOpenIDConnectType {
+	return []AIGatewayAuthStrategyOpenIDConnectType{
+		AIGatewayAuthStrategyOpenIDConnectTypeActChain,
+		AIGatewayAuthStrategyOpenIDConnectTypeClaim,
+		AIGatewayAuthStrategyOpenIDConnectTypeClientID,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayAuthStrategyOpenIDConnectType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "act_chain", "claim", "client_id":
+			return true
+		}
+	}
+	return false
+}
+
+type AIGatewayAuthStrategyOpenIDConnectSources struct {
+	// Path of the claim that holds the actor identifier. Required for `claim`. Not allowed for the other types.
+	Claim []string `json:"claim,omitempty"`
+	// Maximum number of `act` levels to resolve. Used by `act_chain` only. Other source types ignore it.
+	MaxDepth *int64 `default:"5" json:"max_depth"`
+	// `client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.
+	Type AIGatewayAuthStrategyOpenIDConnectType `json:"type"`
+}
+
+func (a AIGatewayAuthStrategyOpenIDConnectSources) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectSources) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectSources) GetClaim() []string {
+	if a == nil {
+		return nil
+	}
+	return a.Claim
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectSources) GetMaxDepth() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.MaxDepth
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectSources) GetType() AIGatewayAuthStrategyOpenIDConnectType {
+	if a == nil {
+		return AIGatewayAuthStrategyOpenIDConnectType("")
+	}
+	return a.Type
+}
+
+// AIGatewayAuthStrategyOpenIDConnectActors - Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayAuthStrategyOpenIDConnectActors struct {
+	// When true, resolve the actors named by sources after the subject principal is found.
+	Enabled *bool `default:"false" json:"enabled"`
+	// Custom identity name for the actor lookups. When absent, principals.principal_by applies.
+	PrincipalBy *string `json:"principal_by,omitempty"`
+	// Ordered list of places to find actors. The order of the sources is the order of the actors. A source that finds nothing in the token adds no actor.
+	Sources []AIGatewayAuthStrategyOpenIDConnectSources `json:"sources,omitempty"`
+}
+
+func (a AIGatewayAuthStrategyOpenIDConnectActors) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectActors) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectActors) GetEnabled() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Enabled
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectActors) GetPrincipalBy() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PrincipalBy
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectActors) GetSources() []AIGatewayAuthStrategyOpenIDConnectSources {
+	if a == nil {
+		return nil
+	}
+	return a.Sources
 }
 
 // AIGatewayAuthStrategyOpenIDConnectJit - Token claims to share with the Kong Identity principal lookup. Kong Identity, not this plugin, decides whether the claims are used: a trusted IdP with JIT provisioning enabled in Konnect maps them onto a principal provisioned just in time. By default the lookup only carries the principal claim (e.g. 'sub') and no additional claims are shared.
@@ -1221,6 +1570,10 @@ func (a *AIGatewayAuthStrategyOpenIDConnectJit) GetClaims() []string {
 
 // AIGatewayAuthStrategyOpenIDConnectPrincipals - Configuration for Kong Identity principal hydration after token verification.
 type AIGatewayAuthStrategyOpenIDConnectPrincipals struct {
+	// Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Actors *AIGatewayAuthStrategyOpenIDConnectActors `json:"actors,omitempty"`
 	// The Kong Identity directory instance to look up against.
 	Directory *string `default:"default" json:"directory"`
 	// When true, query Kong Identity to map a Principal after token verification.
@@ -1250,6 +1603,13 @@ func (a *AIGatewayAuthStrategyOpenIDConnectPrincipals) UnmarshalJSON(data []byte
 		return err
 	}
 	return nil
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectPrincipals) GetActors() *AIGatewayAuthStrategyOpenIDConnectActors {
+	if a == nil {
+		return nil
+	}
+	return a.Actors
 }
 
 func (a *AIGatewayAuthStrategyOpenIDConnectPrincipals) GetDirectory() *string {
@@ -1308,6 +1668,33 @@ func (a *AIGatewayAuthStrategyOpenIDConnectPrincipals) GetPrincipalClaim() []str
 	return a.PrincipalClaim
 }
 
+// AIGatewayAuthStrategyOpenIDConnectPrincipalsCache - Shared Redis cache for Kong Identity principal lookups.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayAuthStrategyOpenIDConnectPrincipalsCache struct {
+	// The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
+	//
+	Pepper *string `json:"pepper,omitempty"`
+}
+
+func (a AIGatewayAuthStrategyOpenIDConnectPrincipalsCache) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectPrincipalsCache) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectPrincipalsCache) GetPepper() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Pepper
+}
+
 // AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpop - Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.
 type AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpop string
 
@@ -1319,6 +1706,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpop) ToPointer() *AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpop {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpopValues returns every known AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpop value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpopValues() []AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpop {
+	return []AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpop{
+		AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpopOff,
+		AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpopOptional,
+		AIGatewayAuthStrategyOpenIDConnectProofOfPossessionDpopStrict,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1343,6 +1739,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtls) ToPointer() *AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtls {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtlsValues returns every known AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtls value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtlsValues() []AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtls {
+	return []AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtls{
+		AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtlsOff,
+		AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtlsOptional,
+		AIGatewayAuthStrategyOpenIDConnectProofOfPossessionMtlsStrict,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1426,6 +1831,19 @@ func (e AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuth
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethodValues returns every known AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethod value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethodValues() []AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethod {
+	return []AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethod{
+		AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethodClientSecretBasic,
+		AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethodClientSecretJwt,
+		AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethodClientSecretPost,
+		AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethodNone,
+		AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethodPrivateKeyJwt,
+		AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethodSelfSignedTLSClientAuth,
+		AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethodTLSClientAuth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectPushedAuthorizationRequestEndpointAuthMethod) IsExact() bool {
 	if e != nil {
@@ -1448,6 +1866,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider) ToPointer() *AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectConfigAuthProviderValues returns every known AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectConfigAuthProviderValues() []AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider {
+	return []AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider{
+		AIGatewayAuthStrategyOpenIDConnectConfigAuthProviderAws,
+		AIGatewayAuthStrategyOpenIDConnectConfigAuthProviderAzure,
+		AIGatewayAuthStrategyOpenIDConnectConfigAuthProviderGcp,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1659,6 +2086,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole) ToPointer() *AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectConfigSentinelRoleValues returns every known AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectConfigSentinelRoleValues() []AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole {
+	return []AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole{
+		AIGatewayAuthStrategyOpenIDConnectConfigSentinelRoleAny,
+		AIGatewayAuthStrategyOpenIDConnectConfigSentinelRoleMaster,
+		AIGatewayAuthStrategyOpenIDConnectConfigSentinelRoleSlave,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1914,6 +2350,15 @@ func (e AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamType) ToPointer() *AI
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamTypeValues returns every known AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamType value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamTypeValues() []AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamType {
+	return []AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamType{
+		AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamTypeBody,
+		AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamTypeHeader,
+		AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamTypeQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectRefreshTokenParamType) IsExact() bool {
 	if e != nil {
@@ -1940,6 +2385,19 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectResponseMode) ToPointer() *AIGatewayAuthStrategyOpenIDConnectResponseMode {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectResponseModeValues returns every known AIGatewayAuthStrategyOpenIDConnectResponseMode value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectResponseModeValues() []AIGatewayAuthStrategyOpenIDConnectResponseMode {
+	return []AIGatewayAuthStrategyOpenIDConnectResponseMode{
+		AIGatewayAuthStrategyOpenIDConnectResponseModeFormPost,
+		AIGatewayAuthStrategyOpenIDConnectResponseModeFormPostJwt,
+		AIGatewayAuthStrategyOpenIDConnectResponseModeFragment,
+		AIGatewayAuthStrategyOpenIDConnectResponseModeFragmentJwt,
+		AIGatewayAuthStrategyOpenIDConnectResponseModeJwt,
+		AIGatewayAuthStrategyOpenIDConnectResponseModeQuery,
+		AIGatewayAuthStrategyOpenIDConnectResponseModeQueryJwt,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1970,6 +2428,19 @@ func (e AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethod) ToPointe
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethodValues returns every known AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethod value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethodValues() []AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethod {
+	return []AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethod{
+		AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethodClientSecretBasic,
+		AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethodClientSecretJwt,
+		AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethodClientSecretPost,
+		AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethodNone,
+		AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethodPrivateKeyJwt,
+		AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethodSelfSignedTLSClientAuth,
+		AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethodTLSClientAuth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectRevocationEndpointAuthMethod) IsExact() bool {
 	if e != nil {
@@ -1991,6 +2462,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectSessionBind) ToPointer() *AIGatewayAuthStrategyOpenIDConnectSessionBind {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectSessionBindValues returns every known AIGatewayAuthStrategyOpenIDConnectSessionBind value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectSessionBindValues() []AIGatewayAuthStrategyOpenIDConnectSessionBind {
+	return []AIGatewayAuthStrategyOpenIDConnectSessionBind{
+		AIGatewayAuthStrategyOpenIDConnectSessionBindIP,
+		AIGatewayAuthStrategyOpenIDConnectSessionBindScheme,
+		AIGatewayAuthStrategyOpenIDConnectSessionBindUserAgent,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2016,6 +2496,16 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSite) ToPointer() *AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSite {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSiteValues returns every known AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSite value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSiteValues() []AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSite {
+	return []AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSite{
+		AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSiteDefault,
+		AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSiteLax,
+		AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSiteNone,
+		AIGatewayAuthStrategyOpenIDConnectSessionCookieSameSiteStrict,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2045,6 +2535,19 @@ func (e AIGatewayAuthStrategyOpenIDConnectSessionRequestHeaders) ToPointer() *AI
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectSessionRequestHeadersValues returns every known AIGatewayAuthStrategyOpenIDConnectSessionRequestHeaders value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectSessionRequestHeadersValues() []AIGatewayAuthStrategyOpenIDConnectSessionRequestHeaders {
+	return []AIGatewayAuthStrategyOpenIDConnectSessionRequestHeaders{
+		AIGatewayAuthStrategyOpenIDConnectSessionRequestHeadersAbsoluteTimeout,
+		AIGatewayAuthStrategyOpenIDConnectSessionRequestHeadersAudience,
+		AIGatewayAuthStrategyOpenIDConnectSessionRequestHeadersID,
+		AIGatewayAuthStrategyOpenIDConnectSessionRequestHeadersIdlingTimeout,
+		AIGatewayAuthStrategyOpenIDConnectSessionRequestHeadersRollingTimeout,
+		AIGatewayAuthStrategyOpenIDConnectSessionRequestHeadersSubject,
+		AIGatewayAuthStrategyOpenIDConnectSessionRequestHeadersTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectSessionRequestHeaders) IsExact() bool {
 	if e != nil {
@@ -2072,6 +2575,19 @@ func (e AIGatewayAuthStrategyOpenIDConnectSessionResponseHeaders) ToPointer() *A
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectSessionResponseHeadersValues returns every known AIGatewayAuthStrategyOpenIDConnectSessionResponseHeaders value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectSessionResponseHeadersValues() []AIGatewayAuthStrategyOpenIDConnectSessionResponseHeaders {
+	return []AIGatewayAuthStrategyOpenIDConnectSessionResponseHeaders{
+		AIGatewayAuthStrategyOpenIDConnectSessionResponseHeadersAbsoluteTimeout,
+		AIGatewayAuthStrategyOpenIDConnectSessionResponseHeadersAudience,
+		AIGatewayAuthStrategyOpenIDConnectSessionResponseHeadersID,
+		AIGatewayAuthStrategyOpenIDConnectSessionResponseHeadersIdlingTimeout,
+		AIGatewayAuthStrategyOpenIDConnectSessionResponseHeadersRollingTimeout,
+		AIGatewayAuthStrategyOpenIDConnectSessionResponseHeadersSubject,
+		AIGatewayAuthStrategyOpenIDConnectSessionResponseHeadersTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectSessionResponseHeaders) IsExact() bool {
 	if e != nil {
@@ -2095,6 +2611,16 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectSessionStorage) ToPointer() *AIGatewayAuthStrategyOpenIDConnectSessionStorage {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectSessionStorageValues returns every known AIGatewayAuthStrategyOpenIDConnectSessionStorage value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectSessionStorageValues() []AIGatewayAuthStrategyOpenIDConnectSessionStorage {
+	return []AIGatewayAuthStrategyOpenIDConnectSessionStorage{
+		AIGatewayAuthStrategyOpenIDConnectSessionStorageCookie,
+		AIGatewayAuthStrategyOpenIDConnectSessionStorageMemcache,
+		AIGatewayAuthStrategyOpenIDConnectSessionStorageMemcached,
+		AIGatewayAuthStrategyOpenIDConnectSessionStorageRedis,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2123,6 +2649,19 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethod) ToPointer() *AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethod {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethodValues returns every known AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethod value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethodValues() []AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethod {
+	return []AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethod{
+		AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethodClientSecretBasic,
+		AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethodClientSecretJwt,
+		AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethodClientSecretPost,
+		AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethodNone,
+		AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethodPrivateKeyJwt,
+		AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethodSelfSignedTLSClientAuth,
+		AIGatewayAuthStrategyOpenIDConnectTokenEndpointAuthMethodTLSClientAuth,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2183,6 +2722,14 @@ func (e AIGatewayAuthStrategyOpenIDConnectGrantType) ToPointer() *AIGatewayAuthS
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectGrantTypeValues returns every known AIGatewayAuthStrategyOpenIDConnectGrantType value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectGrantTypeValues() []AIGatewayAuthStrategyOpenIDConnectGrantType {
+	return []AIGatewayAuthStrategyOpenIDConnectGrantType{
+		AIGatewayAuthStrategyOpenIDConnectGrantTypeJwtBearer,
+		AIGatewayAuthStrategyOpenIDConnectGrantTypeTokenExchange,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectGrantType) IsExact() bool {
 	if e != nil {
@@ -2206,6 +2753,14 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectMapIdentitiesFrom) ToPointer() *AIGatewayAuthStrategyOpenIDConnectMapIdentitiesFrom {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectMapIdentitiesFromValues returns every known AIGatewayAuthStrategyOpenIDConnectMapIdentitiesFrom value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectMapIdentitiesFromValues() []AIGatewayAuthStrategyOpenIDConnectMapIdentitiesFrom {
+	return []AIGatewayAuthStrategyOpenIDConnectMapIdentitiesFrom{
+		AIGatewayAuthStrategyOpenIDConnectMapIdentitiesFromExchangedTokens,
+		AIGatewayAuthStrategyOpenIDConnectMapIdentitiesFromSubjectToken,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2233,6 +2788,14 @@ func (e AIGatewayAuthStrategyOpenIDConnectProvider) ToPointer() *AIGatewayAuthSt
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectProviderValues returns every known AIGatewayAuthStrategyOpenIDConnectProvider value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectProviderValues() []AIGatewayAuthStrategyOpenIDConnectProvider {
+	return []AIGatewayAuthStrategyOpenIDConnectProvider{
+		AIGatewayAuthStrategyOpenIDConnectProviderMicrosoft,
+		AIGatewayAuthStrategyOpenIDConnectProviderStandard,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectProvider) IsExact() bool {
 	if e != nil {
@@ -2255,6 +2818,15 @@ const (
 
 func (e AIGatewayAuthStrategyOpenIDConnectSource) ToPointer() *AIGatewayAuthStrategyOpenIDConnectSource {
 	return &e
+}
+
+// AIGatewayAuthStrategyOpenIDConnectSourceValues returns every known AIGatewayAuthStrategyOpenIDConnectSource value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectSourceValues() []AIGatewayAuthStrategyOpenIDConnectSource {
+	return []AIGatewayAuthStrategyOpenIDConnectSource{
+		AIGatewayAuthStrategyOpenIDConnectSourceConfig,
+		AIGatewayAuthStrategyOpenIDConnectSourceHeader,
+		AIGatewayAuthStrategyOpenIDConnectSourceNone,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2653,6 +3225,16 @@ func (e AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrants) ToPointer() *AIGat
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrantsValues returns every known AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrants value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrantsValues() []AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrants {
+	return []AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrants{
+		AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrantsAuthorizationCode,
+		AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrantsClientCredentials,
+		AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrantsPassword,
+		AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrantsRefreshToken,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectTokenHeadersGrants) IsExact() bool {
 	if e != nil {
@@ -2708,6 +3290,14 @@ func (e AIGatewayAuthStrategyOpenIDConnectUserinfoAccept) ToPointer() *AIGateway
 	return &e
 }
 
+// AIGatewayAuthStrategyOpenIDConnectUserinfoAcceptValues returns every known AIGatewayAuthStrategyOpenIDConnectUserinfoAccept value in schema order.
+func AIGatewayAuthStrategyOpenIDConnectUserinfoAcceptValues() []AIGatewayAuthStrategyOpenIDConnectUserinfoAccept {
+	return []AIGatewayAuthStrategyOpenIDConnectUserinfoAccept{
+		AIGatewayAuthStrategyOpenIDConnectUserinfoAcceptApplicationJSON,
+		AIGatewayAuthStrategyOpenIDConnectUserinfoAcceptApplicationJwt,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyOpenIDConnectUserinfoAccept) IsExact() bool {
 	if e != nil {
@@ -2717,33 +3307,6 @@ func (e *AIGatewayAuthStrategyOpenIDConnectUserinfoAccept) IsExact() bool {
 		}
 	}
 	return false
-}
-
-// AIGatewayAuthStrategyOpenIDConnectPrincipalsCache - Shared Redis cache for Kong Identity principal lookups.
-//
-// **Requires a minimum runtime version of `2.4`**.
-type AIGatewayAuthStrategyOpenIDConnectPrincipalsCache struct {
-	// The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
-	//
-	Pepper *string `json:"pepper,omitempty"`
-}
-
-func (a AIGatewayAuthStrategyOpenIDConnectPrincipalsCache) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AIGatewayAuthStrategyOpenIDConnectPrincipalsCache) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AIGatewayAuthStrategyOpenIDConnectPrincipalsCache) GetPepper() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Pepper
 }
 
 // AIGatewayAuthStrategyOpenIDConnectConfig - Configuration for the OpenID Connect auth strategy.
@@ -3007,6 +3570,10 @@ type AIGatewayAuthStrategyOpenIDConnectConfig struct {
 	PreserveQueryArgs *bool `default:"false" json:"preserve_query_args"`
 	// Configuration for Kong Identity principal hydration after token verification.
 	Principals *AIGatewayAuthStrategyOpenIDConnectPrincipals `json:"principals,omitempty"`
+	// Shared Redis cache for Kong Identity principal lookups.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	PrincipalsCache *AIGatewayAuthStrategyOpenIDConnectPrincipalsCache `json:"principals_cache,omitempty"`
 	// If set to true, only the auth_methods that are compatible with Proof of Possession (PoP) can be configured when PoP is enabled. If set to false, all auth_methods will be configurable and PoP checks will be silently skipped for those auth_methods that are not compatible with PoP.
 	ProofOfPossessionAuthMethodsValidation *bool `default:"true" json:"proof_of_possession_auth_methods_validation"`
 	// Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.
@@ -3222,10 +3789,6 @@ type AIGatewayAuthStrategyOpenIDConnectConfig struct {
 	VerifySignature *bool `default:"true" json:"verify_signature"`
 	// Claim path used to derive virtual credentials when consumer mapping is not used.
 	CredentialClaim []string `json:"credential_claim,omitempty"`
-	// Shared Redis cache for Kong Identity principal lookups.
-	//
-	// **Requires a minimum runtime version of `2.4`**.
-	PrincipalsCache *AIGatewayAuthStrategyOpenIDConnectPrincipalsCache `json:"principals_cache,omitempty"`
 }
 
 func (a AIGatewayAuthStrategyOpenIDConnectConfig) MarshalJSON() ([]byte, error) {
@@ -4128,6 +4691,13 @@ func (a *AIGatewayAuthStrategyOpenIDConnectConfig) GetPrincipals() *AIGatewayAut
 	return a.Principals
 }
 
+func (a *AIGatewayAuthStrategyOpenIDConnectConfig) GetPrincipalsCache() *AIGatewayAuthStrategyOpenIDConnectPrincipalsCache {
+	if a == nil {
+		return nil
+	}
+	return a.PrincipalsCache
+}
+
 func (a *AIGatewayAuthStrategyOpenIDConnectConfig) GetProofOfPossessionAuthMethodsValidation() *bool {
 	if a == nil {
 		return nil
@@ -4875,13 +5445,6 @@ func (a *AIGatewayAuthStrategyOpenIDConnectConfig) GetCredentialClaim() []string
 		return nil
 	}
 	return a.CredentialClaim
-}
-
-func (a *AIGatewayAuthStrategyOpenIDConnectConfig) GetPrincipalsCache() *AIGatewayAuthStrategyOpenIDConnectPrincipalsCache {
-	if a == nil {
-		return nil
-	}
-	return a.PrincipalsCache
 }
 
 // AIGatewayAuthStrategyOpenIDConnect - Configuration for an auth strategy.

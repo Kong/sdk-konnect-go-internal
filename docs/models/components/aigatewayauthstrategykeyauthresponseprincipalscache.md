@@ -7,5 +7,6 @@ Shared Redis cache for Kong Identity principal lookups.
 
 ## Fields
 
-| Field       | Type        | Required    | Description |
-| ----------- | ----------- | ----------- | ----------- |
+| Field                                                                                                                         | Type                                                                                                                          | Required                                                                                                                      | Description                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `Redis`                                                                                                                       | [*components.AIGatewayAuthStrategyKeyAuthResponseRedis](../../models/components/aigatewayauthstrategykeyauthresponseredis.md) | :heavy_minus_sign:                                                                                                            | The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.                 |
