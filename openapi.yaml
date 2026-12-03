@@ -25818,6 +25818,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       tags:
@@ -25943,6 +25945,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       tags:
@@ -26553,6 +26557,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       tags:
@@ -112858,7 +112864,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayModelRouteConfig'
+          description: The route of the model.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayModelRouteConfig'
         logging:
           $ref: '#/components/schemas/AIGatewayLoggingConfig'
         response_streaming:
@@ -112909,7 +112917,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayModelRouteConfig'
+          description: The route of the model.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayModelRouteConfig'
         logging:
           $ref: '#/components/schemas/AIGatewayLoggingConfig'
         response_streaming:
@@ -122215,7 +122225,9 @@ components:
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
             route:
-              $ref: '#/components/schemas/AIGatewayRouteConfig'
+              description: The route of the agent.
+              oneOf:
+                - $ref: '#/components/schemas/AIGatewayRouteConfig'
             proxy:
               $ref: '#/components/schemas/AIGatewayProxyConfig'
             max_request_body_size:
@@ -122399,7 +122411,9 @@ components:
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
             route:
-              $ref: '#/components/schemas/AIGatewayRouteConfig'
+              description: The route of the agent.
+              oneOf:
+                - $ref: '#/components/schemas/AIGatewayRouteConfig'
             proxy:
               $ref: '#/components/schemas/AIGatewayProxyConfig'
             max_request_body_size:
@@ -122586,7 +122600,9 @@ components:
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
             route:
-              $ref: '#/components/schemas/AIGatewayRouteConfig'
+              description: The route of the agent.
+              oneOf:
+                - $ref: '#/components/schemas/AIGatewayRouteConfig'
             proxy:
               $ref: '#/components/schemas/AIGatewayProxyConfig'
             max_request_body_size:
@@ -123177,7 +123193,10 @@ components:
             - route
           properties:
             route:
-              $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+              description: The route of the MCP server.
+              oneOf:
+                - &ref_27
+                  $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
             logging:
               type: object
               x-flatten-allOf: true
@@ -123228,7 +123247,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - &ref_26
+                - &ref_28
                   $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
             protocol:
               x-min-runtime-version: '2.4'
@@ -123239,7 +123258,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - &ref_27
+                - &ref_29
                   $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
             path:
               x-min-runtime-version: '2.4'
@@ -123447,7 +123466,10 @@ components:
             - route
           properties:
             route:
-              $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+              description: The route of the MCP server.
+              oneOf:
+                - &ref_26
+                  $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
             logging:
               type: object
               x-flatten-allOf: true
@@ -125252,7 +125274,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - *ref_26
         logging:
           additionalProperties: false
           type: object
@@ -125278,7 +125302,9 @@ components:
       description: Routing, logging, and request body size limits for the MCP Server.
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
         logging:
           additionalProperties: false
           type: object
@@ -125406,7 +125432,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - *ref_27
         logging:
           additionalProperties: false
           type: object
@@ -125457,7 +125485,7 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           allOf:
-            - *ref_26
+            - *ref_28
         protocol:
           x-min-runtime-version: '2.4'
           description: >-
@@ -125467,7 +125495,7 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           allOf:
-            - *ref_27
+            - *ref_29
         path:
           x-min-runtime-version: '2.4'
           description: >-
@@ -125536,7 +125564,9 @@ components:
         - route
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
         logging:
           additionalProperties: false
           type: object
@@ -125775,7 +125805,9 @@ components:
         - tools_cache_ttl_seconds
       properties:
         route:
-          $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+          description: The route of the MCP server.
+          oneOf:
+            - $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
         logging:
           additionalProperties: false
           type: object
@@ -126444,7 +126476,9 @@ components:
             - route
           properties:
             route:
-              $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+              description: The route of the MCP server.
+              oneOf:
+                - *ref_27
             logging:
               additionalProperties: false
               type: object
@@ -126495,7 +126529,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - *ref_26
+                - *ref_28
             protocol:
               x-min-runtime-version: '2.4'
               description: >-
@@ -126505,7 +126539,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - *ref_27
+                - *ref_29
             path:
               x-min-runtime-version: '2.4'
               description: >-
@@ -126720,7 +126754,9 @@ components:
             - route
           properties:
             route:
-              $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
+              description: The route of the MCP server.
+              oneOf:
+                - *ref_26
             logging:
               additionalProperties: false
               type: object
@@ -128462,7 +128498,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - &ref_28
+                - &ref_30
                   - sub
               description: >-
                 The claims used to derive a virtual credential, for example to
@@ -131947,7 +131983,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - *ref_28
+                - *ref_30
               description: >-
                 The claims used to derive a virtual credential, for example to
                 be consumed by the rate-limiting plugin, when consumer mapping
@@ -137391,7 +137427,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - *ref_28
+                - *ref_30
               description: >-
                 The claims used to derive a virtual credential, for example to
                 be consumed by the rate-limiting plugin, when consumer mapping
@@ -140916,7 +140952,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - *ref_28
+                - *ref_30
               description: >-
                 The claims used to derive a virtual credential, for example to
                 be consumed by the rate-limiting plugin, when consumer mapping
@@ -144781,7 +144817,7 @@ components:
           type: boolean
         credential_claims:
           default:
-            - *ref_28
+            - *ref_30
           description: >-
             The claims used to derive a virtual credential, for example to be
             consumed by the rate-limiting plugin, when consumer mapping is not
