@@ -9,53 +9,53 @@ import (
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
 
-type AIGatewaySessionAffinityStorageRedisCloudAuthenticationType string
+type AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputType string
 
 const (
-	AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAws   AIGatewaySessionAffinityStorageRedisCloudAuthenticationType = "aws"
-	AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAzure AIGatewaySessionAffinityStorageRedisCloudAuthenticationType = "azure"
-	AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeGcp   AIGatewaySessionAffinityStorageRedisCloudAuthenticationType = "gcp"
+	AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputTypeAws   AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputType = "aws"
+	AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputTypeAzure AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputType = "azure"
+	AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputTypeGcp   AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputType = "gcp"
 )
 
-// AIGatewaySessionAffinityStorageRedisCloudAuthentication - Auth related config for connecting to a Cloud Provider's Redis instance.
-type AIGatewaySessionAffinityStorageRedisCloudAuthentication struct {
+// AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput - Auth related config for connecting to a Cloud Provider's Redis instance.
+type AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput struct {
 	AIGatewayRedisAWSAuthenticationOutput   *AIGatewayRedisAWSAuthenticationOutput   `queryParam:"inline" union:"member"`
 	AIGatewayRedisAzureAuthenticationOutput *AIGatewayRedisAzureAuthenticationOutput `queryParam:"inline" union:"member"`
 	AIGatewayRedisGCPAuthenticationOutput   *AIGatewayRedisGCPAuthenticationOutput   `queryParam:"inline" union:"member"`
 
-	Type AIGatewaySessionAffinityStorageRedisCloudAuthenticationType
+	Type AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputType
 }
 
-func CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationAws(aws AIGatewayRedisAWSAuthenticationOutput) AIGatewaySessionAffinityStorageRedisCloudAuthentication {
-	typ := AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAws
+func CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputAws(aws AIGatewayRedisAWSAuthenticationOutput) AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput {
+	typ := AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputTypeAws
 
-	return AIGatewaySessionAffinityStorageRedisCloudAuthentication{
+	return AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput{
 		AIGatewayRedisAWSAuthenticationOutput: &aws,
 		Type:                                  typ,
 	}
 }
 
-func CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationAzure(azure AIGatewayRedisAzureAuthenticationOutput) AIGatewaySessionAffinityStorageRedisCloudAuthentication {
-	typ := AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAzure
+func CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputAzure(azure AIGatewayRedisAzureAuthenticationOutput) AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput {
+	typ := AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputTypeAzure
 
-	return AIGatewaySessionAffinityStorageRedisCloudAuthentication{
+	return AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput{
 		AIGatewayRedisAzureAuthenticationOutput: &azure,
 		Type:                                    typ,
 	}
 }
 
-func CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationGcp(gcp AIGatewayRedisGCPAuthenticationOutput) AIGatewaySessionAffinityStorageRedisCloudAuthentication {
-	typ := AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeGcp
+func CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputGcp(gcp AIGatewayRedisGCPAuthenticationOutput) AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput {
+	typ := AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputTypeGcp
 
-	return AIGatewaySessionAffinityStorageRedisCloudAuthentication{
+	return AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput{
 		AIGatewayRedisGCPAuthenticationOutput: &gcp,
 		Type:                                  typ,
 	}
 }
 
-func (u *AIGatewaySessionAffinityStorageRedisCloudAuthentication) UnmarshalJSON(data []byte) (err error) {
+func (u *AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = AIGatewaySessionAffinityStorageRedisCloudAuthentication{}
+	*u = AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -75,36 +75,36 @@ func (u *AIGatewaySessionAffinityStorageRedisCloudAuthentication) UnmarshalJSON(
 	case "aws":
 		aiGatewayRedisAWSAuthenticationOutput := new(AIGatewayRedisAWSAuthenticationOutput)
 		if err := utils.UnmarshalJSON(data, &aiGatewayRedisAWSAuthenticationOutput, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayRedisAWSAuthenticationOutput within AIGatewaySessionAffinityStorageRedisCloudAuthentication: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayRedisAWSAuthenticationOutput within AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput: %w", string(data), err)
 		}
 
 		u.AIGatewayRedisAWSAuthenticationOutput = aiGatewayRedisAWSAuthenticationOutput
-		u.Type = AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAws
+		u.Type = AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputTypeAws
 		return nil
 	case "azure":
 		aiGatewayRedisAzureAuthenticationOutput := new(AIGatewayRedisAzureAuthenticationOutput)
 		if err := utils.UnmarshalJSON(data, &aiGatewayRedisAzureAuthenticationOutput, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == azure) type AIGatewayRedisAzureAuthenticationOutput within AIGatewaySessionAffinityStorageRedisCloudAuthentication: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == azure) type AIGatewayRedisAzureAuthenticationOutput within AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput: %w", string(data), err)
 		}
 
 		u.AIGatewayRedisAzureAuthenticationOutput = aiGatewayRedisAzureAuthenticationOutput
-		u.Type = AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAzure
+		u.Type = AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputTypeAzure
 		return nil
 	case "gcp":
 		aiGatewayRedisGCPAuthenticationOutput := new(AIGatewayRedisGCPAuthenticationOutput)
 		if err := utils.UnmarshalJSON(data, &aiGatewayRedisGCPAuthenticationOutput, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == gcp) type AIGatewayRedisGCPAuthenticationOutput within AIGatewaySessionAffinityStorageRedisCloudAuthentication: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == gcp) type AIGatewayRedisGCPAuthenticationOutput within AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput: %w", string(data), err)
 		}
 
 		u.AIGatewayRedisGCPAuthenticationOutput = aiGatewayRedisGCPAuthenticationOutput
-		u.Type = AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeGcp
+		u.Type = AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutputTypeGcp
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewaySessionAffinityStorageRedisCloudAuthentication", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput", string(data))
 }
 
-func (u AIGatewaySessionAffinityStorageRedisCloudAuthentication) MarshalJSON() ([]byte, error) {
+func (u AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput) MarshalJSON() ([]byte, error) {
 	if u.AIGatewayRedisAWSAuthenticationOutput != nil {
 		return utils.MarshalJSON(u.AIGatewayRedisAWSAuthenticationOutput, "", true)
 	}
@@ -117,7 +117,7 @@ func (u AIGatewaySessionAffinityStorageRedisCloudAuthentication) MarshalJSON() (
 		return utils.MarshalJSON(u.AIGatewayRedisGCPAuthenticationOutput, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type AIGatewaySessionAffinityStorageRedisCloudAuthentication: all fields are null")
+	return nil, errors.New("could not marshal union type AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput: all fields are null")
 }
 
 type Nodes struct {
@@ -415,7 +415,7 @@ func (s *Sentinel) GetUsername() *string {
 // The Datastore overrides the inline details and must have type `redis-ee`.
 type AIGatewaySessionAffinityStorageRedisOutput struct {
 	// Auth related config for connecting to a Cloud Provider's Redis instance.
-	CloudAuthentication *AIGatewaySessionAffinityStorageRedisCloudAuthentication `json:"cloud_authentication,omitempty"`
+	CloudAuthentication *AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput `json:"cloud_authentication,omitempty"`
 	// Cluster configuration for the Redis connection.
 	Cluster *Cluster `json:"cluster,omitempty"`
 	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
@@ -471,7 +471,7 @@ func (a *AIGatewaySessionAffinityStorageRedisOutput) UnmarshalJSON(data []byte) 
 	return nil
 }
 
-func (a *AIGatewaySessionAffinityStorageRedisOutput) GetCloudAuthentication() *AIGatewaySessionAffinityStorageRedisCloudAuthentication {
+func (a *AIGatewaySessionAffinityStorageRedisOutput) GetCloudAuthentication() *AIGatewaySessionAffinityStorageRedisCloudAuthenticationOutput {
 	if a == nil {
 		return nil
 	}
@@ -608,53 +608,53 @@ func (a *AIGatewaySessionAffinityStorageRedisOutput) GetType() string {
 	return "redis"
 }
 
-type CloudAuthenticationType string
+type AIGatewaySessionAffinityStorageRedisCloudAuthenticationType string
 
 const (
-	CloudAuthenticationTypeAws   CloudAuthenticationType = "aws"
-	CloudAuthenticationTypeAzure CloudAuthenticationType = "azure"
-	CloudAuthenticationTypeGcp   CloudAuthenticationType = "gcp"
+	AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAws   AIGatewaySessionAffinityStorageRedisCloudAuthenticationType = "aws"
+	AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAzure AIGatewaySessionAffinityStorageRedisCloudAuthenticationType = "azure"
+	AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeGcp   AIGatewaySessionAffinityStorageRedisCloudAuthenticationType = "gcp"
 )
 
-// CloudAuthentication - Auth related config for connecting to a Cloud Provider's Redis instance.
-type CloudAuthentication struct {
+// AIGatewaySessionAffinityStorageRedisCloudAuthentication - Auth related config for connecting to a Cloud Provider's Redis instance.
+type AIGatewaySessionAffinityStorageRedisCloudAuthentication struct {
 	AIGatewayRedisAWSAuthentication   *AIGatewayRedisAWSAuthentication   `queryParam:"inline" union:"member"`
 	AIGatewayRedisAzureAuthentication *AIGatewayRedisAzureAuthentication `queryParam:"inline" union:"member"`
 	AIGatewayRedisGCPAuthentication   *AIGatewayRedisGCPAuthentication   `queryParam:"inline" union:"member"`
 
-	Type CloudAuthenticationType
+	Type AIGatewaySessionAffinityStorageRedisCloudAuthenticationType
 }
 
-func CreateCloudAuthenticationAws(aws AIGatewayRedisAWSAuthentication) CloudAuthentication {
-	typ := CloudAuthenticationTypeAws
+func CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationAws(aws AIGatewayRedisAWSAuthentication) AIGatewaySessionAffinityStorageRedisCloudAuthentication {
+	typ := AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAws
 
-	return CloudAuthentication{
+	return AIGatewaySessionAffinityStorageRedisCloudAuthentication{
 		AIGatewayRedisAWSAuthentication: &aws,
 		Type:                            typ,
 	}
 }
 
-func CreateCloudAuthenticationAzure(azure AIGatewayRedisAzureAuthentication) CloudAuthentication {
-	typ := CloudAuthenticationTypeAzure
+func CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationAzure(azure AIGatewayRedisAzureAuthentication) AIGatewaySessionAffinityStorageRedisCloudAuthentication {
+	typ := AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAzure
 
-	return CloudAuthentication{
+	return AIGatewaySessionAffinityStorageRedisCloudAuthentication{
 		AIGatewayRedisAzureAuthentication: &azure,
 		Type:                              typ,
 	}
 }
 
-func CreateCloudAuthenticationGcp(gcp AIGatewayRedisGCPAuthentication) CloudAuthentication {
-	typ := CloudAuthenticationTypeGcp
+func CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationGcp(gcp AIGatewayRedisGCPAuthentication) AIGatewaySessionAffinityStorageRedisCloudAuthentication {
+	typ := AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeGcp
 
-	return CloudAuthentication{
+	return AIGatewaySessionAffinityStorageRedisCloudAuthentication{
 		AIGatewayRedisGCPAuthentication: &gcp,
 		Type:                            typ,
 	}
 }
 
-func (u *CloudAuthentication) UnmarshalJSON(data []byte) (err error) {
+func (u *AIGatewaySessionAffinityStorageRedisCloudAuthentication) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = CloudAuthentication{}
+	*u = AIGatewaySessionAffinityStorageRedisCloudAuthentication{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -674,36 +674,36 @@ func (u *CloudAuthentication) UnmarshalJSON(data []byte) (err error) {
 	case "aws":
 		aiGatewayRedisAWSAuthentication := new(AIGatewayRedisAWSAuthentication)
 		if err := utils.UnmarshalJSON(data, &aiGatewayRedisAWSAuthentication, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayRedisAWSAuthentication within CloudAuthentication: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayRedisAWSAuthentication within AIGatewaySessionAffinityStorageRedisCloudAuthentication: %w", string(data), err)
 		}
 
 		u.AIGatewayRedisAWSAuthentication = aiGatewayRedisAWSAuthentication
-		u.Type = CloudAuthenticationTypeAws
+		u.Type = AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAws
 		return nil
 	case "azure":
 		aiGatewayRedisAzureAuthentication := new(AIGatewayRedisAzureAuthentication)
 		if err := utils.UnmarshalJSON(data, &aiGatewayRedisAzureAuthentication, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == azure) type AIGatewayRedisAzureAuthentication within CloudAuthentication: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == azure) type AIGatewayRedisAzureAuthentication within AIGatewaySessionAffinityStorageRedisCloudAuthentication: %w", string(data), err)
 		}
 
 		u.AIGatewayRedisAzureAuthentication = aiGatewayRedisAzureAuthentication
-		u.Type = CloudAuthenticationTypeAzure
+		u.Type = AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAzure
 		return nil
 	case "gcp":
 		aiGatewayRedisGCPAuthentication := new(AIGatewayRedisGCPAuthentication)
 		if err := utils.UnmarshalJSON(data, &aiGatewayRedisGCPAuthentication, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == gcp) type AIGatewayRedisGCPAuthentication within CloudAuthentication: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == gcp) type AIGatewayRedisGCPAuthentication within AIGatewaySessionAffinityStorageRedisCloudAuthentication: %w", string(data), err)
 		}
 
 		u.AIGatewayRedisGCPAuthentication = aiGatewayRedisGCPAuthentication
-		u.Type = CloudAuthenticationTypeGcp
+		u.Type = AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeGcp
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CloudAuthentication", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewaySessionAffinityStorageRedisCloudAuthentication", string(data))
 }
 
-func (u CloudAuthentication) MarshalJSON() ([]byte, error) {
+func (u AIGatewaySessionAffinityStorageRedisCloudAuthentication) MarshalJSON() ([]byte, error) {
 	if u.AIGatewayRedisAWSAuthentication != nil {
 		return utils.MarshalJSON(u.AIGatewayRedisAWSAuthentication, "", true)
 	}
@@ -716,7 +716,7 @@ func (u CloudAuthentication) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.AIGatewayRedisGCPAuthentication, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type CloudAuthentication: all fields are null")
+	return nil, errors.New("could not marshal union type AIGatewaySessionAffinityStorageRedisCloudAuthentication: all fields are null")
 }
 
 // AIGatewaySessionAffinityStorageRedis - Stores session affinity state in Redis, so that all data plane nodes share it.
@@ -724,7 +724,7 @@ func (u CloudAuthentication) MarshalJSON() ([]byte, error) {
 // The Datastore overrides the inline details and must have type `redis-ee`.
 type AIGatewaySessionAffinityStorageRedis struct {
 	// Auth related config for connecting to a Cloud Provider's Redis instance.
-	CloudAuthentication *CloudAuthentication `json:"cloud_authentication,omitempty"`
+	CloudAuthentication *AIGatewaySessionAffinityStorageRedisCloudAuthentication `json:"cloud_authentication,omitempty"`
 	// Cluster configuration for the Redis connection.
 	Cluster *Cluster `json:"cluster,omitempty"`
 	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
@@ -780,7 +780,7 @@ func (a *AIGatewaySessionAffinityStorageRedis) UnmarshalJSON(data []byte) error 
 	return nil
 }
 
-func (a *AIGatewaySessionAffinityStorageRedis) GetCloudAuthentication() *CloudAuthentication {
+func (a *AIGatewaySessionAffinityStorageRedis) GetCloudAuthentication() *AIGatewaySessionAffinityStorageRedisCloudAuthentication {
 	if a == nil {
 		return nil
 	}

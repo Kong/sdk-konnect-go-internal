@@ -8,26 +8,26 @@ import (
 	"time"
 )
 
-type AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods string
+type AuthMethods string
 
 const (
-	AIGatewayAuthStrategyOpenIDConnectResponseAuthMethodsAuthorizationCode AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods = "authorization_code"
-	AIGatewayAuthStrategyOpenIDConnectResponseAuthMethodsBearer            AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods = "bearer"
-	AIGatewayAuthStrategyOpenIDConnectResponseAuthMethodsClientCredentials AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods = "client_credentials"
-	AIGatewayAuthStrategyOpenIDConnectResponseAuthMethodsIntrospection     AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods = "introspection"
-	AIGatewayAuthStrategyOpenIDConnectResponseAuthMethodsKongOauth2        AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods = "kong_oauth2"
-	AIGatewayAuthStrategyOpenIDConnectResponseAuthMethodsPassword          AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods = "password"
-	AIGatewayAuthStrategyOpenIDConnectResponseAuthMethodsRefreshToken      AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods = "refresh_token"
-	AIGatewayAuthStrategyOpenIDConnectResponseAuthMethodsSession           AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods = "session"
-	AIGatewayAuthStrategyOpenIDConnectResponseAuthMethodsUserinfo          AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods = "userinfo"
+	AuthMethodsAuthorizationCode AuthMethods = "authorization_code"
+	AuthMethodsBearer            AuthMethods = "bearer"
+	AuthMethodsClientCredentials AuthMethods = "client_credentials"
+	AuthMethodsIntrospection     AuthMethods = "introspection"
+	AuthMethodsKongOauth2        AuthMethods = "kong_oauth2"
+	AuthMethodsPassword          AuthMethods = "password"
+	AuthMethodsRefreshToken      AuthMethods = "refresh_token"
+	AuthMethodsSession           AuthMethods = "session"
+	AuthMethodsUserinfo          AuthMethods = "userinfo"
 )
 
-func (e AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods) ToPointer() *AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods {
+func (e AuthMethods) ToPointer() *AuthMethods {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods) IsExact() bool {
+func (e *AuthMethods) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "authorization_code", "bearer", "client_credentials", "introspection", "kong_oauth2", "password", "refresh_token", "session", "userinfo":
@@ -86,30 +86,30 @@ func (e *BearerTokenParamType) IsExact() bool {
 	return false
 }
 
-type AIGatewayAuthStrategyOpenIDConnectResponseClientAlg string
+type ClientAlg string
 
 const (
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgEs256 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "ES256"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgEs384 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "ES384"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgEs512 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "ES512"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgEdDsa AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "EdDSA"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgHs256 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "HS256"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgHs384 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "HS384"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgHs512 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "HS512"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgPs256 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "PS256"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgPs384 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "PS384"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgPs512 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "PS512"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgRs256 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "RS256"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgRs384 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "RS384"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAlgRs512 AIGatewayAuthStrategyOpenIDConnectResponseClientAlg = "RS512"
+	ClientAlgEs256 ClientAlg = "ES256"
+	ClientAlgEs384 ClientAlg = "ES384"
+	ClientAlgEs512 ClientAlg = "ES512"
+	ClientAlgEdDsa ClientAlg = "EdDSA"
+	ClientAlgHs256 ClientAlg = "HS256"
+	ClientAlgHs384 ClientAlg = "HS384"
+	ClientAlgHs512 ClientAlg = "HS512"
+	ClientAlgPs256 ClientAlg = "PS256"
+	ClientAlgPs384 ClientAlg = "PS384"
+	ClientAlgPs512 ClientAlg = "PS512"
+	ClientAlgRs256 ClientAlg = "RS256"
+	ClientAlgRs384 ClientAlg = "RS384"
+	ClientAlgRs512 ClientAlg = "RS512"
 )
 
-func (e AIGatewayAuthStrategyOpenIDConnectResponseClientAlg) ToPointer() *AIGatewayAuthStrategyOpenIDConnectResponseClientAlg {
+func (e ClientAlg) ToPointer() *ClientAlg {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AIGatewayAuthStrategyOpenIDConnectResponseClientAlg) IsExact() bool {
+func (e *ClientAlg) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "ES256", "ES384", "ES512", "EdDSA", "HS256", "HS384", "HS512", "PS256", "PS384", "PS512", "RS256", "RS384", "RS512":
@@ -119,24 +119,24 @@ func (e *AIGatewayAuthStrategyOpenIDConnectResponseClientAlg) IsExact() bool {
 	return false
 }
 
-type AIGatewayAuthStrategyOpenIDConnectResponseClientAuth string
+type ClientAuth string
 
 const (
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAuthClientSecretBasic       AIGatewayAuthStrategyOpenIDConnectResponseClientAuth = "client_secret_basic"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAuthClientSecretJwt         AIGatewayAuthStrategyOpenIDConnectResponseClientAuth = "client_secret_jwt"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAuthClientSecretPost        AIGatewayAuthStrategyOpenIDConnectResponseClientAuth = "client_secret_post"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAuthNone                    AIGatewayAuthStrategyOpenIDConnectResponseClientAuth = "none"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAuthPrivateKeyJwt           AIGatewayAuthStrategyOpenIDConnectResponseClientAuth = "private_key_jwt"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAuthSelfSignedTLSClientAuth AIGatewayAuthStrategyOpenIDConnectResponseClientAuth = "self_signed_tls_client_auth"
-	AIGatewayAuthStrategyOpenIDConnectResponseClientAuthTLSClientAuth           AIGatewayAuthStrategyOpenIDConnectResponseClientAuth = "tls_client_auth"
+	ClientAuthClientSecretBasic       ClientAuth = "client_secret_basic"
+	ClientAuthClientSecretJwt         ClientAuth = "client_secret_jwt"
+	ClientAuthClientSecretPost        ClientAuth = "client_secret_post"
+	ClientAuthNone                    ClientAuth = "none"
+	ClientAuthPrivateKeyJwt           ClientAuth = "private_key_jwt"
+	ClientAuthSelfSignedTLSClientAuth ClientAuth = "self_signed_tls_client_auth"
+	ClientAuthTLSClientAuth           ClientAuth = "tls_client_auth"
 )
 
-func (e AIGatewayAuthStrategyOpenIDConnectResponseClientAuth) ToPointer() *AIGatewayAuthStrategyOpenIDConnectResponseClientAuth {
+func (e ClientAuth) ToPointer() *ClientAuth {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AIGatewayAuthStrategyOpenIDConnectResponseClientAuth) IsExact() bool {
+func (e *ClientAuth) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "client_secret_basic", "client_secret_jwt", "client_secret_post", "none", "private_key_jwt", "self_signed_tls_client_auth", "tls_client_auth":
@@ -407,8 +407,8 @@ func (e *AIGatewayAuthStrategyOpenIDConnectResponseConfigAuthProvider) IsExact()
 	return false
 }
 
-// AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication - Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
-type AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication struct {
+// AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication - Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+type AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication struct {
 	// Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
 	AuthProvider *AIGatewayAuthStrategyOpenIDConnectResponseConfigAuthProvider `json:"auth_provider,omitempty"`
 	// AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
@@ -435,95 +435,95 @@ type AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication struct {
 	GcpServiceAccountJSON *string `json:"gcp_service_account_json,omitempty"`
 }
 
-func (a AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) MarshalJSON() ([]byte, error) {
+func (a AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(a, "", false)
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) UnmarshalJSON(data []byte) error {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAuthProvider() *AIGatewayAuthStrategyOpenIDConnectResponseConfigAuthProvider {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAuthProvider() *AIGatewayAuthStrategyOpenIDConnectResponseConfigAuthProvider {
 	if a == nil {
 		return nil
 	}
 	return a.AuthProvider
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsAccessKeyID() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsAccessKeyID() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsAccessKeyID
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsAssumeRoleArn() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsAssumeRoleArn() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsAssumeRoleArn
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsCacheName() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsCacheName() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsCacheName
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsIsServerless() *bool {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsIsServerless() *bool {
 	if a == nil {
 		return nil
 	}
 	return a.AwsIsServerless
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsRegion() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsRegion() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsRegion
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsRoleSessionName() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsRoleSessionName() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsRoleSessionName
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsSecretAccessKey() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsSecretAccessKey() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsSecretAccessKey
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAzureClientID() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAzureClientID() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AzureClientID
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAzureClientSecret() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAzureClientSecret() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AzureClientSecret
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAzureTenantID() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAzureTenantID() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AzureTenantID
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetGcpServiceAccountJSON() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetGcpServiceAccountJSON() *string {
 	if a == nil {
 		return nil
 	}
@@ -620,7 +620,7 @@ func (e *AIGatewayAuthStrategyOpenIDConnectResponseConfigSentinelRole) IsExact()
 
 type ClusterCacheRedis struct {
 	// Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
-	CloudAuthentication *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication `json:"cloud_authentication,omitempty"`
+	CloudAuthentication *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication `json:"cloud_authentication,omitempty"`
 	// Maximum retry attempts for redirection.
 	ClusterMaxRedirections *int64 `default:"5" json:"cluster_max_redirections"`
 	// Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
@@ -676,7 +676,7 @@ func (c *ClusterCacheRedis) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *ClusterCacheRedis) GetCloudAuthentication() *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication {
+func (c *ClusterCacheRedis) GetCloudAuthentication() *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication {
 	if c == nil {
 		return nil
 	}
@@ -853,20 +853,20 @@ func (e *ClusterCacheStrategy) IsExact() bool {
 	return false
 }
 
-type AIGatewayAuthStrategyOpenIDConnectResponseConsumerBy string
+type ConsumerBy string
 
 const (
-	AIGatewayAuthStrategyOpenIDConnectResponseConsumerByCustomID AIGatewayAuthStrategyOpenIDConnectResponseConsumerBy = "custom_id"
-	AIGatewayAuthStrategyOpenIDConnectResponseConsumerByID       AIGatewayAuthStrategyOpenIDConnectResponseConsumerBy = "id"
-	AIGatewayAuthStrategyOpenIDConnectResponseConsumerByUsername AIGatewayAuthStrategyOpenIDConnectResponseConsumerBy = "username"
+	ConsumerByCustomID ConsumerBy = "custom_id"
+	ConsumerByID       ConsumerBy = "id"
+	ConsumerByUsername ConsumerBy = "username"
 )
 
-func (e AIGatewayAuthStrategyOpenIDConnectResponseConsumerBy) ToPointer() *AIGatewayAuthStrategyOpenIDConnectResponseConsumerBy {
+func (e ConsumerBy) ToPointer() *ConsumerBy {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AIGatewayAuthStrategyOpenIDConnectResponseConsumerBy) IsExact() bool {
+func (e *ConsumerBy) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "custom_id", "id", "username":
@@ -1186,6 +1186,115 @@ func (e *PasswordParamType) IsExact() bool {
 	return false
 }
 
+// AIGatewayAuthStrategyOpenIDConnectResponseType - `client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.
+type AIGatewayAuthStrategyOpenIDConnectResponseType string
+
+const (
+	AIGatewayAuthStrategyOpenIDConnectResponseTypeActChain AIGatewayAuthStrategyOpenIDConnectResponseType = "act_chain"
+	AIGatewayAuthStrategyOpenIDConnectResponseTypeClaim    AIGatewayAuthStrategyOpenIDConnectResponseType = "claim"
+	AIGatewayAuthStrategyOpenIDConnectResponseTypeClientID AIGatewayAuthStrategyOpenIDConnectResponseType = "client_id"
+)
+
+func (e AIGatewayAuthStrategyOpenIDConnectResponseType) ToPointer() *AIGatewayAuthStrategyOpenIDConnectResponseType {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayAuthStrategyOpenIDConnectResponseType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "act_chain", "claim", "client_id":
+			return true
+		}
+	}
+	return false
+}
+
+type AIGatewayAuthStrategyOpenIDConnectResponseSources struct {
+	// Path of the claim that holds the actor identifier. Required for `claim`. Not allowed for the other types.
+	Claim []string `json:"claim,omitempty"`
+	// Maximum number of `act` levels to resolve. Used by `act_chain` only. Other source types ignore it.
+	MaxDepth *int64 `default:"5" json:"max_depth"`
+	// `client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.
+	Type AIGatewayAuthStrategyOpenIDConnectResponseType `json:"type"`
+}
+
+func (a AIGatewayAuthStrategyOpenIDConnectResponseSources) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseSources) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseSources) GetClaim() []string {
+	if a == nil {
+		return nil
+	}
+	return a.Claim
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseSources) GetMaxDepth() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.MaxDepth
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseSources) GetType() AIGatewayAuthStrategyOpenIDConnectResponseType {
+	if a == nil {
+		return AIGatewayAuthStrategyOpenIDConnectResponseType("")
+	}
+	return a.Type
+}
+
+// Actors - Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type Actors struct {
+	// When true, resolve the actors named by sources after the subject principal is found.
+	Enabled *bool `default:"false" json:"enabled"`
+	// Custom identity name for the actor lookups. When absent, principals.principal_by applies.
+	PrincipalBy *string `json:"principal_by,omitempty"`
+	// Ordered list of places to find actors. The order of the sources is the order of the actors. A source that finds nothing in the token adds no actor.
+	Sources []AIGatewayAuthStrategyOpenIDConnectResponseSources `json:"sources,omitempty"`
+}
+
+func (a Actors) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *Actors) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *Actors) GetEnabled() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Enabled
+}
+
+func (a *Actors) GetPrincipalBy() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PrincipalBy
+}
+
+func (a *Actors) GetSources() []AIGatewayAuthStrategyOpenIDConnectResponseSources {
+	if a == nil {
+		return nil
+	}
+	return a.Sources
+}
+
 // Jit - Token claims to share with the Kong Identity principal lookup. Kong Identity, not this plugin, decides whether the claims are used: a trusted IdP with JIT provisioning enabled in Konnect maps them onto a principal provisioned just in time. By default the lookup only carries the principal claim (e.g. 'sub') and no additional claims are shared.
 //
 // **Requires a minimum runtime version of `2.3`**.
@@ -1223,6 +1332,10 @@ func (j *Jit) GetClaims() []string {
 
 // AIGatewayAuthStrategyOpenIDConnectResponsePrincipals - Configuration for Kong Identity principal hydration after token verification.
 type AIGatewayAuthStrategyOpenIDConnectResponsePrincipals struct {
+	// Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Actors *Actors `json:"actors,omitempty"`
 	// The Kong Identity directory instance to look up against.
 	Directory *string `default:"default" json:"directory"`
 	// When true, query Kong Identity to map a Principal after token verification.
@@ -1252,6 +1365,13 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals) UnmarshalJSON(dat
 		return err
 	}
 	return nil
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals) GetActors() *Actors {
+	if a == nil {
+		return nil
+	}
+	return a.Actors
 }
 
 func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals) GetDirectory() *string {
@@ -1308,6 +1428,23 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals) GetPrincipalClaim
 		return nil
 	}
 	return a.PrincipalClaim
+}
+
+// AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache - Shared Redis cache for Kong Identity principal lookups.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache struct {
+}
+
+func (a AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 // ProofOfPossessionDpop - Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.
@@ -1463,8 +1600,8 @@ func (e *AIGatewayAuthStrategyOpenIDConnectResponseAuthProvider) IsExact() bool 
 	return false
 }
 
-// AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication - Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
-type AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication struct {
+// AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication - Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+type AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication struct {
 	// Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
 	AuthProvider *AIGatewayAuthStrategyOpenIDConnectResponseAuthProvider `json:"auth_provider,omitempty"`
 	// AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
@@ -1491,95 +1628,95 @@ type AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication struct 
 	GcpServiceAccountJSON *string `json:"gcp_service_account_json,omitempty"`
 }
 
-func (a AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) MarshalJSON() ([]byte, error) {
+func (a AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(a, "", false)
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) UnmarshalJSON(data []byte) error {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAuthProvider() *AIGatewayAuthStrategyOpenIDConnectResponseAuthProvider {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAuthProvider() *AIGatewayAuthStrategyOpenIDConnectResponseAuthProvider {
 	if a == nil {
 		return nil
 	}
 	return a.AuthProvider
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsAccessKeyID() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsAccessKeyID() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsAccessKeyID
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsAssumeRoleArn() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsAssumeRoleArn() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsAssumeRoleArn
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsCacheName() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsCacheName() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsCacheName
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsIsServerless() *bool {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsIsServerless() *bool {
 	if a == nil {
 		return nil
 	}
 	return a.AwsIsServerless
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsRegion() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsRegion() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsRegion
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsRoleSessionName() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsRoleSessionName() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsRoleSessionName
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAwsSecretAccessKey() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAwsSecretAccessKey() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AwsSecretAccessKey
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAzureClientID() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAzureClientID() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AzureClientID
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAzureClientSecret() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAzureClientSecret() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AzureClientSecret
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetAzureTenantID() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetAzureTenantID() *string {
 	if a == nil {
 		return nil
 	}
 	return a.AzureTenantID
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication) GetGcpServiceAccountJSON() *string {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication) GetGcpServiceAccountJSON() *string {
 	if a == nil {
 		return nil
 	}
@@ -1676,7 +1813,7 @@ func (e *AIGatewayAuthStrategyOpenIDConnectResponseSentinelRole) IsExact() bool 
 
 type Redis struct {
 	// Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
-	CloudAuthentication *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication `json:"cloud_authentication,omitempty"`
+	CloudAuthentication *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication `json:"cloud_authentication,omitempty"`
 	// Maximum retry attempts for redirection.
 	ClusterMaxRedirections *int64 `default:"5" json:"cluster_max_redirections"`
 	// Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
@@ -1736,7 +1873,7 @@ func (r *Redis) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (r *Redis) GetCloudAuthentication() *AIGatewayAuthStrategyOpenIDConnectResponseConfigCloudAuthentication {
+func (r *Redis) GetCloudAuthentication() *AIGatewayAuthStrategyOpenIDConnectResponseCloudAuthentication {
 	if r == nil {
 		return nil
 	}
@@ -2666,36 +2803,36 @@ func (e *TokenHeadersGrants) IsExact() bool {
 	return false
 }
 
-type AIGatewayAuthStrategyOpenIDConnectResponseUpstreamHeaders struct {
+type UpstreamHeaders struct {
 	// The name of the header.
 	Header string `json:"header"`
 	// The path of the header value.
 	Path []string `json:"path"`
 }
 
-func (a AIGatewayAuthStrategyOpenIDConnectResponseUpstreamHeaders) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
+func (u UpstreamHeaders) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseUpstreamHeaders) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"header", "path"}); err != nil {
+func (u *UpstreamHeaders) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, []string{"header", "path"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseUpstreamHeaders) GetHeader() string {
-	if a == nil {
+func (u *UpstreamHeaders) GetHeader() string {
+	if u == nil {
 		return ""
 	}
-	return a.Header
+	return u.Header
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseUpstreamHeaders) GetPath() []string {
-	if a == nil {
+func (u *UpstreamHeaders) GetPath() []string {
+	if u == nil {
 		return []string{}
 	}
-	return a.Path
+	return u.Path
 }
 
 // UserinfoAccept - The value of `Accept` header for user info requests: - `application/json`: user info response as JSON - `application/jwt`: user info response as JWT (from the obsolete IETF draft document).
@@ -2732,7 +2869,7 @@ type AIGatewayAuthStrategyOpenIDConnectResponseConfig struct {
 	// The audiences (`audience_claim` claim) required to be present in the access token (or introspection results) for successful authorization. This config parameter works in both **AND** / **OR** cases.
 	AudienceRequired []string `json:"audience_required,omitempty"`
 	// Types of credentials/grants to enable.
-	AuthMethods []AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods `json:"auth_methods,omitempty"`
+	AuthMethods []AuthMethods `json:"auth_methods,omitempty"`
 	// The claim that contains authenticated groups. This setting can be used together with ACL plugin, but it also enables IdP managed groups with other applications and integrations. If multiple values are set, it means the claim is inside a nested object of the token payload.
 	AuthenticatedGroupsClaim []string `json:"authenticated_groups_claim,omitempty"`
 	// The authorization cookie Domain flag.
@@ -2790,11 +2927,11 @@ type AIGatewayAuthStrategyOpenIDConnectResponseConfig struct {
 	// If given, these claims are forbidden in the token payload.
 	ClaimsForbidden []string `json:"claims_forbidden,omitempty"`
 	// The algorithm to use for client_secret_jwt (only HS***) or private_key_jwt authentication.
-	ClientAlg []AIGatewayAuthStrategyOpenIDConnectResponseClientAlg `json:"client_alg,omitempty"`
+	ClientAlg []ClientAlg `json:"client_alg,omitempty"`
 	// The client to use for this request (the selection is made with a request parameter with the same name).
 	ClientArg *string `default:"client_id" json:"client_arg"`
 	// The default OpenID Connect client authentication method is 'client_secret_basic' (using 'Authorization: Basic' header), 'client_secret_post' (credentials in body), 'client_secret_jwt' (signed client assertion in body), 'private_key_jwt' (private key-signed assertion), 'tls_client_auth' (client certificate), 'self_signed_tls_client_auth' (self-signed client certificate), and 'none' (no authentication).
-	ClientAuth []AIGatewayAuthStrategyOpenIDConnectResponseClientAuth `json:"client_auth,omitempty"`
+	ClientAuth []ClientAuth `json:"client_auth,omitempty"`
 	// Where to look for the client credentials: - `header`: search the HTTP headers - `query`: search the URL's query string - `body`: search from the HTTP request body.
 	ClientCredentialsParamType []ClientCredentialsParamType `json:"client_credentials_param_type,omitempty"`
 	// The client id(s) that the plugin uses when it calls authenticated endpoints on the identity provider.
@@ -2805,7 +2942,7 @@ type AIGatewayAuthStrategyOpenIDConnectResponseConfig struct {
 	// The strategy to use for the cluster cache. If set, the plugin will share cache with nodes configured with the same strategy backend. Currentlly only introspection cache is shared.
 	ClusterCacheStrategy *ClusterCacheStrategy `default:"off" json:"cluster_cache_strategy"`
 	// Consumer fields used for mapping: - `id`: try to find the matching Consumer by `id` - `username`: try to find the matching Consumer by `username` - `custom_id`: try to find the matching Consumer by `custom_id`.
-	ConsumerBy []AIGatewayAuthStrategyOpenIDConnectResponseConsumerBy `json:"consumer_by,omitempty"`
+	ConsumerBy []ConsumerBy `json:"consumer_by,omitempty"`
 	// The claims used for consumer mapping. Each entry represents a claim path inside the token payload. The paths are evaluated in order, and the first matching claim is used.
 	ConsumerClaims [][]string `json:"consumer_claims,omitempty"`
 	// The claim used for consumer groups mapping. If multiple values are set, it means the claim is inside a nested object of the token payload.
@@ -2976,6 +3113,10 @@ type AIGatewayAuthStrategyOpenIDConnectResponseConfig struct {
 	PreserveQueryArgs *bool `default:"false" json:"preserve_query_args"`
 	// Configuration for Kong Identity principal hydration after token verification.
 	Principals *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals `json:"principals,omitempty"`
+	// Shared Redis cache for Kong Identity principal lookups.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	PrincipalsCache *AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache `json:"principals_cache,omitempty"`
 	// If set to true, only the auth_methods that are compatible with Proof of Possession (PoP) can be configured when PoP is enabled. If set to false, all auth_methods will be configurable and PoP checks will be silently skipped for those auth_methods that are not compatible with PoP.
 	ProofOfPossessionAuthMethodsValidation *bool `default:"true" json:"proof_of_possession_auth_methods_validation"`
 	// Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.
@@ -3142,7 +3283,7 @@ type AIGatewayAuthStrategyOpenIDConnectResponseConfig struct {
 	// The upstream access token JWK header.
 	UpstreamAccessTokenJwkHeader *string `json:"upstream_access_token_jwk_header,omitempty"`
 	// The upstream claim to header mappings.
-	UpstreamHeaders []AIGatewayAuthStrategyOpenIDConnectResponseUpstreamHeaders `json:"upstream_headers,omitempty"`
+	UpstreamHeaders []UpstreamHeaders `json:"upstream_headers,omitempty"`
 	// The upstream header claims. Only top level claims are supported.
 	UpstreamHeadersClaims []string `json:"upstream_headers_claims,omitempty"`
 	// The upstream header names for the claim values.
@@ -3232,7 +3373,7 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetAudienceRequired()
 	return a.AudienceRequired
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetAuthMethods() []AIGatewayAuthStrategyOpenIDConnectResponseAuthMethods {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetAuthMethods() []AuthMethods {
 	if a == nil {
 		return nil
 	}
@@ -3428,7 +3569,7 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetClaimsForbidden() 
 	return a.ClaimsForbidden
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetClientAlg() []AIGatewayAuthStrategyOpenIDConnectResponseClientAlg {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetClientAlg() []ClientAlg {
 	if a == nil {
 		return nil
 	}
@@ -3442,7 +3583,7 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetClientArg() *strin
 	return a.ClientArg
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetClientAuth() []AIGatewayAuthStrategyOpenIDConnectResponseClientAuth {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetClientAuth() []ClientAuth {
 	if a == nil {
 		return nil
 	}
@@ -3484,7 +3625,7 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetClusterCacheStrate
 	return a.ClusterCacheStrategy
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetConsumerBy() []AIGatewayAuthStrategyOpenIDConnectResponseConsumerBy {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetConsumerBy() []ConsumerBy {
 	if a == nil {
 		return nil
 	}
@@ -4072,6 +4213,13 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetPrincipals() *AIGa
 	return a.Principals
 }
 
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetPrincipalsCache() *AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache {
+	if a == nil {
+		return nil
+	}
+	return a.PrincipalsCache
+}
+
 func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetProofOfPossessionAuthMethodsValidation() *bool {
 	if a == nil {
 		return nil
@@ -4647,7 +4795,7 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetUpstreamAccessToke
 	return a.UpstreamAccessTokenJwkHeader
 }
 
-func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetUpstreamHeaders() []AIGatewayAuthStrategyOpenIDConnectResponseUpstreamHeaders {
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetUpstreamHeaders() []UpstreamHeaders {
 	if a == nil {
 		return nil
 	}
@@ -4842,10 +4990,9 @@ type AIGatewayAuthStrategyOpenIDConnectResponse struct {
 	// Keys and values must not contain spaces or control characters.
 	//
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
-	// The Token Vault Datastore holding this entity's credential storage: the directory credentials
-	// are written to, and the encryption keys that seal them. Required when `token_vault` is set
-	// (on an auth strategy, when its credential manager is enabled), and the referenced Datastore
-	// must have type `token-vault`. Only one Datastore can be referenced.
+	// The Datastores this auth strategy references. At most one datastore of each supported type
+	// can be specified (`token-vault` or `redis-ee`). A `token-vault` Datastore holds the credential
+	// storage and is required when `token_vault` is set.
 	//
 	// **Requires a minimum runtime version of `2.3`**.
 	Datastores []AIGatewayDatastoreRef `json:"datastores,omitempty"`

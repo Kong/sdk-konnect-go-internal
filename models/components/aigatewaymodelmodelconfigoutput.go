@@ -3,8 +3,59 @@
 package components
 
 import (
+	"errors"
+	"fmt"
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
+
+type AIGatewayModelModelConfigRouteType string
+
+const (
+	AIGatewayModelModelConfigRouteTypeAIGatewayModelRouteConfig AIGatewayModelModelConfigRouteType = "AIGatewayModelRouteConfig"
+)
+
+// AIGatewayModelModelConfigRoute - The route of the model.
+type AIGatewayModelModelConfigRoute struct {
+	AIGatewayModelRouteConfig *AIGatewayModelRouteConfig `queryParam:"inline" union:"member"`
+
+	Type AIGatewayModelModelConfigRouteType
+}
+
+func CreateAIGatewayModelModelConfigRouteAIGatewayModelRouteConfig(aiGatewayModelRouteConfig AIGatewayModelRouteConfig) AIGatewayModelModelConfigRoute {
+	typ := AIGatewayModelModelConfigRouteTypeAIGatewayModelRouteConfig
+
+	return AIGatewayModelModelConfigRoute{
+		AIGatewayModelRouteConfig: &aiGatewayModelRouteConfig,
+		Type:                      typ,
+	}
+}
+
+func (u *AIGatewayModelModelConfigRoute) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AIGatewayModelModelConfigRoute{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var aiGatewayModelRouteConfig AIGatewayModelRouteConfig = AIGatewayModelRouteConfig{}
+	if err := utils.UnmarshalJSON(data, &aiGatewayModelRouteConfig, "", true, nil); err == nil {
+		u.AIGatewayModelRouteConfig = &aiGatewayModelRouteConfig
+		u.Type = AIGatewayModelModelConfigRouteTypeAIGatewayModelRouteConfig
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayModelModelConfigRoute", string(data))
+}
+
+func (u AIGatewayModelModelConfigRoute) MarshalJSON() ([]byte, error) {
+	if u.AIGatewayModelRouteConfig != nil {
+		return utils.MarshalJSON(u.AIGatewayModelRouteConfig, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AIGatewayModelModelConfigRoute: all fields are null")
+}
 
 type AIGatewayModelModelConfigResponseStreaming string
 
@@ -29,39 +80,44 @@ func (e *AIGatewayModelModelConfigResponseStreaming) IsExact() bool {
 	return false
 }
 
-type AIGatewayModelModelConfigModel struct {
+type Model struct {
 	// Display the model name selected in the X-Kong-LLM-Model response header
 	NameHeader *bool `default:"true" json:"name_header"`
 }
 
-func (a AIGatewayModelModelConfigModel) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
+func (m Model) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
 }
 
-func (a *AIGatewayModelModelConfigModel) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+func (m *Model) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayModelModelConfigModel) GetNameHeader() *bool {
-	if a == nil {
+func (m *Model) GetNameHeader() *bool {
+	if m == nil {
 		return nil
 	}
-	return a.NameHeader
+	return m.NameHeader
 }
 
 // AIGatewayModelModelConfigOutput - Routing, logging, and load balancing configuration for the model.
 type AIGatewayModelModelConfigOutput struct {
-	// Configuration for an AI Gateway route.
-	Route AIGatewayModelRouteConfig `json:"route"`
+	// The route of the model.
+	Route AIGatewayModelModelConfigRoute `json:"route"`
 	// Configuration for AI Gateway logging.
 	Logging           *AIGatewayLoggingConfig                     `json:"logging,omitempty"`
 	ResponseStreaming *AIGatewayModelModelConfigResponseStreaming `default:"allow" json:"response_streaming"`
-	// Maximum size of request body to parse. Set to 0 for unlimited.
-	MaxRequestBodySize *int64                          `default:"8388608" json:"max_request_body_size"`
-	Model              *AIGatewayModelModelConfigModel `json:"model,omitempty"`
+	// The maximum size, in bytes, of a request body that the gateway reads and sends to the model.
+	// A request with a larger body fails. Set to 0 for no limit.
+	// If you do not set a value, the gateway uses the request size limit that the model's providers publish,
+	// with defaults to 8 MB.
+	// If the targets use more than one provider, the gateway uses the highest of these limits.
+	//
+	MaxRequestBodySize *int64 `json:"max_request_body_size,omitempty"`
+	Model              *Model `json:"model,omitempty"`
 	// Configuration for a model's load balancer when multiple target models are configured.
 	Balancer *AIGatewayModelBalancerConfigOutput `json:"balancer,omitempty"`
 	// HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider.
@@ -79,9 +135,9 @@ func (a *AIGatewayModelModelConfigOutput) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *AIGatewayModelModelConfigOutput) GetRoute() AIGatewayModelRouteConfig {
+func (a *AIGatewayModelModelConfigOutput) GetRoute() AIGatewayModelModelConfigRoute {
 	if a == nil {
-		return AIGatewayModelRouteConfig{}
+		return AIGatewayModelModelConfigRoute{}
 	}
 	return a.Route
 }
@@ -107,7 +163,7 @@ func (a *AIGatewayModelModelConfigOutput) GetMaxRequestBodySize() *int64 {
 	return a.MaxRequestBodySize
 }
 
-func (a *AIGatewayModelModelConfigOutput) GetModel() *AIGatewayModelModelConfigModel {
+func (a *AIGatewayModelModelConfigOutput) GetModel() *Model {
 	if a == nil {
 		return nil
 	}
@@ -124,13 +180,6 @@ func (a *AIGatewayModelModelConfigOutput) GetBalancer() *AIGatewayModelBalancerC
 func (a *AIGatewayModelModelConfigOutput) GetBalancerConsistentHashing() *AIGatewayModelBalancerConsistentHashingConfig {
 	if v := a.GetBalancer(); v != nil {
 		return v.AIGatewayModelBalancerConsistentHashingConfig
-	}
-	return nil
-}
-
-func (a *AIGatewayModelModelConfigOutput) GetBalancerIntelligent() *AIGatewayModelBalancerIntelligentConfigOutput {
-	if v := a.GetBalancer(); v != nil {
-		return v.AIGatewayModelBalancerIntelligentConfigOutput
 	}
 	return nil
 }
@@ -186,14 +235,19 @@ func (a *AIGatewayModelModelConfigOutput) GetProxy() *AIGatewayProxyConfigOutput
 
 // AIGatewayModelModelConfig - Routing, logging, and load balancing configuration for the model.
 type AIGatewayModelModelConfig struct {
-	// Configuration for an AI Gateway route.
-	Route AIGatewayModelRouteConfig `json:"route"`
+	// The route of the model.
+	Route AIGatewayModelModelConfigRoute `json:"route"`
 	// Configuration for AI Gateway logging.
 	Logging           *AIGatewayLoggingConfig                     `json:"logging,omitempty"`
 	ResponseStreaming *AIGatewayModelModelConfigResponseStreaming `default:"allow" json:"response_streaming"`
-	// Maximum size of request body to parse. Set to 0 for unlimited.
-	MaxRequestBodySize *int64                          `default:"8388608" json:"max_request_body_size"`
-	Model              *AIGatewayModelModelConfigModel `json:"model,omitempty"`
+	// The maximum size, in bytes, of a request body that the gateway reads and sends to the model.
+	// A request with a larger body fails. Set to 0 for no limit.
+	// If you do not set a value, the gateway uses the request size limit that the model's providers publish,
+	// with defaults to 8 MB.
+	// If the targets use more than one provider, the gateway uses the highest of these limits.
+	//
+	MaxRequestBodySize *int64 `json:"max_request_body_size,omitempty"`
+	Model              *Model `json:"model,omitempty"`
 	// Configuration for a model's load balancer when multiple target models are configured.
 	Balancer *AIGatewayModelBalancerConfig `json:"balancer,omitempty"`
 	// HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider.
@@ -211,9 +265,9 @@ func (a *AIGatewayModelModelConfig) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *AIGatewayModelModelConfig) GetRoute() AIGatewayModelRouteConfig {
+func (a *AIGatewayModelModelConfig) GetRoute() AIGatewayModelModelConfigRoute {
 	if a == nil {
-		return AIGatewayModelRouteConfig{}
+		return AIGatewayModelModelConfigRoute{}
 	}
 	return a.Route
 }
@@ -239,7 +293,7 @@ func (a *AIGatewayModelModelConfig) GetMaxRequestBodySize() *int64 {
 	return a.MaxRequestBodySize
 }
 
-func (a *AIGatewayModelModelConfig) GetModel() *AIGatewayModelModelConfigModel {
+func (a *AIGatewayModelModelConfig) GetModel() *Model {
 	if a == nil {
 		return nil
 	}
@@ -256,13 +310,6 @@ func (a *AIGatewayModelModelConfig) GetBalancer() *AIGatewayModelBalancerConfig 
 func (a *AIGatewayModelModelConfig) GetBalancerConsistentHashing() *AIGatewayModelBalancerConsistentHashingConfig {
 	if v := a.GetBalancer(); v != nil {
 		return v.AIGatewayModelBalancerConsistentHashingConfig
-	}
-	return nil
-}
-
-func (a *AIGatewayModelModelConfig) GetBalancerIntelligent() *AIGatewayModelBalancerIntelligentConfig {
-	if v := a.GetBalancer(); v != nil {
-		return v.AIGatewayModelBalancerIntelligentConfig
 	}
 	return nil
 }

@@ -5,22 +5,22 @@ Auth related config for connecting to a Cloud Provider's Redis instance.
 
 ## Supported Types
 
-### AIGatewayRedisAWSAuthenticationOutput
+### AIGatewayRedisAWSAuthentication
 
 ```go
-aiGatewaySessionAffinityStorageRedisCloudAuthentication := components.CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationAws(components.AIGatewayRedisAWSAuthenticationOutput{/* values here */})
+aiGatewaySessionAffinityStorageRedisCloudAuthentication := components.CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationAws(components.AIGatewayRedisAWSAuthentication{/* values here */})
 ```
 
-### AIGatewayRedisAzureAuthenticationOutput
+### AIGatewayRedisAzureAuthentication
 
 ```go
-aiGatewaySessionAffinityStorageRedisCloudAuthentication := components.CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationAzure(components.AIGatewayRedisAzureAuthenticationOutput{/* values here */})
+aiGatewaySessionAffinityStorageRedisCloudAuthentication := components.CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationAzure(components.AIGatewayRedisAzureAuthentication{/* values here */})
 ```
 
-### AIGatewayRedisGCPAuthenticationOutput
+### AIGatewayRedisGCPAuthentication
 
 ```go
-aiGatewaySessionAffinityStorageRedisCloudAuthentication := components.CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationGcp(components.AIGatewayRedisGCPAuthenticationOutput{/* values here */})
+aiGatewaySessionAffinityStorageRedisCloudAuthentication := components.CreateAIGatewaySessionAffinityStorageRedisCloudAuthenticationGcp(components.AIGatewayRedisGCPAuthentication{/* values here */})
 ```
 
 ## Union Discrimination
@@ -30,10 +30,10 @@ Use the `Type` field to determine which variant is active, then access the corre
 ```go
 switch aiGatewaySessionAffinityStorageRedisCloudAuthentication.Type {
 	case components.AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAws:
-		// aiGatewaySessionAffinityStorageRedisCloudAuthentication.AIGatewayRedisAWSAuthenticationOutput is populated
+		// aiGatewaySessionAffinityStorageRedisCloudAuthentication.AIGatewayRedisAWSAuthentication is populated
 	case components.AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeAzure:
-		// aiGatewaySessionAffinityStorageRedisCloudAuthentication.AIGatewayRedisAzureAuthenticationOutput is populated
+		// aiGatewaySessionAffinityStorageRedisCloudAuthentication.AIGatewayRedisAzureAuthentication is populated
 	case components.AIGatewaySessionAffinityStorageRedisCloudAuthenticationTypeGcp:
-		// aiGatewaySessionAffinityStorageRedisCloudAuthentication.AIGatewayRedisGCPAuthenticationOutput is populated
+		// aiGatewaySessionAffinityStorageRedisCloudAuthentication.AIGatewayRedisGCPAuthentication is populated
 }
 ```

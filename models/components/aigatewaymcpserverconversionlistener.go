@@ -3,8 +3,59 @@
 package components
 
 import (
+	"errors"
+	"fmt"
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
+
+type AIGatewayMCPServerConversionListenerRouteType string
+
+const (
+	AIGatewayMCPServerConversionListenerRouteTypeAIGatewayMCPServerRouteWithMatcher AIGatewayMCPServerConversionListenerRouteType = "AIGatewayMCPServerRouteWithMatcher"
+)
+
+// AIGatewayMCPServerConversionListenerRoute - The route of the MCP server.
+type AIGatewayMCPServerConversionListenerRoute struct {
+	AIGatewayMCPServerRouteWithMatcher *AIGatewayMCPServerRouteWithMatcher `queryParam:"inline" union:"member"`
+
+	Type AIGatewayMCPServerConversionListenerRouteType
+}
+
+func CreateAIGatewayMCPServerConversionListenerRouteAIGatewayMCPServerRouteWithMatcher(aiGatewayMCPServerRouteWithMatcher AIGatewayMCPServerRouteWithMatcher) AIGatewayMCPServerConversionListenerRoute {
+	typ := AIGatewayMCPServerConversionListenerRouteTypeAIGatewayMCPServerRouteWithMatcher
+
+	return AIGatewayMCPServerConversionListenerRoute{
+		AIGatewayMCPServerRouteWithMatcher: &aiGatewayMCPServerRouteWithMatcher,
+		Type:                               typ,
+	}
+}
+
+func (u *AIGatewayMCPServerConversionListenerRoute) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AIGatewayMCPServerConversionListenerRoute{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var aiGatewayMCPServerRouteWithMatcher AIGatewayMCPServerRouteWithMatcher = AIGatewayMCPServerRouteWithMatcher{}
+	if err := utils.UnmarshalJSON(data, &aiGatewayMCPServerRouteWithMatcher, "", true, nil); err == nil {
+		u.AIGatewayMCPServerRouteWithMatcher = &aiGatewayMCPServerRouteWithMatcher
+		u.Type = AIGatewayMCPServerConversionListenerRouteTypeAIGatewayMCPServerRouteWithMatcher
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayMCPServerConversionListenerRoute", string(data))
+}
+
+func (u AIGatewayMCPServerConversionListenerRoute) MarshalJSON() ([]byte, error) {
+	if u.AIGatewayMCPServerRouteWithMatcher != nil {
+		return utils.MarshalJSON(u.AIGatewayMCPServerRouteWithMatcher, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AIGatewayMCPServerConversionListenerRoute: all fields are null")
+}
 
 // AIGatewayMCPServerConversionListenerLogging - Configuration for AI Gateway logging.
 type AIGatewayMCPServerConversionListenerLogging struct {
@@ -124,11 +175,8 @@ func (a *AIGatewayMCPServerConversionListenerCache) GetDiscover() *AIGatewayMCPS
 
 // AIGatewayMCPServerKongListenerConfig - Server-side configuration specific to modes where Kong answers as the MCP server.
 type AIGatewayMCPServerKongListenerConfig struct {
-	// Route configuration for an MCP Server that terminates its own listener. At least one
-	// of `hosts`, `paths`, `methods`, or `headers` must be set so the route can match
-	// incoming requests.
-	//
-	Route   AIGatewayMCPServerRouteWithMatcher           `json:"route"`
+	// The route of the MCP server.
+	Route   AIGatewayMCPServerConversionListenerRoute    `json:"route"`
 	Logging *AIGatewayMCPServerConversionListenerLogging `json:"logging,omitempty"`
 	// Maximum size of request body to parse. Set to 0 for unlimited.
 	MaxRequestBodySize *int64 `default:"8388608" json:"max_request_body_size"`
@@ -155,8 +203,6 @@ type AIGatewayMCPServerKongListenerConfig struct {
 	//
 	// **Requires a minimum runtime version of `2.4`**.
 	Path *string `json:"path,omitempty"`
-	// Configuration applied when proxying to the upstream service, including authentication.
-	Upstream *AIGatewayUpstreamConfig `json:"upstream,omitempty"`
 	// Client certificates used for mutual TLS (mTLS) authentication with the upstream MCP server,
 	// referenced by name. Each entry must be the `name` of an existing AI Certificate on the same
 	// AI Gateway.
@@ -190,6 +236,11 @@ type AIGatewayMCPServerKongListenerConfig struct {
 	//
 	// **Requires a minimum runtime version of `2.1`**.
 	Cache *AIGatewayMCPServerConversionListenerCache `json:"cache,omitempty"`
+	// Configuration applied when proxying to the upstream service, including authentication.
+	// Applies to `conversion-listener`, `conversion-only`, and `upstream-server` MCP Servers.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Upstream *AIGatewayMCPServerUpstreamConfig `json:"upstream,omitempty"`
 }
 
 func (a AIGatewayMCPServerKongListenerConfig) MarshalJSON() ([]byte, error) {
@@ -203,9 +254,9 @@ func (a *AIGatewayMCPServerKongListenerConfig) UnmarshalJSON(data []byte) error 
 	return nil
 }
 
-func (a *AIGatewayMCPServerKongListenerConfig) GetRoute() AIGatewayMCPServerRouteWithMatcher {
+func (a *AIGatewayMCPServerKongListenerConfig) GetRoute() AIGatewayMCPServerConversionListenerRoute {
 	if a == nil {
-		return AIGatewayMCPServerRouteWithMatcher{}
+		return AIGatewayMCPServerConversionListenerRoute{}
 	}
 	return a.Route
 }
@@ -294,13 +345,6 @@ func (a *AIGatewayMCPServerKongListenerConfig) GetPath() *string {
 	return a.Path
 }
 
-func (a *AIGatewayMCPServerKongListenerConfig) GetUpstream() *AIGatewayUpstreamConfig {
-	if a == nil {
-		return nil
-	}
-	return a.Upstream
-}
-
 func (a *AIGatewayMCPServerKongListenerConfig) GetCertificates() []string {
 	if a == nil {
 		return nil
@@ -327,6 +371,13 @@ func (a *AIGatewayMCPServerKongListenerConfig) GetCache() *AIGatewayMCPServerCon
 		return nil
 	}
 	return a.Cache
+}
+
+func (a *AIGatewayMCPServerKongListenerConfig) GetUpstream() *AIGatewayMCPServerUpstreamConfig {
+	if a == nil {
+		return nil
+	}
+	return a.Upstream
 }
 
 type AIGatewayMCPServerConversionListener struct {
