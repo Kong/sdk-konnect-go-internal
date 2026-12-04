@@ -1,0 +1,13 @@
+# RoutingPolicyIntelligentClassifierBasicAuth
+
+Sends one header, such as an API key, with each request to the classifier service. The header and its
+value are required, and the value must be a vault reference.
+
+
+
+## Fields
+
+| Field                                                                                                                                            | Type                                                                                                                                             | Required                                                                                                                                         | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Type`                                                                                                                                           | [components.RoutingPolicyIntelligentClassifierBasicAuthType](../../models/components/routingpolicyintelligentclassifierbasicauthtype.md)         | :heavy_check_mark:                                                                                                                               | The auth type.                                                                                                                                   |
+| `Headers`                                                                                                                                        | [][components.RoutingPolicyIntelligentClassifierBasicAuthHeaders](../../models/components/routingpolicyintelligentclassifierbasicauthheaders.md) | :heavy_check_mark:                                                                                                                               | The header sent with each request.                                                                                                               |
