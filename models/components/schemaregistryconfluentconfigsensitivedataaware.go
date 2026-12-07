@@ -9,12 +9,15 @@ import (
 // SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType - The format of the message.
 //
 // **`any` requires a minimum runtime version of `1.3`**.
+//
+// **`protobuf` requires a minimum runtime version of `1.4`**.
 type SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType string
 
 const (
-	SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAvro SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType = "avro"
-	SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeJSON SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType = "json"
-	SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAny  SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType = "any"
+	SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAvro     SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType = "avro"
+	SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeJSON     SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType = "json"
+	SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAny      SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType = "any"
+	SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeProtobuf SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType = "protobuf"
 )
 
 func (e SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType) ToPointer() *SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType {
@@ -27,6 +30,7 @@ func SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeValues() []SchemaR
 		SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAvro,
 		SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeJSON,
 		SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAny,
+		SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeProtobuf,
 	}
 }
 
@@ -34,7 +38,7 @@ func SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeValues() []SchemaR
 func (e *SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "avro", "json", "any":
+		case "avro", "json", "any", "protobuf":
 			return true
 		}
 	}
@@ -46,6 +50,8 @@ type SchemaRegistryConfluentConfigSensitiveDataAware struct {
 	// The format of the message.
 	//
 	// **`any` requires a minimum runtime version of `1.3`**.
+	//
+	// **`protobuf` requires a minimum runtime version of `1.4`**.
 	SchemaType SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType `json:"schema_type"`
 	// The endpoint of the Confluent schema registry.
 	Endpoint string `json:"endpoint"`

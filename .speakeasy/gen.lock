@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 1172d62f32711bd443311f775fa4c676
+  docChecksum: 4a5a61f1239db1eccead4b9868fba651
   docVersion: 3.22.3
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
@@ -3770,12 +3770,17 @@ trackedFiles:
   docs/models/components/eventgatewayparsedrecordtranscodeconsumeconfig.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeconsumeconfigavro.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeconsumeconfigjson.md: {}
+  docs/models/components/eventgatewayparsedrecordtranscodeconsumeconfigprotobuf.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeconsumepolicy.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeconsumepolicycreate.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeproduceconfig.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeproduceconfigavro.md: {}
+  docs/models/components/eventgatewayparsedrecordtranscodeproduceconfigprotobuf.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeproducepolicy.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeproducepolicycreate.md: {}
+  docs/models/components/eventgatewayparsedrecordtranscodeprotobufschemasource.md: {}
+  docs/models/components/eventgatewayparsedrecordtranscodeprotobufschemasourceinline.md: {}
+  docs/models/components/eventgatewayparsedrecordtranscodeprotobufschemasourcereference.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeschemarefdestination.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeschemarefdestinationconfluentformat.md: {}
   docs/models/components/eventgatewayparsedrecordtranscodeschemarefdestinationnone.md: {}
@@ -6749,6 +6754,7 @@ trackedFiles:
   docs/models/components/schemavalidationinlineschemaconfig.md: {}
   docs/models/components/schemavalidationinlineschemaconfigavro.md: {}
   docs/models/components/schemavalidationinlineschemaconfigjson.md: {}
+  docs/models/components/schemavalidationinlineschemaconfigprotobuf.md: {}
   docs/models/components/schemaversion.md: {}
   docs/models/components/scheme.md: {}
   docs/models/components/scope.md: {}
@@ -14753,12 +14759,17 @@ trackedFiles:
   models/components/eventgatewayparsedrecordtranscodeconsumeconfig.go: {}
   models/components/eventgatewayparsedrecordtranscodeconsumeconfigavro.go: {}
   models/components/eventgatewayparsedrecordtranscodeconsumeconfigjson.go: {}
+  models/components/eventgatewayparsedrecordtranscodeconsumeconfigprotobuf.go: {}
   models/components/eventgatewayparsedrecordtranscodeconsumepolicy.go: {}
   models/components/eventgatewayparsedrecordtranscodeconsumepolicycreate.go: {}
   models/components/eventgatewayparsedrecordtranscodeproduceconfig.go: {}
   models/components/eventgatewayparsedrecordtranscodeproduceconfigavro.go: {}
+  models/components/eventgatewayparsedrecordtranscodeproduceconfigprotobuf.go: {}
   models/components/eventgatewayparsedrecordtranscodeproducepolicy.go: {}
   models/components/eventgatewayparsedrecordtranscodeproducepolicycreate.go: {}
+  models/components/eventgatewayparsedrecordtranscodeprotobufschemasource.go: {}
+  models/components/eventgatewayparsedrecordtranscodeprotobufschemasourceinline.go: {}
+  models/components/eventgatewayparsedrecordtranscodeprotobufschemasourcereference.go: {}
   models/components/eventgatewayparsedrecordtranscodeschemarefdestination.go: {}
   models/components/eventgatewayparsedrecordtranscodeschemarefdestinationconfluentformat.go: {}
   models/components/eventgatewayparsedrecordtranscodeschemarefdestinationnone.go: {}
@@ -16009,6 +16020,7 @@ trackedFiles:
   models/components/schemavalidationinlineschemaconfig.go: {}
   models/components/schemavalidationinlineschemaconfigavro.go: {}
   models/components/schemavalidationinlineschemaconfigjson.go: {}
+  models/components/schemavalidationinlineschemaconfigprotobuf.go: {}
   models/components/scope.go: {}
   models/components/scopelist.go: {}
   models/components/scorecard.go:
