@@ -9,37 +9,278 @@ import (
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
 
-// AiProviderAccountGenericAuth - Credentials for any auth type other than `key_auth` that the model library provider supports, such as
-// `aws_iam`, `azure_entra`, `azure_managed_identity` or `gcp_service_account`. Each key in `config` is a
-// field in that auth type's schema. Fields the schema marks as secret must be vault references.
-type AiProviderAccountGenericAuth struct {
-	// The auth type, as named in the model library provider's `auth_config_schemas`.
-	Type string `json:"type"`
-	// The value of each auth field, keyed by field name.
-	Config map[string]AiProviderAccountAuthFieldValue `json:"config"`
+type GcpServiceAccountConfigAuthAuthConfig struct {
+	// The string value of an auth field.
+	GcpServiceAccountJSON *string `json:"gcp_service_account_json,omitempty"`
+	// The string value of an auth field.
+	GcpProjectID *string `json:"gcp_project_id,omitempty"`
+	// The boolean of an auth field.
+	GcpUseServiceAccount *bool                                      `json:"gcp_use_service_account,omitempty"`
+	AdditionalProperties map[string]AiProviderAccountAuthFieldValue `additionalProperties:"true" json:"-"`
 }
 
-func (a AiProviderAccountGenericAuth) MarshalJSON() ([]byte, error) {
+func (g GcpServiceAccountConfigAuthAuthConfig) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GcpServiceAccountConfigAuthAuthConfig) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (g *GcpServiceAccountConfigAuthAuthConfig) GetGcpServiceAccountJSON() *string {
+	if g == nil {
+		return nil
+	}
+	return g.GcpServiceAccountJSON
+}
+
+func (g *GcpServiceAccountConfigAuthAuthConfig) GetGcpProjectID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.GcpProjectID
+}
+
+func (g *GcpServiceAccountConfigAuthAuthConfig) GetGcpUseServiceAccount() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.GcpUseServiceAccount
+}
+
+func (g *GcpServiceAccountConfigAuthAuthConfig) GetAdditionalProperties() map[string]AiProviderAccountAuthFieldValue {
+	if g == nil {
+		return nil
+	}
+	return g.AdditionalProperties
+}
+
+type GcpServiceAccountConfigAuth struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_  string                                `const:"gcp_service_account" json:"type"`
+	Config GcpServiceAccountConfigAuthAuthConfig `json:"config"`
+}
+
+func (g GcpServiceAccountConfigAuth) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GcpServiceAccountConfigAuth) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, []string{"type", "config"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (g *GcpServiceAccountConfigAuth) GetType() string {
+	return "gcp_service_account"
+}
+
+func (g *GcpServiceAccountConfigAuth) GetConfig() GcpServiceAccountConfigAuthAuthConfig {
+	if g == nil {
+		return GcpServiceAccountConfigAuthAuthConfig{}
+	}
+	return g.Config
+}
+
+type AwsIamConfigAuthAuthConfig struct {
+	// The string value of an auth field.
+	AwsRegion *string `json:"aws_region,omitempty"`
+	// The string value of an auth field.
+	AwsAccessKeyID *string `json:"aws_access_key_id,omitempty"`
+	// The string value of an auth field.
+	AwsSecretAccessKey *string `json:"aws_secret_access_key,omitempty"`
+	// The string value of an auth field.
+	AwsSessionToken *string `json:"aws_session_token,omitempty"`
+	// The string value of an auth field.
+	AwsAssumeRoleArn *string `json:"aws_assume_role_arn,omitempty"`
+	// The string value of an auth field.
+	AwsRoleSessionName *string `json:"aws_role_session_name,omitempty"`
+	// The string value of an auth field.
+	AwsStsEndpointURL    *string                                    `json:"aws_sts_endpoint_url,omitempty"`
+	AdditionalProperties map[string]AiProviderAccountAuthFieldValue `additionalProperties:"true" json:"-"`
+}
+
+func (a AwsIamConfigAuthAuthConfig) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(a, "", false)
 }
 
-func (a *AiProviderAccountGenericAuth) UnmarshalJSON(data []byte) error {
+func (a *AwsIamConfigAuthAuthConfig) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AwsIamConfigAuthAuthConfig) GetAwsRegion() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsRegion
+}
+
+func (a *AwsIamConfigAuthAuthConfig) GetAwsAccessKeyID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsAccessKeyID
+}
+
+func (a *AwsIamConfigAuthAuthConfig) GetAwsSecretAccessKey() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsSecretAccessKey
+}
+
+func (a *AwsIamConfigAuthAuthConfig) GetAwsSessionToken() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsSessionToken
+}
+
+func (a *AwsIamConfigAuthAuthConfig) GetAwsAssumeRoleArn() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsAssumeRoleArn
+}
+
+func (a *AwsIamConfigAuthAuthConfig) GetAwsRoleSessionName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsRoleSessionName
+}
+
+func (a *AwsIamConfigAuthAuthConfig) GetAwsStsEndpointURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsStsEndpointURL
+}
+
+func (a *AwsIamConfigAuthAuthConfig) GetAdditionalProperties() map[string]AiProviderAccountAuthFieldValue {
+	if a == nil {
+		return nil
+	}
+	return a.AdditionalProperties
+}
+
+type AwsIamConfigAuth struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_  string                     `const:"aws_iam" json:"type"`
+	Config AwsIamConfigAuthAuthConfig `json:"config"`
+}
+
+func (a AwsIamConfigAuth) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AwsIamConfigAuth) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type", "config"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AiProviderAccountGenericAuth) GetType() string {
-	if a == nil {
-		return ""
-	}
-	return a.Type
+func (a *AwsIamConfigAuth) GetType() string {
+	return "aws_iam"
 }
 
-func (a *AiProviderAccountGenericAuth) GetConfig() map[string]AiProviderAccountAuthFieldValue {
+func (a *AwsIamConfigAuth) GetConfig() AwsIamConfigAuthAuthConfig {
 	if a == nil {
-		return map[string]AiProviderAccountAuthFieldValue{}
+		return AwsIamConfigAuthAuthConfig{}
+	}
+	return a.Config
+}
+
+type AzureAccountConfigAuthAuthConfig struct {
+	// The string value of an auth field.
+	AzureTenantID *string `json:"azure_tenant_id,omitempty"`
+	// The string value of an auth field.
+	AzureClientID *string `json:"azure_client_id,omitempty"`
+	// The string value of an auth field.
+	AzureClientSecret *string `json:"azure_client_secret,omitempty"`
+	// The boolean of an auth field.
+	AzureUserManagedIdentity *bool                                      `json:"azure_user_managed_identity,omitempty"`
+	AdditionalProperties     map[string]AiProviderAccountAuthFieldValue `additionalProperties:"true" json:"-"`
+}
+
+func (a AzureAccountConfigAuthAuthConfig) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AzureAccountConfigAuthAuthConfig) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AzureAccountConfigAuthAuthConfig) GetAzureTenantID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AzureTenantID
+}
+
+func (a *AzureAccountConfigAuthAuthConfig) GetAzureClientID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AzureClientID
+}
+
+func (a *AzureAccountConfigAuthAuthConfig) GetAzureClientSecret() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AzureClientSecret
+}
+
+func (a *AzureAccountConfigAuthAuthConfig) GetAzureUserManagedIdentity() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.AzureUserManagedIdentity
+}
+
+func (a *AzureAccountConfigAuthAuthConfig) GetAdditionalProperties() map[string]AiProviderAccountAuthFieldValue {
+	if a == nil {
+		return nil
+	}
+	return a.AdditionalProperties
+}
+
+type AzureAccountConfigAuth struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_  string                           `const:"azure" json:"type"`
+	Config AzureAccountConfigAuthAuthConfig `json:"config"`
+}
+
+func (a AzureAccountConfigAuth) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AzureAccountConfigAuth) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type", "config"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AzureAccountConfigAuth) GetType() string {
+	return "azure"
+}
+
+func (a *AzureAccountConfigAuth) GetConfig() AzureAccountConfigAuthAuthConfig {
+	if a == nil {
+		return AzureAccountConfigAuthAuthConfig{}
 	}
 	return a.Config
 }
@@ -138,35 +379,60 @@ func (a *AiProviderAccountKeyAuth) GetConfig() AuthConfig {
 type ProviderAccountSnapshotAuthType string
 
 const (
-	ProviderAccountSnapshotAuthTypeAiProviderAccountKeyAuth     ProviderAccountSnapshotAuthType = "AiProviderAccountKeyAuth"
-	ProviderAccountSnapshotAuthTypeAiProviderAccountGenericAuth ProviderAccountSnapshotAuthType = "AiProviderAccountGenericAuth"
+	ProviderAccountSnapshotAuthTypeKeyAuth           ProviderAccountSnapshotAuthType = "key_auth"
+	ProviderAccountSnapshotAuthTypeAzure             ProviderAccountSnapshotAuthType = "azure"
+	ProviderAccountSnapshotAuthTypeAwsIam            ProviderAccountSnapshotAuthType = "aws_iam"
+	ProviderAccountSnapshotAuthTypeGcpServiceAccount ProviderAccountSnapshotAuthType = "gcp_service_account"
 )
 
 // ProviderAccountSnapshotAuth - The credentials used to call the provider. `type` must be one of the auth types in the model library
 // provider's `auth_config_schemas`, and the fields must match that auth type's schema.
 // Secret values must be vault references.
 type ProviderAccountSnapshotAuth struct {
-	AiProviderAccountKeyAuth     *AiProviderAccountKeyAuth     `queryParam:"inline" union:"member"`
-	AiProviderAccountGenericAuth *AiProviderAccountGenericAuth `queryParam:"inline" union:"member"`
+	AiProviderAccountKeyAuth    *AiProviderAccountKeyAuth    `queryParam:"inline" union:"member"`
+	AzureAccountConfigAuth      *AzureAccountConfigAuth      `queryParam:"inline" union:"member"`
+	AwsIamConfigAuth            *AwsIamConfigAuth            `queryParam:"inline" union:"member"`
+	GcpServiceAccountConfigAuth *GcpServiceAccountConfigAuth `queryParam:"inline" union:"member"`
 
 	Type ProviderAccountSnapshotAuthType
 }
 
-func CreateProviderAccountSnapshotAuthAiProviderAccountKeyAuth(aiProviderAccountKeyAuth AiProviderAccountKeyAuth) ProviderAccountSnapshotAuth {
-	typ := ProviderAccountSnapshotAuthTypeAiProviderAccountKeyAuth
+func CreateProviderAccountSnapshotAuthKeyAuth(keyAuth AiProviderAccountKeyAuth) ProviderAccountSnapshotAuth {
+	typ := ProviderAccountSnapshotAuthTypeKeyAuth
+
+	typStr := AiProviderAccountKeyAuthAuthType(typ)
+	keyAuth.Type = typStr
 
 	return ProviderAccountSnapshotAuth{
-		AiProviderAccountKeyAuth: &aiProviderAccountKeyAuth,
+		AiProviderAccountKeyAuth: &keyAuth,
 		Type:                     typ,
 	}
 }
 
-func CreateProviderAccountSnapshotAuthAiProviderAccountGenericAuth(aiProviderAccountGenericAuth AiProviderAccountGenericAuth) ProviderAccountSnapshotAuth {
-	typ := ProviderAccountSnapshotAuthTypeAiProviderAccountGenericAuth
+func CreateProviderAccountSnapshotAuthAzure(azure AzureAccountConfigAuth) ProviderAccountSnapshotAuth {
+	typ := ProviderAccountSnapshotAuthTypeAzure
 
 	return ProviderAccountSnapshotAuth{
-		AiProviderAccountGenericAuth: &aiProviderAccountGenericAuth,
-		Type:                         typ,
+		AzureAccountConfigAuth: &azure,
+		Type:                   typ,
+	}
+}
+
+func CreateProviderAccountSnapshotAuthAwsIam(awsIam AwsIamConfigAuth) ProviderAccountSnapshotAuth {
+	typ := ProviderAccountSnapshotAuthTypeAwsIam
+
+	return ProviderAccountSnapshotAuth{
+		AwsIamConfigAuth: &awsIam,
+		Type:             typ,
+	}
+}
+
+func CreateProviderAccountSnapshotAuthGcpServiceAccount(gcpServiceAccount GcpServiceAccountConfigAuth) ProviderAccountSnapshotAuth {
+	typ := ProviderAccountSnapshotAuthTypeGcpServiceAccount
+
+	return ProviderAccountSnapshotAuth{
+		GcpServiceAccountConfigAuth: &gcpServiceAccount,
+		Type:                        typ,
 	}
 }
 
@@ -179,17 +445,51 @@ func (u *ProviderAccountSnapshotAuth) UnmarshalJSON(data []byte) (err error) {
 		}
 	}()
 
-	var aiProviderAccountKeyAuth AiProviderAccountKeyAuth = AiProviderAccountKeyAuth{}
-	if err := utils.UnmarshalJSON(data, &aiProviderAccountKeyAuth, "", true, nil); err == nil {
-		u.AiProviderAccountKeyAuth = &aiProviderAccountKeyAuth
-		u.Type = ProviderAccountSnapshotAuthTypeAiProviderAccountKeyAuth
-		return nil
+	type discriminator struct {
+		Type string `json:"type"`
 	}
 
-	var aiProviderAccountGenericAuth AiProviderAccountGenericAuth = AiProviderAccountGenericAuth{}
-	if err := utils.UnmarshalJSON(data, &aiProviderAccountGenericAuth, "", true, nil); err == nil {
-		u.AiProviderAccountGenericAuth = &aiProviderAccountGenericAuth
-		u.Type = ProviderAccountSnapshotAuthTypeAiProviderAccountGenericAuth
+	dis := new(discriminator)
+	if err := json.Unmarshal(data, &dis); err != nil {
+		return fmt.Errorf("could not unmarshal discriminator: %w", err)
+	}
+
+	switch dis.Type {
+	case "key_auth":
+		aiProviderAccountKeyAuth := new(AiProviderAccountKeyAuth)
+		if err := utils.UnmarshalJSON(data, &aiProviderAccountKeyAuth, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == key_auth) type AiProviderAccountKeyAuth within ProviderAccountSnapshotAuth: %w", string(data), err)
+		}
+
+		u.AiProviderAccountKeyAuth = aiProviderAccountKeyAuth
+		u.Type = ProviderAccountSnapshotAuthTypeKeyAuth
+		return nil
+	case "azure":
+		azureAccountConfigAuth := new(AzureAccountConfigAuth)
+		if err := utils.UnmarshalJSON(data, &azureAccountConfigAuth, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == azure) type AzureAccountConfigAuth within ProviderAccountSnapshotAuth: %w", string(data), err)
+		}
+
+		u.AzureAccountConfigAuth = azureAccountConfigAuth
+		u.Type = ProviderAccountSnapshotAuthTypeAzure
+		return nil
+	case "aws_iam":
+		awsIamConfigAuth := new(AwsIamConfigAuth)
+		if err := utils.UnmarshalJSON(data, &awsIamConfigAuth, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws_iam) type AwsIamConfigAuth within ProviderAccountSnapshotAuth: %w", string(data), err)
+		}
+
+		u.AwsIamConfigAuth = awsIamConfigAuth
+		u.Type = ProviderAccountSnapshotAuthTypeAwsIam
+		return nil
+	case "gcp_service_account":
+		gcpServiceAccountConfigAuth := new(GcpServiceAccountConfigAuth)
+		if err := utils.UnmarshalJSON(data, &gcpServiceAccountConfigAuth, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == gcp_service_account) type GcpServiceAccountConfigAuth within ProviderAccountSnapshotAuth: %w", string(data), err)
+		}
+
+		u.GcpServiceAccountConfigAuth = gcpServiceAccountConfigAuth
+		u.Type = ProviderAccountSnapshotAuthTypeGcpServiceAccount
 		return nil
 	}
 
@@ -201,8 +501,16 @@ func (u ProviderAccountSnapshotAuth) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.AiProviderAccountKeyAuth, "", true)
 	}
 
-	if u.AiProviderAccountGenericAuth != nil {
-		return utils.MarshalJSON(u.AiProviderAccountGenericAuth, "", true)
+	if u.AzureAccountConfigAuth != nil {
+		return utils.MarshalJSON(u.AzureAccountConfigAuth, "", true)
+	}
+
+	if u.AwsIamConfigAuth != nil {
+		return utils.MarshalJSON(u.AwsIamConfigAuth, "", true)
+	}
+
+	if u.GcpServiceAccountConfigAuth != nil {
+		return utils.MarshalJSON(u.GcpServiceAccountConfigAuth, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type ProviderAccountSnapshotAuth: all fields are null")
@@ -276,6 +584,34 @@ func (p *ProviderAccountSnapshot) GetAuth() *ProviderAccountSnapshotAuth {
 		return nil
 	}
 	return p.Auth
+}
+
+func (p *ProviderAccountSnapshot) GetAuthKeyAuth() *AiProviderAccountKeyAuth {
+	if v := p.GetAuth(); v != nil {
+		return v.AiProviderAccountKeyAuth
+	}
+	return nil
+}
+
+func (p *ProviderAccountSnapshot) GetAuthAzure() *AzureAccountConfigAuth {
+	if v := p.GetAuth(); v != nil {
+		return v.AzureAccountConfigAuth
+	}
+	return nil
+}
+
+func (p *ProviderAccountSnapshot) GetAuthAwsIam() *AwsIamConfigAuth {
+	if v := p.GetAuth(); v != nil {
+		return v.AwsIamConfigAuth
+	}
+	return nil
+}
+
+func (p *ProviderAccountSnapshot) GetAuthGcpServiceAccount() *GcpServiceAccountConfigAuth {
+	if v := p.GetAuth(); v != nil {
+		return v.GcpServiceAccountConfigAuth
+	}
+	return nil
 }
 
 func (p *ProviderAccountSnapshot) GetUpstreamConfig() map[string]string {

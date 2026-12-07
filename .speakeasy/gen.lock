@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 1081af42c76eb90061d12ddae21a15be
+  docChecksum: 926f2436fd791df7a997170425fc2baf
   docVersion: 3.22.3
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
@@ -1273,7 +1273,6 @@ trackedFiles:
   docs/models/components/aimodelversionspecwritespecprovider.md: {}
   docs/models/components/aimodelversionupdate.md: {}
   docs/models/components/aiprovideraccountauthfieldvalue.md: {}
-  docs/models/components/aiprovideraccountgenericauth.md: {}
   docs/models/components/aiprovideraccountkeyauth.md: {}
   docs/models/components/aiprovideraccountkeyauthauthtype.md: {}
   docs/models/components/aiproviderauthconfigschemasnapshot.md: {}
@@ -1723,6 +1722,8 @@ trackedFiles:
   docs/models/components/availableactions.md: {}
   docs/models/components/availablebalance.md: {}
   docs/models/components/aws.md: {}
+  docs/models/components/awsiamconfigauth.md: {}
+  docs/models/components/awsiamconfigauthauthconfig.md: {}
   docs/models/components/awsprivatednsresolverattachmentconfig.md:
     id: ef36a7319caa
     pristine_git_object: 4d40a42d96d3104f138dee0b45c298287f4b9f36
@@ -1821,6 +1822,8 @@ trackedFiles:
     id: 6f10d818fd04
     pristine_git_object: 4da2c8caa10592dd1516b742d90efb99903e6cad
   docs/models/components/azure.md: {}
+  docs/models/components/azureaccountconfigauth.md: {}
+  docs/models/components/azureaccountconfigauthauthconfig.md: {}
   docs/models/components/azurekeyvault.md: {}
   docs/models/components/azurekeyvaultaigatewayvaulttype.md: {}
   docs/models/components/azurekeyvaultazurekeyvaultconfig.md: {}
@@ -3901,6 +3904,8 @@ trackedFiles:
   docs/models/components/gcpprivatehostedzonetype.md:
     id: 7738c7fcfb21
     pristine_git_object: 27a4485a6d87e058215bb1bc1fe58330442c681a
+  docs/models/components/gcpserviceaccountconfigauth.md: {}
+  docs/models/components/gcpserviceaccountconfigauthauthconfig.md: {}
   docs/models/components/gcpvpcpeeringattachmentconfig.md:
     id: 6d7ff4f223c9
     pristine_git_object: e70157074601b2c45cce22220f6d61e7e3a82185
