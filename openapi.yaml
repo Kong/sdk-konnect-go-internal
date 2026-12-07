@@ -113725,9 +113725,6 @@ components:
           semantic: '#/components/schemas/AIGatewayModelBalancerSemanticConfig'
     AIGatewayFailoverCriteria:
       type: array
-      default:
-        - error
-        - timeout
       description: >-
         Specifies in which cases an upstream response should be failover to the
         next target. Each option in the array is equivalent to the function of
@@ -113796,6 +113793,16 @@ components:
 
           **`http_5xx` requires a minimum runtime version of `2.3`**.
         x-speakeasy-unknown-values: allow
+    AIGatewayModelFailoverCriteria:
+      description: >-
+        Specifies in which cases an upstream response should be failover to the
+        next target. Each option in the array is equivalent to the function of
+        https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream
+      default:
+        - error
+        - timeout
+      allOf:
+        - $ref: '#/components/schemas/AIGatewayFailoverCriteria'
     AIGatewayModelBalancerSessionAffinity:
       additionalProperties: false
       type: object
@@ -114148,7 +114155,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114213,7 +114220,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114469,7 +114476,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114532,7 +114539,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114606,7 +114613,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114681,7 +114688,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114744,7 +114751,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114807,7 +114814,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -158911,10 +158918,10 @@ components:
         Defaults to `100` for those algorithms when omitted.
 
 
-        Must be omitted or `null` for the `priority`, `lowest-latency`,
-        `lowest-usage`, and `intelligent` routing algorithms, and
+        Must be omitted or `null` for the `priority`, `high-availability`,
+        `lowest-latency`, `lowest-usage`, and
 
-        is `null` for them in responses.
+        `intelligent` routing algorithms, and is `null` for them in responses.
       nullable: true
       minimum: 1
       maximum: 65535
@@ -158938,6 +158945,7 @@ components:
       oneOf:
         - $ref: '#/components/schemas/PriorityRoutingPolicy'
         - $ref: '#/components/schemas/RoundRobinRoutingPolicy'
+        - $ref: '#/components/schemas/HighAvailabilityRoutingPolicy'
         - $ref: '#/components/schemas/LeastConnectionsRoutingPolicy'
         - $ref: '#/components/schemas/LowestLatencyRoutingPolicy'
         - $ref: '#/components/schemas/LowestUsageRoutingPolicy'
@@ -158947,6 +158955,7 @@ components:
         mapping:
           priority: '#/components/schemas/PriorityRoutingPolicy'
           round-robin: '#/components/schemas/RoundRobinRoutingPolicy'
+          high-availability: '#/components/schemas/HighAvailabilityRoutingPolicy'
           least-connections: '#/components/schemas/LeastConnectionsRoutingPolicy'
           lowest-latency: '#/components/schemas/LowestLatencyRoutingPolicy'
           lowest-usage: '#/components/schemas/LowestUsageRoutingPolicy'
@@ -159111,6 +159120,26 @@ components:
           description: The load balancing algorithm.
           enum:
             - round-robin
+        failover_criteria:
+          $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
+        session_affinity:
+          $ref: '#/components/schemas/RoutingPolicySessionAffinity'
+    HighAvailabilityRoutingPolicy:
+      type: object
+      description: >
+        Requests are spread evenly across members in turn, and an unavailable
+        member is skipped until it
+
+        recovers. Members have no `weight` or `tier`.
+      additionalProperties: false
+      required:
+        - algorithm
+      properties:
+        algorithm:
+          type: string
+          description: The load balancing algorithm.
+          enum:
+            - high-availability
         failover_criteria:
           $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
         session_affinity:
@@ -169309,7 +169338,7 @@ x-input-schemas:
     version: 0.12.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.14
+    version: 2.4.15
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
   - title: Konnect Analytics Dashboards
     version: 2.4.0
@@ -169348,7 +169377,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.6.0
+    version: 1.7.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.1
