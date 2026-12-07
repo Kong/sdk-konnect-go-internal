@@ -369,6 +369,10 @@ func main() {
 * [PatchAiGateway](docs/sdks/aigateways/README.md#patchaigateway) - Patch an AI Gateway
 * [DeleteAiGateway](docs/sdks/aigateways/README.md#deleteaigateway) - Delete an AI Gateway
 
+### [AIModelInstanceRevisions](docs/sdks/aimodelinstancerevisions/README.md)
+
+* [GetAiModelInstanceRevision](docs/sdks/aimodelinstancerevisions/README.md#getaimodelinstancerevision) - Get AI Model Instance Revision
+
 ### [AISettings](docs/sdks/aisettings/README.md)
 
 * [GetAiSettings](docs/sdks/aisettings/README.md#getaisettings) - Get AI Settings by Portal

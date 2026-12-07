@@ -4,6 +4,8 @@ The format of the message.
 
 **`any` requires a minimum runtime version of `1.3`**.
 
+**`protobuf` requires a minimum runtime version of `1.4`**.
+
 ## Example Usage
 
 ```go
@@ -20,8 +22,9 @@ custom := components.SchemaType("custom_value")
 
 ## Values
 
-| Name             | Value            |
-| ---------------- | ---------------- |
-| `SchemaTypeAvro` | avro             |
-| `SchemaTypeJSON` | json             |
-| `SchemaTypeAny`  | any              |
+| Name                 | Value                |
+| -------------------- | -------------------- |
+| `SchemaTypeAvro`     | avro                 |
+| `SchemaTypeJSON`     | json                 |
+| `SchemaTypeAny`      | any                  |
+| `SchemaTypeProtobuf` | protobuf             |

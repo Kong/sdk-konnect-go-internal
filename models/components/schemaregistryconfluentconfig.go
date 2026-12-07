@@ -9,12 +9,15 @@ import (
 // SchemaType - The format of the message.
 //
 // **`any` requires a minimum runtime version of `1.3`**.
+//
+// **`protobuf` requires a minimum runtime version of `1.4`**.
 type SchemaType string
 
 const (
-	SchemaTypeAvro SchemaType = "avro"
-	SchemaTypeJSON SchemaType = "json"
-	SchemaTypeAny  SchemaType = "any"
+	SchemaTypeAvro     SchemaType = "avro"
+	SchemaTypeJSON     SchemaType = "json"
+	SchemaTypeAny      SchemaType = "any"
+	SchemaTypeProtobuf SchemaType = "protobuf"
 )
 
 func (e SchemaType) ToPointer() *SchemaType {
@@ -27,6 +30,7 @@ func SchemaTypeValues() []SchemaType {
 		SchemaTypeAvro,
 		SchemaTypeJSON,
 		SchemaTypeAny,
+		SchemaTypeProtobuf,
 	}
 }
 
@@ -34,7 +38,7 @@ func SchemaTypeValues() []SchemaType {
 func (e *SchemaType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "avro", "json", "any":
+		case "avro", "json", "any", "protobuf":
 			return true
 		}
 	}
@@ -46,6 +50,8 @@ type SchemaRegistryConfluentConfig struct {
 	// The format of the message.
 	//
 	// **`any` requires a minimum runtime version of `1.3`**.
+	//
+	// **`protobuf` requires a minimum runtime version of `1.4`**.
 	SchemaType SchemaType `json:"schema_type"`
 	// The endpoint of the Confluent schema registry.
 	Endpoint string `json:"endpoint"`

@@ -4,6 +4,8 @@ The format of the message.
 
 **`any` requires a minimum runtime version of `1.3`**.
 
+**`protobuf` requires a minimum runtime version of `1.4`**.
+
 ## Example Usage
 
 ```go
@@ -20,8 +22,9 @@ custom := components.SchemaRegistryConfluentConfigSensitiveDataAwareSchemaType("
 
 ## Values
 
-| Name                                                            | Value                                                           |
-| --------------------------------------------------------------- | --------------------------------------------------------------- |
-| `SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAvro` | avro                                                            |
-| `SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeJSON` | json                                                            |
-| `SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAny`  | any                                                             |
+| Name                                                                | Value                                                               |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAvro`     | avro                                                                |
+| `SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeJSON`     | json                                                                |
+| `SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeAny`      | any                                                                 |
+| `SchemaRegistryConfluentConfigSensitiveDataAwareSchemaTypeProtobuf` | protobuf                                                            |
