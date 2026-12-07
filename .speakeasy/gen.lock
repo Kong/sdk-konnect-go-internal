@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 4a5a61f1239db1eccead4b9868fba651
+  docChecksum: 1081af42c76eb90061d12ddae21a15be
   docVersion: 3.22.3
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
@@ -728,7 +728,6 @@ trackedFiles:
   docs/models/components/aigatewayeffectivesettingsgateway.md: {}
   docs/models/components/aigatewayembeddingsmodelconfig.md: {}
   docs/models/components/aigatewayexpectedconfigversion.md: {}
-  docs/models/components/aigatewayfailovercriteria.md: {}
   docs/models/components/aigatewaygeminiembeddingsmodelconfig.md: {}
   docs/models/components/aigatewayhuggingfaceembeddingsmodelconfig.md: {}
   docs/models/components/aigatewayid.md: {}
@@ -982,6 +981,7 @@ trackedFiles:
   docs/models/components/aigatewaymodelbalancersessionaffinity.md: {}
   docs/models/components/aigatewaymodelbalancersessionaffinityoutput.md: {}
   docs/models/components/aigatewaymodeldatastoreref.md: {}
+  docs/models/components/aigatewaymodelfailovercriteria.md: {}
   docs/models/components/aigatewaymodelformat.md: {}
   docs/models/components/aigatewaymodelformattype.md: {}
   docs/models/components/aigatewaymodelmodel.md: {}
@@ -4095,6 +4095,8 @@ trackedFiles:
   docs/models/components/healthy.md:
     id: 2c33165b780b
     pristine_git_object: 7ac948054e879800f4fb20bc4d17c28d3341b137
+  docs/models/components/highavailabilityroutingpolicy.md: {}
+  docs/models/components/highavailabilityroutingpolicyalgorithm.md: {}
   docs/models/components/highvelocityclusteradmin.md: {}
   docs/models/components/highvelocityclusterviewer.md: {}
   docs/models/components/hmacauth.md:
@@ -13255,7 +13257,6 @@ trackedFiles:
   models/components/aigatewayeffectivesettingsgateway.go: {}
   models/components/aigatewayembeddingsmodelconfig.go: {}
   models/components/aigatewayexpectedconfigversion.go: {}
-  models/components/aigatewayfailovercriteria.go: {}
   models/components/aigatewaygeminiembeddingsmodelconfig.go: {}
   models/components/aigatewayhuggingfaceembeddingsmodelconfig.go: {}
   models/components/aigatewayidentityprovider.go: {}
@@ -13341,6 +13342,7 @@ trackedFiles:
   models/components/aigatewaymodelbalancersessionaffinity.go: {}
   models/components/aigatewaymodelbalancersessionaffinityoutput.go: {}
   models/components/aigatewaymodeldatastoreref.go: {}
+  models/components/aigatewaymodelfailovercriteria.go: {}
   models/components/aigatewaymodelformat.go: {}
   models/components/aigatewaymodelmodel.go: {}
   models/components/aigatewaymodelmodelconfigoutput.go: {}
@@ -14926,6 +14928,7 @@ trackedFiles:
   models/components/hasselectorparams.go:
     id: bb46787653cd
     pristine_git_object: e03d16a67c9eade168cd666177f8d1348ff2a16b
+  models/components/highavailabilityroutingpolicy.go: {}
   models/components/hmacauth.go:
     id: 3adc0aea44ae
     pristine_git_object: 58a5c34dad67d26b15a27e5addb5cf699258b3b1

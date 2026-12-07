@@ -46,6 +46,7 @@ type RoutingPolicyType string
 const (
 	RoutingPolicyTypePriority         RoutingPolicyType = "priority"
 	RoutingPolicyTypeRoundRobin       RoutingPolicyType = "round-robin"
+	RoutingPolicyTypeHighAvailability RoutingPolicyType = "high-availability"
 	RoutingPolicyTypeLeastConnections RoutingPolicyType = "least-connections"
 	RoutingPolicyTypeLowestLatency    RoutingPolicyType = "lowest-latency"
 	RoutingPolicyTypeLowestUsage      RoutingPolicyType = "lowest-usage"
@@ -56,6 +57,7 @@ const (
 type RoutingPolicy struct {
 	PriorityRoutingPolicy         *PriorityRoutingPolicy         `queryParam:"inline" union:"member"`
 	RoundRobinRoutingPolicy       *RoundRobinRoutingPolicy       `queryParam:"inline" union:"member"`
+	HighAvailabilityRoutingPolicy *HighAvailabilityRoutingPolicy `queryParam:"inline" union:"member"`
 	LeastConnectionsRoutingPolicy *LeastConnectionsRoutingPolicy `queryParam:"inline" union:"member"`
 	LowestLatencyRoutingPolicy    *LowestLatencyRoutingPolicy    `queryParam:"inline" union:"member"`
 	LowestUsageRoutingPolicy      *LowestUsageRoutingPolicy      `queryParam:"inline" union:"member"`
@@ -85,6 +87,18 @@ func CreateRoutingPolicyRoundRobin(roundRobin RoundRobinRoutingPolicy) RoutingPo
 	return RoutingPolicy{
 		RoundRobinRoutingPolicy: &roundRobin,
 		Type:                    typ,
+	}
+}
+
+func CreateRoutingPolicyHighAvailability(highAvailability HighAvailabilityRoutingPolicy) RoutingPolicy {
+	typ := RoutingPolicyTypeHighAvailability
+
+	typStr := HighAvailabilityRoutingPolicyAlgorithm(typ)
+	highAvailability.Algorithm = typStr
+
+	return RoutingPolicy{
+		HighAvailabilityRoutingPolicy: &highAvailability,
+		Type:                          typ,
 	}
 }
 
@@ -173,6 +187,15 @@ func (u *RoutingPolicy) UnmarshalJSON(data []byte) (err error) {
 		u.RoundRobinRoutingPolicy = roundRobinRoutingPolicy
 		u.Type = RoutingPolicyTypeRoundRobin
 		return nil
+	case "high-availability":
+		highAvailabilityRoutingPolicy := new(HighAvailabilityRoutingPolicy)
+		if err := utils.UnmarshalJSON(data, &highAvailabilityRoutingPolicy, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Algorithm == high-availability) type HighAvailabilityRoutingPolicy within RoutingPolicy: %w", string(data), err)
+		}
+
+		u.HighAvailabilityRoutingPolicy = highAvailabilityRoutingPolicy
+		u.Type = RoutingPolicyTypeHighAvailability
+		return nil
 	case "least-connections":
 		leastConnectionsRoutingPolicy := new(LeastConnectionsRoutingPolicy)
 		if err := utils.UnmarshalJSON(data, &leastConnectionsRoutingPolicy, "", true, nil); err != nil {
@@ -221,6 +244,10 @@ func (u RoutingPolicy) MarshalJSON() ([]byte, error) {
 
 	if u.RoundRobinRoutingPolicy != nil {
 		return utils.MarshalJSON(u.RoundRobinRoutingPolicy, "", true)
+	}
+
+	if u.HighAvailabilityRoutingPolicy != nil {
+		return utils.MarshalJSON(u.HighAvailabilityRoutingPolicy, "", true)
 	}
 
 	if u.LeastConnectionsRoutingPolicy != nil {
@@ -359,6 +386,10 @@ func (v *VirtualModelInstanceSnapshot) GetRoutingPolicyPriority() *PriorityRouti
 
 func (v *VirtualModelInstanceSnapshot) GetRoutingPolicyRoundRobin() *RoundRobinRoutingPolicy {
 	return v.GetRoutingPolicy().RoundRobinRoutingPolicy
+}
+
+func (v *VirtualModelInstanceSnapshot) GetRoutingPolicyHighAvailability() *HighAvailabilityRoutingPolicy {
+	return v.GetRoutingPolicy().HighAvailabilityRoutingPolicy
 }
 
 func (v *VirtualModelInstanceSnapshot) GetRoutingPolicyLeastConnections() *LeastConnectionsRoutingPolicy {
