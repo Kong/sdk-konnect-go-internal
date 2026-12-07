@@ -158786,7 +158786,16 @@ components:
         Secret values must be vault references.
       oneOf:
         - $ref: '#/components/schemas/AiProviderAccountKeyAuth'
-        - $ref: '#/components/schemas/AiProviderAccountGenericAuth'
+        - $ref: '#/components/schemas/AzureAccountConfigAuth'
+        - $ref: '#/components/schemas/AwsIamConfigAuth'
+        - $ref: '#/components/schemas/GcpServiceAccountConfigAuth'
+      discriminator:
+        propertyName: type
+        mapping:
+          key_auth: '#/components/schemas/AiProviderAccountKeyAuth'
+          azure: '#/components/schemas/AzureAccountConfigAuth'
+          aws_iam: '#/components/schemas/AwsIamConfigAuth'
+          gcp_service_account: '#/components/schemas/GcpServiceAccountConfigAuth'
     AiProviderAccountKeyAuth:
       type: object
       description: Key auth credentials.
@@ -158826,17 +158835,8 @@ components:
         config:
           headers:
             x-api-key: '{vault://env/anthropic-key}'
-    AiProviderAccountGenericAuth:
+    AzureAccountConfigAuth:
       type: object
-      description: >
-        Credentials for any auth type other than `key_auth` that the model
-        library provider supports, such as
-
-        `aws_iam`, `azure_entra`, `azure_managed_identity` or
-        `gcp_service_account`. Each key in `config` is a
-
-        field in that auth type's schema. Fields the schema marks as secret must
-        be vault references.
       additionalProperties: false
       required:
         - type
@@ -158844,21 +158844,70 @@ components:
       properties:
         type:
           type: string
-          description: >-
-            The auth type, as named in the model library provider's
-            `auth_config_schemas`.
-          example: aws_iam
+          const: azure
         config:
           type: object
-          description: The value of each auth field, keyed by field name.
           additionalProperties:
             $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
-      example:
-        type: aws_iam
+          properties:
+            azure_tenant_id:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            azure_client_id:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            azure_client_secret:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            azure_user_managed_identity:
+              $ref: '#/components/schemas/AiProviderAccountAuthBoolValue'
+    AwsIamConfigAuth:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - config
+      properties:
+        type:
+          type: string
+          const: aws_iam
         config:
-          aws_region: us-east-1
-          aws_access_key_id: '{vault://env/aws-access-key-id}'
-          aws_secret_access_key: '{vault://env/aws-secret-access-key}'
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
+          properties:
+            aws_region:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_access_key_id:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_secret_access_key:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_session_token:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_assume_role_arn:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_role_session_name:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_sts_endpoint_url:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+    GcpServiceAccountConfigAuth:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - config
+      properties:
+        type:
+          type: string
+          const: gcp_service_account
+        config:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
+          properties:
+            gcp_service_account_json:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            gcp_project_id:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            gcp_use_service_account:
+              $ref: '#/components/schemas/AiProviderAccountAuthBoolValue'
     AiProviderAccountAuthFieldValue:
       description: The value of an auth field.
       oneOf:
@@ -158868,6 +158917,12 @@ components:
           example: 3600
         - type: boolean
           example: true
+    AiProviderAccountAuthStringValue:
+      description: The string value of an auth field.
+      type: string
+    AiProviderAccountAuthBoolValue:
+      description: The boolean of an auth field.
+      type: boolean
     ModelInstanceName:
       type: string
       description: The machine name of the model instance, unique in the organization.
