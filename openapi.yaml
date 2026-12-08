@@ -158969,27 +158969,6 @@ components:
         The secret is resolved by the AI Gateway at runtime.
       pattern: ^\{vault://[^{}/]+/[^{}]+\}$
       example: '{vault://env/baseten-key}'
-    AiProviderAccountAuth:
-      description: >
-        The credentials used to call the provider. `type` must be one of the
-        auth types in the model library
-
-        provider's `auth_config_schemas`, and the fields must match that auth
-        type's schema.
-
-        Secret values must be vault references.
-      oneOf:
-        - $ref: '#/components/schemas/AiProviderAccountKeyAuth'
-        - $ref: '#/components/schemas/AzureAccountConfigAuth'
-        - $ref: '#/components/schemas/AwsIamConfigAuth'
-        - $ref: '#/components/schemas/GcpServiceAccountConfigAuth'
-      discriminator:
-        propertyName: type
-        mapping:
-          key_auth: '#/components/schemas/AiProviderAccountKeyAuth'
-          azure: '#/components/schemas/AzureAccountConfigAuth'
-          aws_iam: '#/components/schemas/AwsIamConfigAuth'
-          gcp_service_account: '#/components/schemas/GcpServiceAccountConfigAuth'
     AiProviderAccountKeyAuth:
       type: object
       description: Key auth credentials.
@@ -160025,10 +160004,28 @@ components:
         labels:
           $ref: '#/components/schemas/Labels'
         auth:
+          description: >
+            The credentials used to call the provider. `type` must be one of the
+            auth types in the model library
+
+            provider's `auth_config_schemas`, and the fields must match that
+            auth type's schema.
+
+            Secret values must be vault references.
+          oneOf:
+            - $ref: '#/components/schemas/AiProviderAccountKeyAuth'
+            - $ref: '#/components/schemas/AzureAccountConfigAuth'
+            - $ref: '#/components/schemas/AwsIamConfigAuth'
+            - $ref: '#/components/schemas/GcpServiceAccountConfigAuth'
+          discriminator:
+            propertyName: type
+            mapping:
+              key_auth: '#/components/schemas/AiProviderAccountKeyAuth'
+              azure: '#/components/schemas/AzureAccountConfigAuth'
+              aws_iam: '#/components/schemas/AwsIamConfigAuth'
+              gcp_service_account: '#/components/schemas/GcpServiceAccountConfigAuth'
           type: object
           nullable: true
-          allOf:
-            - $ref: '#/components/schemas/AiProviderAccountAuth'
         upstream_config:
           $ref: '#/components/schemas/AiProviderAccountUpstreamConfig'
         provider:
@@ -169630,7 +169627,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.7.0
+    version: 1.7.1
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.2
