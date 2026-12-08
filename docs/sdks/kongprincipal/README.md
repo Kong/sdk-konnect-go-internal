@@ -17,6 +17,7 @@ Each principal can have associated metadata and API keys for authentication purp
 * [GetPrincipal](#getprincipal) - Get a Principal
 * [DeletePrincipal](#deleteprincipal) - Delete a Principal
 * [ListPrincipalGroups](#listprincipalgroups) - List the groups of a principal
+* [ListPrincipalAuthorizedResources](#listprincipalauthorizedresources) - List a principal's resource access
 
 ## CreatePrincipal
 
@@ -637,6 +638,94 @@ func main() {
 ### Response
 
 **[*operations.ListPrincipalGroupsResponse](../../models/operations/listprincipalgroupsresponse.md), error**
+
+### Errors
+
+| Error Type                  | Status Code                 | Content Type                |
+| --------------------------- | --------------------------- | --------------------------- |
+| sdkerrors.BadRequestError   | 400                         | application/problem+json    |
+| sdkerrors.UnauthorizedError | 401                         | application/problem+json    |
+| sdkerrors.ForbiddenError    | 403                         | application/problem+json    |
+| sdkerrors.NotFoundError     | 404                         | application/problem+json    |
+| sdkerrors.SDKError          | 4XX, 5XX                    | \*/\*                       |
+
+## ListPrincipalAuthorizedResources
+
+Lists the AI resources the principal is, or is not, authorized to access:
+models, MCP servers, and MCP tools served by the organization's AI gateways that
+enforce access policies. It returns one entry per resource per AI gateway
+(control plane), denied resources included, with the action that guards the
+resource and the access decision. The principal is evaluated against the
+organization's access policies with its metadata and every group it belongs to,
+including groups inherited through nested teams.
+
+Only AI gateways with the access policy engine enabled are reported; resources
+on other gateways are not. Disabled models and MCP servers are not reported.
+Access control lists configured on a model or MCP server itself are not
+evaluated and may still deny a request the access policies allow; such entries
+carry the `resource_acls_configured` warning.
+
+Each entry is evaluated on its own: a `Tool` entry does not account for the
+`Connect` decision on its MCP server, so a tool reported as `allow` is only
+reachable when the server's `Connect` entry is `allow` too.
+
+A `Model` entry's `model_id`, tool names, and MCP server ids are reported
+lower-cased, the way policies match them; an MCP entry's `name` is the
+server's display name.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listPrincipalAuthorizedResources" method="get" path="/v2/directories/{directoryId}/principals/{principalId}/authorized-resources" -->
+```go
+package main
+
+import(
+	"context"
+	"github.com/Kong/sdk-konnect-go/models/components"
+	sdkkonnectgo "github.com/Kong/sdk-konnect-go"
+	"github.com/Kong/sdk-konnect-go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := sdkkonnectgo.New(
+        sdkkonnectgo.WithSecurity(components.Security{
+            PersonalAccessToken: sdkkonnectgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
+    )
+
+    res, err := s.KongPrincipal.ListPrincipalAuthorizedResources(ctx, operations.ListPrincipalAuthorizedResourcesRequest{
+        DirectoryID: "f88ef090-a145-4068-a9de-3065bfe990a1",
+        PrincipalID: "0bb8e2e1-27f1-4ce9-88d8-6f704b2ab2bb",
+        Page: &components.CursorPageParameters{
+            Size: sdkkonnectgo.Pointer[int64](10),
+            After: sdkkonnectgo.Pointer("ewogICJpZCI6ICJoZWxsbyB3b3JsZCIKfQ"),
+            Before: sdkkonnectgo.Pointer("ewogICJpZCI6ICJoZWxsbyB3b3JsZCIKfQ"),
+        },
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ListKongPrincipalAuthorizedResources != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                                    | :heavy_check_mark:                                                                                                       | The context to use for the request.                                                                                      |
+| `request`                                                                                                                | [operations.ListPrincipalAuthorizedResourcesRequest](../../models/operations/listprincipalauthorizedresourcesrequest.md) | :heavy_check_mark:                                                                                                       | The request object to use for the request.                                                                               |
+| `opts`                                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                                 | :heavy_minus_sign:                                                                                                       | The options for this request.                                                                                            |
+
+### Response
+
+**[*operations.ListPrincipalAuthorizedResourcesResponse](../../models/operations/listprincipalauthorizedresourcesresponse.md), error**
 
 ### Errors
 

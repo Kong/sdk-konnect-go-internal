@@ -487,6 +487,89 @@ func (_c *MockKongPrincipalSDK_ImportOrgChart_Call) RunAndReturn(run func(ctx co
 	return _c
 }
 
+// ListPrincipalAuthorizedResources provides a mock function for the type MockKongPrincipalSDK
+func (_mock *MockKongPrincipalSDK) ListPrincipalAuthorizedResources(ctx context.Context, request operations.ListPrincipalAuthorizedResourcesRequest, opts ...operations.Option) (*operations.ListPrincipalAuthorizedResourcesResponse, error) {
+	var tmpRet mock.Arguments
+	if len(opts) > 0 {
+		tmpRet = _mock.Called(ctx, request, opts)
+	} else {
+		tmpRet = _mock.Called(ctx, request)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListPrincipalAuthorizedResources")
+	}
+
+	var r0 *operations.ListPrincipalAuthorizedResourcesResponse
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, operations.ListPrincipalAuthorizedResourcesRequest, ...operations.Option) (*operations.ListPrincipalAuthorizedResourcesResponse, error)); ok {
+		return returnFunc(ctx, request, opts...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, operations.ListPrincipalAuthorizedResourcesRequest, ...operations.Option) *operations.ListPrincipalAuthorizedResourcesResponse); ok {
+		r0 = returnFunc(ctx, request, opts...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*operations.ListPrincipalAuthorizedResourcesResponse)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, operations.ListPrincipalAuthorizedResourcesRequest, ...operations.Option) error); ok {
+		r1 = returnFunc(ctx, request, opts...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListPrincipalAuthorizedResources'
+type MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call struct {
+	*mock.Call
+}
+
+// ListPrincipalAuthorizedResources is a helper method to define mock.On call
+//   - ctx context.Context
+//   - request operations.ListPrincipalAuthorizedResourcesRequest
+//   - opts ...operations.Option
+func (_e *MockKongPrincipalSDK_Expecter) ListPrincipalAuthorizedResources(ctx any, request any, opts ...any) *MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call {
+	return &MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call{Call: _e.mock.On("ListPrincipalAuthorizedResources",
+		append([]any{ctx, request}, opts...)...)}
+}
+
+func (_c *MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call) Run(run func(ctx context.Context, request operations.ListPrincipalAuthorizedResourcesRequest, opts ...operations.Option)) *MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 operations.ListPrincipalAuthorizedResourcesRequest
+		if args[1] != nil {
+			arg1 = args[1].(operations.ListPrincipalAuthorizedResourcesRequest)
+		}
+		var arg2 []operations.Option
+		var variadicArgs []operations.Option
+		if len(args) > 2 {
+			variadicArgs = args[2].([]operations.Option)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call) Return(listPrincipalAuthorizedResourcesResponse *operations.ListPrincipalAuthorizedResourcesResponse, err error) *MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call {
+	_c.Call.Return(listPrincipalAuthorizedResourcesResponse, err)
+	return _c
+}
+
+func (_c *MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call) RunAndReturn(run func(ctx context.Context, request operations.ListPrincipalAuthorizedResourcesRequest, opts ...operations.Option) (*operations.ListPrincipalAuthorizedResourcesResponse, error)) *MockKongPrincipalSDK_ListPrincipalAuthorizedResources_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ListPrincipalGroups provides a mock function for the type MockKongPrincipalSDK
 func (_mock *MockKongPrincipalSDK) ListPrincipalGroups(ctx context.Context, request operations.ListPrincipalGroupsRequest, opts ...operations.Option) (*operations.ListPrincipalGroupsResponse, error) {
 	var tmpRet mock.Arguments

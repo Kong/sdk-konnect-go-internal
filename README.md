@@ -1246,6 +1246,7 @@ func main() {
 * [GetPrincipal](docs/sdks/kongprincipal/README.md#getprincipal) - Get a Principal
 * [DeletePrincipal](docs/sdks/kongprincipal/README.md#deleteprincipal) - Delete a Principal
 * [ListPrincipalGroups](docs/sdks/kongprincipal/README.md#listprincipalgroups) - List the groups of a principal
+* [ListPrincipalAuthorizedResources](docs/sdks/kongprincipal/README.md#listprincipalauthorizedresources) - List a principal's resource access
 
 ### [KongPrincipalCredential](docs/sdks/kongprincipalcredential/README.md)
 
@@ -1912,6 +1913,7 @@ func main() {
 * [ListVaultProviderCredentials](docs/sdks/tokenvaultproviders/README.md#listvaultprovidercredentials) - List credential metadata for a provider
 * [GetVaultProviderCredential](docs/sdks/tokenvaultproviders/README.md#getvaultprovidercredential) - Get a specific credential
 * [UpdateVaultProviderCredential](docs/sdks/tokenvaultproviders/README.md#updatevaultprovidercredential) - Update a shared credential's value
+* [PatchVaultProviderCredential](docs/sdks/tokenvaultproviders/README.md#patchvaultprovidercredential) - Partially update a shared credential
 * [DeleteVaultProviderCredential](docs/sdks/tokenvaultproviders/README.md#deletevaultprovidercredential) - Delete a specific provider credential
 * [ListCredentialProviderTemplates](docs/sdks/tokenvaultproviders/README.md#listcredentialprovidertemplates) - List credential provider templates
 * [GetCredentialProviderTemplate](docs/sdks/tokenvaultproviders/README.md#getcredentialprovidertemplate) - Get a credential provider template

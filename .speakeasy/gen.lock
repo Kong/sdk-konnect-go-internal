@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 85ffa63ad55582386254fb949cb1501a
+  docChecksum: 409ebf22778bdb9e902f39dc87cf4ce5
   docVersion: 3.22.4
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
@@ -3036,11 +3036,11 @@ trackedFiles:
     pristine_git_object: a40df54f2f0b404617be85d7b2c146beb1872608
   docs/models/components/creategroupbody.md: {}
   docs/models/components/creategroupbodykind.md: {}
+  docs/models/components/creategroupbodytype.md: {}
   docs/models/components/creategroupkeybody.md: {}
   docs/models/components/creategroupkeybodyimported.md: {}
   docs/models/components/creategroupkeybodyv1.md: {}
   docs/models/components/creategroupmembershipentrybody.md: {}
-  docs/models/components/creategrouptype.md: {}
   docs/models/components/createidentityprovider.md:
     id: 851b5ab1c3e8
     pristine_git_object: c45085d86473cdcfedf8eb7cd8019a37edaba9d5
@@ -4387,6 +4387,9 @@ trackedFiles:
   docs/models/components/konggroupfilterparameterskind.md: {}
   docs/models/components/konggroupfilterparameterstype.md: {}
   docs/models/components/konggroupkey.md: {}
+  docs/models/components/konggroupkeyowner.md: {}
+  docs/models/components/konggroupkeyownerrequest.md: {}
+  docs/models/components/konggroupkeyownerrequestentitytype.md: {}
   docs/models/components/konggroupkeywithsecret.md: {}
   docs/models/components/konggroupkind.md: {}
   docs/models/components/konggroupmember.md: {}
@@ -4401,6 +4404,18 @@ trackedFiles:
   docs/models/components/kongpassword.md: {}
   docs/models/components/kongpasswordwithsecret.md: {}
   docs/models/components/kongprincipal.md: {}
+  docs/models/components/kongprincipalauthorizedmcpresource.md: {}
+  docs/models/components/kongprincipalauthorizedmcpresourcetype.md: {}
+  docs/models/components/kongprincipalauthorizedmodelresource.md: {}
+  docs/models/components/kongprincipalauthorizedmodelresourcetype.md: {}
+  docs/models/components/kongprincipalauthorizedresource.md: {}
+  docs/models/components/kongprincipalauthorizedresourceaction.md: {}
+  docs/models/components/kongprincipalauthorizedresourcedecision.md: {}
+  docs/models/components/kongprincipalauthorizedresourcesfilterparameters.md: {}
+  docs/models/components/kongprincipalauthorizedresourcesfilterparameterstype.md: {}
+  docs/models/components/kongprincipalauthorizedresourcewarning.md: {}
+  docs/models/components/kongprincipalauthorizedtoolresource.md: {}
+  docs/models/components/kongprincipalauthorizedtoolresourcetype.md: {}
   docs/models/components/kongprincipalentitygroupmember.md: {}
   docs/models/components/kongprincipalentitygroupmemberentitytype.md: {}
   docs/models/components/kongprincipalgroup.md: {}
@@ -4744,6 +4759,7 @@ trackedFiles:
   docs/models/components/listkonggroupmembership.md: {}
   docs/models/components/listkonggroups.md: {}
   docs/models/components/listkongpasswords.md: {}
+  docs/models/components/listkongprincipalauthorizedresources.md: {}
   docs/models/components/listkongprincipalgroups.md: {}
   docs/models/components/listkongprincipalidentities.md: {}
   docs/models/components/listkongprincipalkeys.md: {}
@@ -5323,6 +5339,7 @@ trackedFiles:
   docs/models/components/overridableconfig.md:
     id: f351fb2cd580
     pristine_git_object: 5a6f6879ca060d604ff55c1c36a2b05e59b928c0
+  docs/models/components/owner.md: {}
   docs/models/components/page.md:
     id: 945fbeeca940
     pristine_git_object: ffdc01d224c2031d0ebf9dbe23278e028984d349
@@ -5496,6 +5513,7 @@ trackedFiles:
     pristine_git_object: f3b3bd1b3490faedacb1f54c3754ccefa140ad81
   docs/models/components/patchvaultkeybody.md: {}
   docs/models/components/patchvaultproviderbody.md: {}
+  docs/models/components/patchvaultprovidercredentialbody.md: {}
   docs/models/components/pathhandling.md:
     id: eacb7d665d79
     pristine_git_object: 6ff879acb97cac4d39075b9d55e6eb3ff1cef554
@@ -7417,6 +7435,7 @@ trackedFiles:
   docs/models/components/updategoogletagmanagerintegration.md: {}
   docs/models/components/updategoogletagmanagerintegrationtype.md: {}
   docs/models/components/updategroupkeybody.md: {}
+  docs/models/components/updategroupkeybodyentitytype.md: {}
   docs/models/components/updateidentityprovider.md:
     id: f67955bf1ac7
     pristine_git_object: 7465c2338ca39ff581989f33c6f741526f6bd67e
@@ -11174,6 +11193,8 @@ trackedFiles:
   docs/models/operations/listportalteamsresponse.md:
     id: 6e90348c9716
     pristine_git_object: ddcc9e2439cc86c3407d62f4fc4886c264fa2589
+  docs/models/operations/listprincipalauthorizedresourcesrequest.md: {}
+  docs/models/operations/listprincipalauthorizedresourcesresponse.md: {}
   docs/models/operations/listprincipalbasicauthsrequest.md: {}
   docs/models/operations/listprincipalbasicauthsresponse.md: {}
   docs/models/operations/listprincipalgroupsrequest.md: {}
@@ -11540,6 +11561,8 @@ trackedFiles:
   docs/models/operations/patchusersmeresponse.md:
     id: 0b762c0b5aa1
     pristine_git_object: f9b0c1df8095f2061dc9fb328c4a1faa876229ca
+  docs/models/operations/patchvaultprovidercredentialrequest.md: {}
+  docs/models/operations/patchvaultprovidercredentialresponse.md: {}
   docs/models/operations/period.md: {}
   docs/models/operations/postauth0registerinternalresponse.md:
     id: 7a070c1b8c0c
@@ -14334,7 +14357,6 @@ trackedFiles:
   models/components/creategroupkeybodyimported.go: {}
   models/components/creategroupkeybodyv1.go: {}
   models/components/creategroupmembershipentrybody.go: {}
-  models/components/creategrouptype.go: {}
   models/components/createidentityprovider.go:
     id: ff07134dc458
     pristine_git_object: ce0a62750ae538e8a4eca05071428640bd22972e
@@ -15066,6 +15088,8 @@ trackedFiles:
   models/components/konggroupentitygroupmember.go: {}
   models/components/konggroupfilterparameters.go: {}
   models/components/konggroupkey.go: {}
+  models/components/konggroupkeyowner.go: {}
+  models/components/konggroupkeyownerrequest.go: {}
   models/components/konggroupkeywithsecret.go: {}
   models/components/konggroupkind.go: {}
   models/components/konggroupmember.go: {}
@@ -15080,6 +15104,14 @@ trackedFiles:
   models/components/kongpassword.go: {}
   models/components/kongpasswordwithsecret.go: {}
   models/components/kongprincipal.go: {}
+  models/components/kongprincipalauthorizedmcpresource.go: {}
+  models/components/kongprincipalauthorizedmodelresource.go: {}
+  models/components/kongprincipalauthorizedresource.go: {}
+  models/components/kongprincipalauthorizedresourceaction.go: {}
+  models/components/kongprincipalauthorizedresourcedecision.go: {}
+  models/components/kongprincipalauthorizedresourcesfilterparameters.go: {}
+  models/components/kongprincipalauthorizedresourcewarning.go: {}
+  models/components/kongprincipalauthorizedtoolresource.go: {}
   models/components/kongprincipalentitygroupmember.go: {}
   models/components/kongprincipalgroup.go: {}
   models/components/kongprincipalidentity.go: {}
@@ -15300,6 +15332,7 @@ trackedFiles:
   models/components/listkonggroupmembership.go: {}
   models/components/listkonggroups.go: {}
   models/components/listkongpasswords.go: {}
+  models/components/listkongprincipalauthorizedresources.go: {}
   models/components/listkongprincipalgroups.go: {}
   models/components/listkongprincipalidentities.go: {}
   models/components/listkongprincipalkeys.go: {}
@@ -15708,6 +15741,7 @@ trackedFiles:
     pristine_git_object: 69258af5080cf0701faa7cfdea9026dc1f89c297
   models/components/patchvaultkeybody.go: {}
   models/components/patchvaultproviderbody.go: {}
+  models/components/patchvaultprovidercredentialbody.go: {}
   models/components/personalaccesstoken.go:
     id: 6e6c9c9beba4
     pristine_git_object: 60bcb406754e0ecd03aa628459b5548da47fb498
@@ -18243,6 +18277,7 @@ trackedFiles:
   models/operations/listportalteams.go:
     id: fed9aa39c18e
     pristine_git_object: ac23129c354900dc056b3d583bed3f1eb761a3c9
+  models/operations/listprincipalauthorizedresources.go: {}
   models/operations/listprincipalbasicauths.go: {}
   models/operations/listprincipalgroups.go: {}
   models/operations/listprincipalkeys.go: {}
@@ -18406,6 +18441,7 @@ trackedFiles:
   models/operations/patchusersme.go:
     id: 9045ff451a6a
     pristine_git_object: 24f9aa95c3cdf40321f2b45f70a11164caad8a1e
+  models/operations/patchvaultprovidercredential.go: {}
   models/operations/postauth0registerinternal.go:
     id: 97302ebc043f
     pristine_git_object: 6c77693c0f6351f1a92767864aa5a5fea767743d
@@ -43555,7 +43591,7 @@ examples:
         application/json: {"type": "v1"}
       responses:
         "201":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "expires_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "secret": "<value>"}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "expires_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "owner": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "entity_type": "group", "kind": "user"}, "secret": "<value>"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -43592,10 +43628,10 @@ examples:
           groupId: "dfe79694-0010-43f0-bff6-6fc3fe8581c3"
           apiKeyId: "ef777c9a-e52d-4c42-95d9-a8833d75cfdd"
       requestBody:
-        application/json: {"expires_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}}
+        application/json: {"expires_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "owner": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}}
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "expires_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "expires_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "owner": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "entity_type": "principal", "kind": "principal"}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "to", "rule": "max_time", "maximum": "2026-10-31T23:59:59Z", "source": "body", "reason": "must be no later than 2026-10-31T23:59:59Z"}]}
         "401":
@@ -43615,7 +43651,7 @@ examples:
           apiKeyId: "8435da50-4bbd-4d6a-ac7f-86533e84277f"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "expires_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "name": "<value>", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "expires_at": "2022-11-04T20:10:06.927Z", "managed_by": {"owner": "terraform"}, "owner": null}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -44759,6 +44795,47 @@ examples:
           application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
         "404":
           application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+  listPrincipalAuthorizedResources:
+    speakeasy-default-list-principal-authorized-resources:
+      parameters:
+        path:
+          directoryId: "f88ef090-a145-4068-a9de-3065bfe990a1"
+          principalId: "0bb8e2e1-27f1-4ce9-88d8-6f704b2ab2bb"
+        query:
+          page: {"size": 10, "after": "ewogICJpZCI6ICJoZWxsbyB3b3JsZCIKfQ", "before": "ewogICJpZCI6ICJoZWxsbyB3b3JsZCIKfQ"}
+      responses:
+        "200":
+          application/json: {"meta": {"page": {"next": "/var/log", "previous": "/root", "size": 10}}, "data": []}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "404":
+          application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+  patchVaultProviderCredential:
+    speakeasy-default-patch-vault-provider-credential:
+      parameters:
+        path:
+          directoryId: "f0dc13c8-a80d-44d9-80a7-d71e7b905c37"
+          providerId: "926aa4e3-cae3-4d18-9b79-a33f8277a60d"
+          credentialId: "f372f9d1-7ed7-47c8-8d29-e2fd99409000"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "credential_type": "shared", "status": "active"}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
+        "403":
+          application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
+        "404":
+          application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+        "409":
+          application/problem+json: {"status": 409, "title": "Conflict", "type": "https://httpstatuses.com/409", "instance": "kong:trace:1234567890", "detail": "Conflict"}
 examplesVersion: 1.0.2
 generatedTests: {}
 generatedFiles:
