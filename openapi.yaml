@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Konnect API - Go Internal SDK
-  version: 3.22.3
+  version: 3.22.4
   description: The Konnect platform API
   contact:
     name: Kong Inc
@@ -67905,6 +67905,23 @@ components:
     AISettingsResponseFeatures:
       type: object
       properties:
+        portal_agent:
+          type: object
+          description: Portal Agent configuration
+          properties:
+            enabled:
+              type: boolean
+              description: Whether the Portal Agent is enabled or not
+              default: false
+            display_name:
+              $ref: '#/components/schemas/PortalAgentDisplayName'
+            audience:
+              $ref: '#/components/schemas/PortalAgentAudience'
+          required:
+            - enabled
+            - display_name
+            - audience
+          additionalProperties: false
         ai_search:
           type: object
           description: AI Search configuration
@@ -67971,6 +67988,21 @@ components:
     AISettingsRequestFeatures:
       type: object
       properties:
+        portal_agent:
+          type: object
+          description: Portal Agent configuration
+          properties:
+            enabled:
+              type: boolean
+              description: Whether the Portal Agent is enabled or not
+              default: false
+            display_name:
+              $ref: '#/components/schemas/PortalAgentDisplayNameNullable'
+            audience:
+              $ref: '#/components/schemas/PortalAgentAudienceNullable'
+          required:
+            - enabled
+          additionalProperties: false
         ai_search:
           type: object
           description: AI Search configuration
@@ -68009,6 +68041,21 @@ components:
     ReplaceAISettingsRequestFeatures:
       type: object
       properties:
+        portal_agent:
+          type: object
+          description: Portal Agent configuration
+          properties:
+            enabled:
+              type: boolean
+              description: Whether the Portal Agent is enabled or not
+              default: false
+            display_name:
+              $ref: '#/components/schemas/PortalAgentDisplayNameNullable'
+            audience:
+              $ref: '#/components/schemas/PortalAgentAudienceNullable'
+          required:
+            - enabled
+          additionalProperties: false
         ai_search:
           type: object
           description: AI Search configuration
@@ -70458,12 +70505,47 @@ components:
           $ref: '#/components/schemas/StringFieldFilter'
         team_id:
           $ref: '#/components/schemas/UuidFieldFilter'
+    PortalAgentDisplayName:
+      type: string
+      minLength: 1
+      maxLength: 30
+      default: AI
+      example: AI
+      description: The display name for the Portal Agent, shown to developers in the portal
+    PortalAgentAudience:
+      type: string
+      enum:
+        - all
+        - authenticated
+      default: all
+      description: >-
+        The audience allowed to interact with the Portal Agent. `all` makes the
+        Portal Agent available to every developer, including unauthenticated
+        ones. `authenticated` restricts access to signed-in developers only.
+      x-speakeasy-unknown-values: allow
     AISettingsFeatures:
       type: object
       description: >-
         AI features configuration. When top-level `enabled` is false, every
         feature toggle here is automatically reset to false.
       properties:
+        portal_agent:
+          type: object
+          description: Portal Agent config
+          properties:
+            enabled:
+              type: boolean
+              description: Whether the Portal Agent is enabled or not
+              default: false
+            display_name:
+              $ref: '#/components/schemas/PortalAgentDisplayName'
+            audience:
+              $ref: '#/components/schemas/PortalAgentAudience'
+          required:
+            - enabled
+            - display_name
+            - audience
+          additionalProperties: false
         ai_search:
           type: object
           description: AI Search config
@@ -71367,6 +71449,26 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CredentialListItem'
+    PortalAgentDisplayNameNullable:
+      type: string
+      minLength: 1
+      maxLength: 30
+      default: AI
+      example: AI
+      description: The display name for the Portal Agent, shown to developers in the portal
+      nullable: true
+    PortalAgentAudienceNullable:
+      type: string
+      enum:
+        - all
+        - authenticated
+      default: all
+      description: >-
+        The audience allowed to interact with the Portal Agent. `all` makes the
+        Portal Agent available to every developer, including unauthenticated
+        ones. `authenticated` restricts access to signed-in developers only.
+      nullable: true
+      x-speakeasy-unknown-values: allow
     CustomFormFieldName:
       type: string
       description: |
@@ -169633,7 +169735,7 @@ x-input-schemas:
     version: 1.2.2
     path: src/konnect/definitions/notification-hub/v1/openapi.yaml
   - title: Portal Management V3
-    version: 3.22.3
+    version: 3.22.4
     path: src/konnect/definitions/portal-management/v3/openapi.yaml
   - title: Konnect Service Catalog
     version: 1.3.4
