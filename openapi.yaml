@@ -7862,6 +7862,96 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+  /v2/directories/{directoryId}/principals/{principalId}/authorized-resources:
+    parameters:
+      - $ref: '#/components/parameters/directoryId'
+      - $ref: '#/components/parameters/principalId'
+    get:
+      operationId: listPrincipalAuthorizedResources
+      summary: List a principal's resource access
+      description: >
+        Lists the AI resources the principal is, or is not, authorized to
+        access:
+
+        models, MCP servers, and MCP tools served by the organization's AI
+        gateways that
+
+        enforce access policies. It returns one entry per resource per AI
+        gateway
+
+        (control plane), denied resources included, with the action that guards
+        the
+
+        resource and the access decision. The principal is evaluated against the
+
+        organization's access policies with its metadata and every group it
+        belongs to,
+
+        including groups inherited through nested teams.
+
+
+        Only AI gateways with the access policy engine enabled are reported;
+        resources
+
+        on other gateways are not. Disabled models and MCP servers are not
+        reported.
+
+        Access control lists configured on a model or MCP server itself are not
+
+        evaluated and may still deny a request the access policies allow; such
+        entries
+
+        carry the `resource_acls_configured` warning.
+
+
+        Each entry is evaluated on its own: a `Tool` entry does not account for
+        the
+
+        `Connect` decision on its MCP server, so a tool reported as `allow` is
+        only
+
+        reachable when the server's `Connect` entry is `allow` too.
+
+
+        A `Model` entry's `model_id`, tool names, and MCP server ids are
+        reported
+
+        lower-cased, the way policies match them; an MCP entry's `name` is the
+
+        server's display name.
+      parameters:
+        - $ref: '#/components/parameters/CursorPageQuery'
+        - name: filter
+          description: >
+            Filter the resources by field. Supported filter fields:
+
+            - `type`: exact match on one or more resource types. Accepted
+            values: `Model`, `MCP`, `Tool`. Example: `filter[type]=MCP` or
+            `filter[type][oeq]=Model,MCP`
+
+            - `gateway_id`: exact match on one or more AI gateway ids. Example:
+            `filter[gateway_id]=<uuid>` or
+            `filter[gateway_id][oeq]=<uuid>,<uuid>`
+          required: false
+          in: query
+          style: deepObject
+          explode: true
+          schema:
+            $ref: >-
+              #/components/schemas/KongPrincipalAuthorizedResourcesFilterParameters
+      tags:
+        - KongPrincipal
+      responses:
+        '200':
+          $ref: '#/components/responses/ListKongPrincipalAuthorizedResourcesResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /v2/directories/{directoryId}/principals/{principalId}/identities:
     parameters:
       - $ref: '#/components/parameters/directoryId'
@@ -9488,6 +9578,34 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+    patch:
+      operationId: patchVaultProviderCredential
+      summary: Partially update a shared credential
+      description: |
+        Updates only the fields present in the request body and returns 200
+        with the updated credential body, which lets an admin change a
+        selector or priority without re-sending the secret. The stored secret
+        value itself is not patchable; PUT replaces it together with the rest
+        of the credential. Setting selector to null removes it, making this
+        the provider's default credential (its priority is cleared with it).
+        Returns 404 when no secret/credential exists yet for this provider.
+      requestBody:
+        $ref: '#/components/requestBodies/PatchVaultProviderCredentialRequest'
+      tags:
+        - TokenVaultProviders
+      responses:
+        '200':
+          $ref: '#/components/responses/VaultProviderCredentialSharedResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
     delete:
       x-speakeasy-entity-operation:
         terraform-resource: IdentityVaultProviderCredential#delete
@@ -48667,6 +48785,12 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ListKongPrincipalGroups'
+    ListKongPrincipalAuthorizedResourcesResponse:
+      description: A principal's access to the organization's AI resources
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ListKongPrincipalAuthorizedResources'
     KongGroupResponse:
       description: Response containing a single group object
       content:
@@ -62647,6 +62771,8 @@ components:
         - CreateGroupTypeProject
       enum:
         - group
+        - project
+      x-speakeasy-unknown-values: allow
     CreateGroupBody:
       type: object
       required:
@@ -62856,6 +62982,8 @@ components:
           $ref: '#/components/schemas/ExpiresAtWritable'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
     CreatePrincipalKeyBodyv1:
       additionalProperties: false
       type: object
@@ -62869,6 +62997,8 @@ components:
           $ref: '#/components/schemas/KongPrincipalKeyName'
         expires_at:
           $ref: '#/components/schemas/ExpiresAtWritable'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
     UpdatePrincipalKeyBody:
@@ -62882,6 +63012,8 @@ components:
           $ref: '#/components/schemas/KongPrincipalKeyName'
         expires_at:
           $ref: '#/components/schemas/ExpiresAtWritable'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
         managed_by:
           $ref: '#/components/schemas/ManagedByUpdate'
     CreateGroupKeyBody:
@@ -62917,6 +63049,10 @@ components:
           $ref: '#/components/schemas/ExpiresAtWritable'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
+        owner:
+          $ref: '#/components/schemas/KongGroupKeyOwnerRequest'
     CreateGroupKeyBodyv1:
       additionalProperties: false
       type: object
@@ -62930,8 +63066,12 @@ components:
           $ref: '#/components/schemas/KongPrincipalKeyName'
         expires_at:
           $ref: '#/components/schemas/ExpiresAtWritable'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+        owner:
+          $ref: '#/components/schemas/KongGroupKeyOwnerRequest'
     UpdateGroupKeyBody:
       type: object
       description: >-
@@ -62943,8 +63083,37 @@ components:
           $ref: '#/components/schemas/KongPrincipalKeyName'
         expires_at:
           $ref: '#/components/schemas/ExpiresAtWritable'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
         managed_by:
           $ref: '#/components/schemas/ManagedByUpdate'
+        owner:
+          allOf:
+            - $ref: '#/components/schemas/KongGroupKeyOwnerRequest'
+          nullable: true
+          description: >-
+            Immutable. Omit it or send the current owner, which is `null` for a
+            key without one; any other value is rejected with
+            `invalid_parameters` (400).
+    KongGroupKeyOwnerRequest:
+      type: object
+      nullable: true
+      description: >-
+        The principal that owns a project key. Optional: omit it to create a key
+        with no owner. Rejected with `invalid_parameters` (400) when the holder
+        group is not a project group, or when the owner is not a member of the
+        project. Immutable.
+      required:
+        - id
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID_RW'
+        entity_type:
+          allOf:
+            - $ref: '#/components/schemas/KongEntityType'
+          description: >-
+            Optional. If present, `id` must refer to an entity of this type.
+            Owners are always principals, so `group` is rejected with a 400.
     CreateBasicAuthBody:
       type: object
       properties:
@@ -63244,6 +63413,8 @@ components:
           $ref: '#/components/schemas/ExpiresAtNullable'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
     KongPrincipalKeyWithSecret:
       type: object
       description: >
@@ -63271,6 +63442,8 @@ components:
           $ref: '#/components/schemas/ExpiresAtNullable'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
         secret:
           type: string
           x-sensitive: true
@@ -63279,6 +63452,26 @@ components:
             first created
 
             and cannot be retrieved again later.
+    KongGroupKeyOwner:
+      type: object
+      nullable: true
+      readOnly: true
+      description: >-
+        The principal that owns this project key; `null` when the key has no
+        owner.
+      required:
+        - id
+        - entity_type
+        - kind
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        display_name:
+          $ref: '#/components/schemas/KongPrincipalDisplayName'
+        entity_type:
+          $ref: '#/components/schemas/KongEntityType'
+        kind:
+          $ref: '#/components/schemas/KongPrincipalKind'
     KongGroupKey:
       type: object
       description: >
@@ -63291,6 +63484,7 @@ components:
         - updated_at
         - expires_at
         - managed_by
+        - owner
       properties:
         id:
           $ref: '#/components/schemas/UUID'
@@ -63304,6 +63498,10 @@ components:
           $ref: '#/components/schemas/ExpiresAtNullable'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
+        owner:
+          $ref: '#/components/schemas/KongGroupKeyOwner'
     KongGroupKeyWithSecret:
       type: object
       description: >
@@ -63318,6 +63516,7 @@ components:
         - updated_at
         - expires_at
         - managed_by
+        - owner
       properties:
         id:
           $ref: '#/components/schemas/UUID'
@@ -63331,6 +63530,10 @@ components:
           $ref: '#/components/schemas/ExpiresAtNullable'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+        metadata:
+          $ref: '#/components/schemas/KongIdentityMetadata'
+        owner:
+          $ref: '#/components/schemas/KongGroupKeyOwner'
         secret:
           type: string
           x-sensitive: true
@@ -63839,6 +64042,309 @@ components:
             Value of the manager's `email` custom identity, or null when the
             manager has none.
           example: josh@acme.com
+    KongPrincipalAuthorizedResourcesFilterParameters:
+      type: object
+      description: Filters for a principal's resource access listing.
+      properties:
+        type:
+          description: 'Filter using **one** of the following operators: `eq`, `oeq`'
+          properties:
+            eq:
+              type: string
+              description: The field exactly matches the provided value.
+            oeq:
+              type: string
+              description: The field matches any of the provided values.
+          type: object
+          additionalProperties: false
+        gateway_id:
+          $ref: '#/components/schemas/UuidFieldFilter'
+    ListKongPrincipalAuthorizedResources:
+      type: object
+      description: >-
+        A paginated list of a principal's access to the organization's AI
+        resources.
+      required:
+        - meta
+        - data
+      properties:
+        meta:
+          $ref: '#/components/schemas/CursorMeta'
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/KongPrincipalAuthorizedResource'
+    KongPrincipalAuthorizedResource:
+      description: >
+        A resource the principal's access was evaluated against on one AI
+        gateway, with
+
+        the action that guards it and the decision.
+      oneOf:
+        - $ref: '#/components/schemas/KongPrincipalAuthorizedModelResource'
+        - $ref: '#/components/schemas/KongPrincipalAuthorizedMcpResource'
+        - $ref: '#/components/schemas/KongPrincipalAuthorizedToolResource'
+      discriminator:
+        propertyName: type
+        mapping:
+          Model: '#/components/schemas/KongPrincipalAuthorizedModelResource'
+          MCP: '#/components/schemas/KongPrincipalAuthorizedMcpResource'
+          Tool: '#/components/schemas/KongPrincipalAuthorizedToolResource'
+    KongPrincipalAuthorizedResourceAction:
+      type: string
+      description: >
+        The action guarding the resource: `CallModel` for models, `Connect` for
+        MCP
+
+        servers (the session and every request but tool calls), and `CallTool`
+        for MCP
+
+        tools.
+      enum:
+        - CallModel
+        - Connect
+        - CallTool
+      example: CallModel
+      x-speakeasy-unknown-values: allow
+    KongPrincipalAuthorizedResourceDecision:
+      type: string
+      description: >
+        The access decision the access policies make for the principal on the
+        resource:
+
+        - `allow`: a policy permits the action and none forbids it.
+
+        - `deny`: a policy forbids the action, or none permits it.
+
+        - `conditional`: not implemented yet, and not returned. Reserved for a
+          decision that depends on the request, such as its source address or
+          headers, and can only be made when a request is made.
+      enum:
+        - allow
+        - deny
+        - conditional
+      example: allow
+      x-speakeasy-unknown-values: allow
+    KongPrincipalAuthorizedResourcePolicyIds:
+      type: array
+      description: >
+        The `@id` annotations of the policies that determined the decision. An
+        `allow`
+
+        always lists at least one policy; the list is empty when no policy
+        matched and
+
+        the decision is the default deny. For a `conditional` decision (not
+        implemented
+
+        yet), it will also list the policies whose outcome depends on the
+        request.
+
+
+        A policy generated from an access control list has the id
+        `<acl-id>#<n>`: the
+
+        ACL's id followed by the index of the policy within it, so the ACL id is
+        the
+
+        part before `#`. A policy authored in CEDAR keeps the id its author gave
+        it.
+      items:
+        type: string
+      example:
+        - 3f8a1c2e-9b4d-4c6e-8a1f-2d7e5b9c0a41#0
+    KongPrincipalAuthorizedResourceWarning:
+      type: string
+      description: >
+        A caveat on the decision:
+
+        - `resource_acls_configured`: access control lists are configured on the
+        model
+          or MCP server itself (for a tool, on the tool or its server). They are not
+          evaluated here and may still deny a request the access policies allow.
+      enum:
+        - resource_acls_configured
+      example: resource_acls_configured
+    KongPrincipalAuthorizedResourceWarnings:
+      type: array
+      description: Caveats on the decision. Omitted when there are none.
+      items:
+        $ref: '#/components/schemas/KongPrincipalAuthorizedResourceWarning'
+    KongPrincipalAuthorizedResourceId:
+      type: string
+      format: uuid
+      description: >
+        The id of the resource on its AI gateway, when it has one. MCP tools
+        have none.
+      example: 5b0d3c1e-2a4f-4b6c-8d7e-9f0a1b2c3d4e
+    KongPrincipalAuthorizedResourceGatewayId:
+      type: string
+      format: uuid
+      description: The id of the AI gateway (control plane) serving the resource.
+      example: 1f0c6a2e-7b3d-4e8f-9a1b-2c3d4e5f6a70
+    KongPrincipalAuthorizedMcpServerId:
+      type: string
+      description: >
+        The id of the MCP server as the gateway resolves it — the gateway's
+        configured
+
+        server tag, or the route name when no tag is set — lower-cased. This is
+        the id
+
+        policies scope MCP servers and their tools by.
+      example: github
+    KongPrincipalAuthorizedModelResource:
+      type: object
+      description: >-
+        An upstream AI model, matched by the alias configured on it when one
+        exists, else by its name.
+      required:
+        - type
+        - gateway_id
+        - id
+        - model_id
+        - provider
+        - action
+        - decision
+        - policy_ids
+      properties:
+        type:
+          type: string
+          description: The resource's type, an AI model.
+          enum:
+            - Model
+        gateway_id:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceGatewayId'
+        id:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceId'
+        model_id:
+          type: string
+          description: >
+            The model reference access policies match: the model's alias when
+            one is
+
+            configured, else its name, never the upstream target model.
+            Lower-cased.
+
+            In a generated Cedar policy this value appears in the
+            `resource.model_id` condition.
+
+            For a passthrough route, the gateway authorizes the model named in
+            each
+
+            request instead.
+          example: gpt
+        provider:
+          type: string
+          description: The model's provider kind, such as `openai` or `azure`, lower-cased.
+          example: openai
+        action:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceAction'
+        decision:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceDecision'
+        policy_ids:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourcePolicyIds'
+        warnings:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceWarnings'
+      example:
+        type: Model
+        gateway_id: 1f0c6a2e-7b3d-4e8f-9a1b-2c3d4e5f6a70
+        id: 5b0d3c1e-2a4f-4b6c-8d7e-9f0a1b2c3d4e
+        model_id: gpt
+        provider: openai
+        action: CallModel
+        decision: allow
+        policy_ids:
+          - 3f8a1c2e-9b4d-4c6e-8a1f-2d7e5b9c0a41#0
+    KongPrincipalAuthorizedMcpResource:
+      type: object
+      description: A Model Context Protocol server, matched by its MCP server id.
+      required:
+        - type
+        - gateway_id
+        - id
+        - mcp_server_id
+        - name
+        - action
+        - decision
+        - policy_ids
+      properties:
+        type:
+          type: string
+          description: The resource's type, an MCP server.
+          enum:
+            - MCP
+        gateway_id:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceGatewayId'
+        id:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceId'
+        mcp_server_id:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedMcpServerId'
+        name:
+          type: string
+          description: The display name of the MCP server.
+          example: GitHub
+        action:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceAction'
+        decision:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceDecision'
+        policy_ids:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourcePolicyIds'
+        warnings:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceWarnings'
+      example:
+        type: MCP
+        gateway_id: 1f0c6a2e-7b3d-4e8f-9a1b-2c3d4e5f6a70
+        id: 8e2f4a6c-1b3d-4e5f-9a7b-0c1d2e3f4a5b
+        mcp_server_id: github
+        name: GitHub
+        action: Connect
+        decision: deny
+        policy_ids: []
+        warnings:
+          - resource_acls_configured
+    KongPrincipalAuthorizedToolResource:
+      type: object
+      description: A tool exposed by an MCP server, matched by its name.
+      required:
+        - type
+        - gateway_id
+        - name
+        - mcp_server_id
+        - action
+        - decision
+        - policy_ids
+      properties:
+        type:
+          type: string
+          description: The resource's type, an MCP tool.
+          enum:
+            - Tool
+        gateway_id:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceGatewayId'
+        name:
+          type: string
+          description: The tool name, lower-cased.
+          example: add_issue_comment
+        mcp_server_id:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedMcpServerId'
+        action:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceAction'
+        decision:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceDecision'
+        policy_ids:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourcePolicyIds'
+        warnings:
+          $ref: '#/components/schemas/KongPrincipalAuthorizedResourceWarnings'
+      example:
+        type: Tool
+        gateway_id: 1f0c6a2e-7b3d-4e8f-9a1b-2c3d4e5f6a70
+        name: add_issue_comment
+        mcp_server_id: github
+        action: CallTool
+        decision: allow
+        policy_ids:
+          - 3f8a1c2e-9b4d-4c6e-8a1f-2d7e5b9c0a41#1
     KongGroupName:
       type: string
       description: >
@@ -64507,6 +65013,29 @@ components:
           $ref: '#/components/schemas/VaultCredentialSelector'
         priority:
           $ref: '#/components/schemas/VaultCredentialPriority'
+    PatchVaultProviderCredentialBody:
+      type: object
+      description: >-
+        Partial update of a shared credential. Only the fields present in the
+        body change; omitted fields keep their current values. The stored secret
+        value is not patchable; PUT replaces it.
+      properties:
+        selector:
+          type: string
+          nullable: true
+          x-omitempty: true
+          description: >-
+            New CEL expression deciding which callers this credential applies
+            to, or null to remove the selector and make this the provider's
+            default credential (its priority is cleared with it). Omit to keep
+            the current value.
+        priority:
+          type: integer
+          minimum: 0
+          description: >-
+            New order for a selector-bearing credential, lowest first. Omit to
+            keep the current value. Setting a priority on a credential with no
+            selector (current or new) is rejected.
     VaultCredentialSelector:
       type: string
       description: >-
@@ -65237,6 +65766,7 @@ components:
       enum:
         - group
         - team
+        - project
       x-speakeasy-unknown-values: allow
     KongGroupKind:
       type: string
@@ -65255,6 +65785,7 @@ components:
       enum:
         - group
         - team
+        - project
       x-speakeasy-unknown-values: allow
     ExpiresAtNullable:
       type: string
@@ -167916,6 +168447,13 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/SetVaultProviderCredentialBody'
+    PatchVaultProviderCredentialRequest:
+      description: Shared credential fields to update; omitted fields are unchanged
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/PatchVaultProviderCredentialBody'
     CreateVaultKeyRequest:
       description: Vault key to be created
       required: true
@@ -169717,7 +170255,7 @@ x-input-schemas:
     version: 3.12.1
     path: src/konnect/definitions/identity/v3/openapi.yaml
   - title: Konnect Kong Identity admin api
-    version: 1.40.0
+    version: 1.41.0
     path: src/konnect/definitions/kong-identity/v2/openapi.yaml
   - title: Konnect Context Mesh
     version: 1.49.0
