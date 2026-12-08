@@ -7,6 +7,10 @@ import (
 	"net/http"
 )
 
+var ListDestinationSubscriptionsServerList = []string{
+	"https://global.api.konghq.com/",
+}
+
 type ListDestinationSubscriptionsRequest struct {
 	// ID of the destination, a UUID v7.
 	DestinationID string `pathParam:"style=simple,explode=false,name=destinationId"`

@@ -379,7 +379,7 @@ List event subscriptions.
 
 ### Example Usage
 
-<!-- UsageSnippet language="go" operationID="list-event-subscriptions" method="get" path="/v1/notifications/configurations/{eventId}/subscriptions" -->
+<!-- UsageSnippet language="go" operationID="list-event-subscriptions" method="get" path="/v1/notifications/configurations/{eventType}/subscriptions" -->
 ```go
 package main
 
@@ -420,7 +420,7 @@ func main() {
 | Parameter                                                | Type                                                     | Required                                                 | Description                                              | Example                                                  |
 | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
 | `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |                                                          |
-| `eventID`                                                | `string`                                                 | :heavy_check_mark:                                       | Formatted string ID of the notification event.           | invoice-ready                                            |
+| `eventType`                                              | `string`                                                 | :heavy_check_mark:                                       | Formatted string ID of the notification event.           | invoice-ready                                            |
 | `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |                                                          |
 
 ### Response
@@ -443,7 +443,7 @@ Create a new user scoped subscription for an event. A user subscription accepts 
 
 ### Example Usage
 
-<!-- UsageSnippet language="go" operationID="create-event-subscription" method="post" path="/v1/notifications/configurations/{eventId}/subscriptions" -->
+<!-- UsageSnippet language="go" operationID="create-event-subscription" method="post" path="/v1/notifications/configurations/{eventType}/subscriptions" -->
 ```go
 package main
 
@@ -478,7 +478,7 @@ func main() {
 | Parameter                                                                     | Type                                                                          | Required                                                                      | Description                                                                   | Example                                                                       |
 | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | `ctx`                                                                         | [context.Context](https://pkg.go.dev/context#Context)                         | :heavy_check_mark:                                                            | The context to use for the request.                                           |                                                                               |
-| `eventID`                                                                     | `string`                                                                      | :heavy_check_mark:                                                            | Formatted string ID of the notification event.                                | invoice-ready                                                                 |
+| `eventType`                                                                   | `string`                                                                      | :heavy_check_mark:                                                            | Formatted string ID of the notification event.                                | invoice-ready                                                                 |
 | `eventSubscription`                                                           | [*components.EventSubscription](../../models/components/eventsubscription.md) | :heavy_minus_sign:                                                            | Request body schema for creating/updating event subscription.                 |                                                                               |
 | `opts`                                                                        | [][operations.Option](../../models/operations/option.md)                      | :heavy_minus_sign:                                                            | The options for this request.                                                 |                                                                               |
 
@@ -502,7 +502,7 @@ Get subscription for an event.
 
 ### Example Usage
 
-<!-- UsageSnippet language="go" operationID="get-event-subscription" method="get" path="/v1/notifications/configurations/{eventId}/subscriptions/{subscriptionId}" -->
+<!-- UsageSnippet language="go" operationID="get-event-subscription" method="get" path="/v1/notifications/configurations/{eventType}/subscriptions/{subscriptionId}" -->
 ```go
 package main
 
@@ -537,7 +537,7 @@ func main() {
 | Parameter                                                | Type                                                     | Required                                                 | Description                                              | Example                                                  |
 | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
 | `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |                                                          |
-| `eventID`                                                | `string`                                                 | :heavy_check_mark:                                       | Formatted string ID of the notification event.           | invoice-ready                                            |
+| `eventType`                                              | `string`                                                 | :heavy_check_mark:                                       | Formatted string ID of the notification event.           | invoice-ready                                            |
 | `subscriptionID`                                         | `string`                                                 | :heavy_check_mark:                                       | Subscription ID of the user configuration.               |                                                          |
 | `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |                                                          |
 
@@ -561,7 +561,7 @@ Update a user scoped subscription for an event. A user subscription accepts the 
 
 ### Example Usage
 
-<!-- UsageSnippet language="go" operationID="update-event-subscription" method="patch" path="/v1/notifications/configurations/{eventId}/subscriptions/{subscriptionId}" -->
+<!-- UsageSnippet language="go" operationID="update-event-subscription" method="patch" path="/v1/notifications/configurations/{eventType}/subscriptions/{subscriptionId}" -->
 ```go
 package main
 
@@ -583,7 +583,7 @@ func main() {
     )
 
     res, err := s.Notifications.UpdateEventSubscription(ctx, operations.UpdateEventSubscriptionRequest{
-        EventID: "invoice-ready",
+        EventType: "invoice-ready",
         SubscriptionID: "<id>",
     })
     if err != nil {
@@ -623,7 +623,7 @@ Delete subscription associated with event.
 
 ### Example Usage
 
-<!-- UsageSnippet language="go" operationID="delete-event-subscription" method="delete" path="/v1/notifications/configurations/{eventId}/subscriptions/{subscriptionId}" -->
+<!-- UsageSnippet language="go" operationID="delete-event-subscription" method="delete" path="/v1/notifications/configurations/{eventType}/subscriptions/{subscriptionId}" -->
 ```go
 package main
 
@@ -658,7 +658,7 @@ func main() {
 | Parameter                                                | Type                                                     | Required                                                 | Description                                              | Example                                                  |
 | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
 | `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |                                                          |
-| `eventID`                                                | `string`                                                 | :heavy_check_mark:                                       | Formatted string ID of the notification event.           | invoice-ready                                            |
+| `eventType`                                              | `string`                                                 | :heavy_check_mark:                                       | Formatted string ID of the notification event.           | invoice-ready                                            |
 | `subscriptionID`                                         | `string`                                                 | :heavy_check_mark:                                       | Subscription ID of the user configuration.               |                                                          |
 | `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |                                                          |
 

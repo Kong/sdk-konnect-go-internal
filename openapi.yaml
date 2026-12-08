@@ -5595,6 +5595,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
       tags:
         - Notifications
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/inbox/{notificationId}:
     get:
       summary: Get notification details
@@ -5613,6 +5615,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Notifications
+      servers:
+        - url: https://global.api.konghq.com/
     patch:
       summary: Update notification
       description: Update notification.
@@ -5634,6 +5638,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Notifications
+      servers:
+        - url: https://global.api.konghq.com/
     delete:
       summary: Delete notification
       description: Delete notification.
@@ -5651,6 +5657,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Notifications
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/inbox/bulk:
     post:
       summary: Mark a list of notifications to a status
@@ -5671,6 +5679,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Notifications
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/configurations:
     get:
       summary: List available user configurations
@@ -5692,13 +5702,15 @@ paths:
           $ref: '#/components/responses/Forbidden'
       tags:
         - Notifications
-  /v1/notifications/configurations/{eventId}/subscriptions:
+      servers:
+        - url: https://global.api.konghq.com/
+  /v1/notifications/configurations/{eventType}/subscriptions:
     get:
       summary: List event subscriptions
       description: List event subscriptions.
       operationId: list-event-subscriptions
       parameters:
-        - $ref: '#/components/parameters/eventId'
+        - $ref: '#/components/parameters/eventType'
       responses:
         '200':
           $ref: '#/components/responses/EventSubscriptionListResponse'
@@ -5712,6 +5724,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Notifications
+      servers:
+        - url: https://global.api.konghq.com/
     post:
       summary: Create a new subscription for an event
       description: >-
@@ -5721,7 +5735,7 @@ paths:
         notifications only.
       operationId: create-event-subscription
       parameters:
-        - $ref: '#/components/parameters/eventId'
+        - $ref: '#/components/parameters/eventType'
       requestBody:
         $ref: '#/components/requestBodies/EventSubscriptionRequest'
       responses:
@@ -5737,9 +5751,11 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Notifications
-  /v1/notifications/configurations/{eventId}/subscriptions/{subscriptionId}:
+      servers:
+        - url: https://global.api.konghq.com/
+  /v1/notifications/configurations/{eventType}/subscriptions/{subscriptionId}:
     parameters:
-      - $ref: '#/components/parameters/eventId'
+      - $ref: '#/components/parameters/eventType'
       - $ref: '#/components/parameters/subscriptionId'
     get:
       summary: Get subscription for an event
@@ -5758,6 +5774,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Notifications
+      servers:
+        - url: https://global.api.konghq.com/
     patch:
       summary: Update subscription for an event
       description: >-
@@ -5780,6 +5798,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Notifications
+      servers:
+        - url: https://global.api.konghq.com/
     delete:
       summary: Delete subscription associated with event
       description: Delete subscription associated with event.
@@ -5795,6 +5815,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Notifications
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/configurations/organization:
     get:
       summary: List available org events
@@ -5813,9 +5835,11 @@ paths:
           $ref: '#/components/responses/Forbidden'
       tags:
         - Org Configurations
-  /v1/notifications/configurations/organization/{eventId}/subscriptions:
+      servers:
+        - url: https://global.api.konghq.com/
+  /v1/notifications/configurations/organization/{eventType}/subscriptions:
     parameters:
-      - $ref: '#/components/parameters/eventId'
+      - $ref: '#/components/parameters/eventType'
     get:
       summary: List org subscriptions
       description: >-
@@ -5840,7 +5864,12 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Org Configurations
+      servers:
+        - url: https://global.api.konghq.com/
     post:
+      x-speakeasy-entity-operation:
+        terraform-resource: OrgNotificationSubscription#create
+        terraform-datasource: null
       summary: Create an org subscription
       description: >-
         Create a subscription for an org scoped event.
@@ -5865,11 +5894,16 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Org Configurations
-  /v1/notifications/configurations/organization/{eventId}/subscriptions/{subscriptionId}:
+      servers:
+        - url: https://global.api.konghq.com/
+  /v1/notifications/configurations/organization/{eventType}/subscriptions/{subscriptionId}:
     parameters:
-      - $ref: '#/components/parameters/eventId'
+      - $ref: '#/components/parameters/eventType'
       - $ref: '#/components/parameters/orgSubscriptionId'
     get:
+      x-speakeasy-entity-operation:
+        terraform-resource: OrgNotificationSubscription#read
+        terraform-datasource: null
       summary: Get an org subscription
       description: |-
         Fetch the details of a single org scoped subscription.
@@ -5886,7 +5920,12 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Org Configurations
+      servers:
+        - url: https://global.api.konghq.com/
     patch:
+      x-speakeasy-entity-operation:
+        terraform-resource: OrgNotificationSubscription#update
+        terraform-datasource: null
       summary: Update an org subscription
       description: |-
         Update the details of an org scoped subscription.
@@ -5907,7 +5946,12 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Org Configurations
+      servers:
+        - url: https://global.api.konghq.com/
     delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: OrgNotificationSubscription#delete
+        terraform-datasource: null
       summary: Delete an org subscription
       description: |-
         Delete an org scoped subscription.
@@ -5924,6 +5968,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Org Configurations
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/destinations:
     get:
       summary: List destinations
@@ -5947,7 +5993,12 @@ paths:
           $ref: '#/components/responses/Forbidden'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
     post:
+      x-speakeasy-entity-operation:
+        terraform-resource: OrgNotificationDestination#create
+        terraform-datasource: null
       summary: Create a destination
       description: >-
         Creates a destination for organization event notifications. You can
@@ -5971,10 +6022,15 @@ paths:
           $ref: '#/components/responses/Conflict'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/destinations/{destinationId}:
     parameters:
       - $ref: '#/components/parameters/destinationId'
     get:
+      x-speakeasy-entity-operation:
+        terraform-resource: OrgNotificationDestination#read
+        terraform-datasource: null
       summary: Get a destination
       description: >-
         Show a destination's details. Does not return sensitive keys such as
@@ -5991,7 +6047,12 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
     patch:
+      x-speakeasy-entity-operation:
+        terraform-resource: OrgNotificationDestination#update
+        terraform-datasource: null
       summary: Update a destination
       description: Update a destination's parameters
       operationId: update-destination
@@ -6012,7 +6073,12 @@ paths:
           $ref: '#/components/responses/Conflict'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
     delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: OrgNotificationDestination#delete
+        terraform-datasource: null
       summary: Delete a destination
       description: >-
         Deletes the destination and removes it from all subscriptions that use
@@ -6035,6 +6101,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/destinations/{destinationId}/test:
     post:
       summary: Test a destination
@@ -6061,6 +6129,8 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/destinations/{destinationId}/secret/rotate:
     post:
       summary: Rotate the destination signing secret
@@ -6084,6 +6154,8 @@ paths:
           $ref: '#/components/responses/Conflict'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/destinations/{destinationId}/deliveries/{deliveryId}:
     get:
       summary: Get a delivery and its attempts
@@ -6105,6 +6177,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/destinations/{destinationId}/deliveries/{deliveryId}/resend:
     post:
       summary: Resend a delivery
@@ -6135,6 +6209,8 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/destinations/{destinationId}/subscriptions:
     get:
       summary: List destination subscriptions
@@ -6157,6 +6233,8 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
   /v1/notifications/deliveries:
     get:
       summary: List delivery history
@@ -6179,6 +6257,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
       tags:
         - Destinations
+      servers:
+        - url: https://global.api.konghq.com/
   /v2/dcr-providers:
     post:
       x-speakeasy-entity-operation:
@@ -40151,14 +40231,16 @@ components:
       description: ID of the notification.
       schema:
         type: string
-    eventId:
-      name: eventId
+    eventType:
+      name: eventType
       in: path
       required: true
       description: Formatted string ID of the notification event.
       schema:
         type: string
         example: invoice-ready
+      x-speakeasy-param-computed: false
+      x-speakeasy-param-force-new: true
     subscriptionId:
       name: subscriptionId
       in: path
@@ -40210,6 +40292,7 @@ components:
       schema:
         type: string
         format: uuid
+      x-speakeasy-match: id
     deliveryId:
       name: deliveryId
       in: path
@@ -40226,6 +40309,7 @@ components:
       schema:
         type: string
         format: uuid
+      x-speakeasy-match: id
     DcrProviderId:
       name: dcrProviderId
       description: DCR provider identifier
@@ -56028,6 +56112,8 @@ components:
             instances.
           items:
             $ref: '#/components/schemas/ConfigurationDataPlaneGroup'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         kind:
           $ref: '#/components/schemas/ConfigurationKind'
         type:
@@ -56256,6 +56342,8 @@ components:
           $ref: '#/components/schemas/NetworkAvailabilityZones'
         cidr_block:
           $ref: '#/components/schemas/NetworkCIDRBlock'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/NetworkState'
         state_metadata:
@@ -56328,6 +56416,8 @@ components:
           $ref: '#/components/schemas/NetworkAvailabilityZones'
         cidr_block:
           $ref: '#/components/schemas/NetworkCIDRBlock'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/NetworkCreateState'
       required:
@@ -56345,6 +56435,8 @@ components:
       properties:
         name:
           $ref: '#/components/schemas/NetworkName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
     TransitGatewayState:
       title: Transit Gateway State
       type: string
@@ -56755,6 +56847,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -56858,6 +56952,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -56962,6 +57058,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -57023,6 +57121,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -57084,6 +57184,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -57250,6 +57352,8 @@ components:
       properties:
         name:
           $ref: '#/components/schemas/PrivateDnsName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
         private_dns_attachment_config:
           $ref: '#/components/schemas/AwsPrivateDnsResolverAttachmentConfig'
     PatchAzurePrivateDnsResolver:
@@ -57257,6 +57361,8 @@ components:
       properties:
         name:
           $ref: '#/components/schemas/PrivateDnsName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
         private_dns_attachment_config:
           $ref: '#/components/schemas/AzurePrivateDnsResolverAttachmentConfig'
     CreatePrivateDnsRequest:
@@ -57266,6 +57372,8 @@ components:
       properties:
         name:
           $ref: '#/components/schemas/PrivateDnsName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         private_dns_attachment_config:
           oneOf:
             - $ref: '#/components/schemas/AwsPrivateHostedZoneAttachmentConfig'
@@ -57287,6 +57395,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
         transit_gateway_attachment_config:
@@ -57359,6 +57469,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
         transit_gateway_attachment_config:
@@ -57431,6 +57543,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AwsResourceEndpointAttachmentConfigResponse'
         id:
@@ -57500,6 +57614,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AzureVNETPeeringAttachmentConfig'
         id:
@@ -57569,6 +57685,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AzureVHubPeeringAttachmentConfig'
         id:
@@ -57639,6 +57757,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/GCPVPCPeeringAttachmentConfig'
         id:
@@ -57716,6 +57836,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
         transit_gateway_attachment_config:
@@ -57733,6 +57855,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
         transit_gateway_attachment_config:
@@ -57750,6 +57874,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AwsResourceEndpointAttachmentConfig'
       required:
@@ -57764,6 +57890,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AzureVNETPeeringAttachmentConfig'
       required:
@@ -57778,6 +57906,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AzureVHubPeeringAttachmentConfig'
       required:
@@ -57792,6 +57922,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/GCPVPCPeeringAttachmentConfig'
       required:
@@ -57814,6 +57946,8 @@ components:
       x-speakeasy-name-override: AWSResourceEndpointGateway
       description: Request schema for updating AWS Resource Endpoint.
       properties:
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
         transit_gateway_attachment_config:
           type: object
           additionalProperties: false
@@ -57835,8 +57969,19 @@ components:
       properties:
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
       required:
         - cidr_blocks
+    PatchTransitGatewayMetadata:
+      description: Request schema for updating Transit Gateway metadata.
+      type: object
+      additionalProperties: false
+      properties:
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
+      required:
+        - managed_by
     PatchTransitGatewayRequest:
       title: PatchTransitGatewayRequest
       description: Request schema for updating a transit gateway.
@@ -57844,6 +57989,7 @@ components:
       oneOf:
         - $ref: '#/components/schemas/PatchAwsResourceEndpointGateway'
         - $ref: '#/components/schemas/PatchAwsTransitGateway'
+        - $ref: '#/components/schemas/PatchTransitGatewayMetadata'
     CreateProviderAccountRequest:
       title: CreateProviderAccountRequest
       description: >-
@@ -57905,6 +58051,8 @@ components:
           $ref: '#/components/schemas/ControlPlaneGeo'
         domain:
           $ref: '#/components/schemas/CustomDomainName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         certificate_id:
           type: string
           format: uuid
@@ -58049,6 +58197,8 @@ components:
           $ref: '#/components/schemas/ConfigurationType'
         api_access:
           $ref: '#/components/schemas/ApiAccess'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
       required:
         - control_plane_id
         - control_plane_geo
@@ -58065,6 +58215,8 @@ components:
           $ref: '#/components/schemas/ControlPlaneGeo'
         domain:
           $ref: '#/components/schemas/CustomDomainName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         kind:
           $ref: '#/components/schemas/CustomDomainKind'
         type:
@@ -58708,6 +58860,8 @@ components:
           $ref: '#/components/schemas/IDFieldFilter'
         control_plane_geo:
           $ref: '#/components/schemas/ControlPlaneGeoFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     CustomDomainsFilterParameters:
       title: CustomDomainsFilterParameters
       type: object
@@ -58721,6 +58875,8 @@ components:
           $ref: '#/components/schemas/CloudGatewaysStringFieldFilterOverride'
         state:
           $ref: '#/components/schemas/CustomDomainStateFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     TransitGatewaysFilterParameters:
       title: TransitGatewaysFilterParameters
       type: object
@@ -58730,6 +58886,8 @@ components:
           $ref: '#/components/schemas/CloudGatewaysStringFieldFilterOverride'
         state:
           $ref: '#/components/schemas/TransitGatewayStateFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     PrivateDnsFilterParameters:
       title: PrivateDnsFilterParameters
       type: object
@@ -58739,6 +58897,8 @@ components:
           $ref: '#/components/schemas/CloudGatewaysStringFieldFilterOverride'
         state:
           $ref: '#/components/schemas/PrivateDnsStateFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     NetworksFilterParameters:
       title: NetworksFilterParameters
       type: object
@@ -58748,6 +58908,8 @@ components:
           $ref: '#/components/schemas/CloudGatewaysStringFieldFilterOverride'
         state:
           $ref: '#/components/schemas/NetworkStateFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     ProviderAccountsFilterParameters:
       title: ProviderAccountsFilterParameters
       type: object
@@ -59458,6 +59620,7 @@ components:
         signing_secret:
           type: string
           description: Secret used to verify that an HTTP notification was sent by Kong.
+          x-sensitive: true
       description: >-
         An HTTP destination with its new plaintext signing secret. The signing
         secret is returned only when a destination is created.
@@ -59471,6 +59634,7 @@ components:
         signing_secret:
           type: string
           description: Secret used to verify that an HTTP notification was sent by Kong.
+          x-sensitive: true
     DeliveryStatus:
       type: string
       description: >-
@@ -59981,6 +60145,7 @@ components:
         event_type:
           type: string
           description: Event type sent by this subscription.
+          x-speakeasy-param-computed: false
         destination_ids:
           type: array
           minItems: 1
@@ -169438,7 +169603,7 @@ x-input-schemas:
     version: 2.2.0
     path: src/konnect/definitions/application-auth-strategies/v2/openapi.yaml
   - title: Konnect Cloud Gateways
-    version: 2.6.0
+    version: 2.7.0
     path: src/konnect/definitions/cloud-gateways/v2/openapi.yaml
   - title: Konnect Control Planes Configuration
     version: 3.16.0
@@ -169468,7 +169633,7 @@ x-input-schemas:
     version: 1.7.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
-    version: 1.2.1
+    version: 1.2.2
     path: src/konnect/definitions/notification-hub/v1/openapi.yaml
   - title: Portal Management V3
     version: 3.22.3

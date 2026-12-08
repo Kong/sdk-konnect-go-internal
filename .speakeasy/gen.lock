@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 58e0677ea54f6882eb262b22806be030
+  docChecksum: a5ee6516a1451d2fdb9abbb21328a971
   docVersion: 3.22.3
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.13.0
-  configChecksum: 0e2e460fde3cef3d4a5374b1361af8ed
+  releaseVersion: 0.14.0
+  configChecksum: 8c0c79f5e6508de445830e4c51df5057
 persistentEdits:
   generation_id: 13c2163a-60e6-4c35-b896-a9ea41a6dd75
   pristine_commit_hash: 14753c7fba454bec4419143dc7ad13be13ff031f
@@ -5485,6 +5485,7 @@ trackedFiles:
   docs/models/components/patchteamgroupmappingsdata.md:
     id: 7baf3d7fd0c3
     pristine_git_object: 0a0784378f60fc49ab1bc2ca7fd7304e89a2962e
+  docs/models/components/patchtransitgatewaymetadata.md: {}
   docs/models/components/patchtransitgatewayrequest.md:
     id: 1443a7610e40
     pristine_git_object: 28d24de4e1237ef688e790f956fb87804fb26f7b
@@ -15692,6 +15693,7 @@ trackedFiles:
   models/components/patchteamgroupmappings.go:
     id: 835b19ae66ad
     pristine_git_object: 1918adc4aa2c35ded9181b4862b32d34c045e13a
+  models/components/patchtransitgatewaymetadata.go: {}
   models/components/patchtransitgatewayrequest.go:
     id: 7710ec1d642a
     pristine_git_object: bc1cfd7076b4e86152752b5f7b69f4b3c58bbfde
@@ -20006,6 +20008,7 @@ examples:
       parameters:
         path:
           eventId: "invoice-ready"
+          eventType: "invoice-ready"
       responses:
         "200":
           application/json: {"data": [], "meta": {"next": "/usr/src", "previous": "/usr/ports", "size": 10}}
@@ -20022,6 +20025,7 @@ examples:
       parameters:
         path:
           eventId: "invoice-ready"
+          eventType: "invoice-ready"
       responses:
         "201":
           application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "entity_type": "billing-invoice", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "regions": ["AU"], "entities": ["<value 1>", "<value 2>"], "channels": [], "enabled": false, "name": "<value>"}
@@ -20039,6 +20043,7 @@ examples:
         path:
           eventId: "invoice-ready"
           subscriptionId: "<id>"
+          eventType: "invoice-ready"
       responses:
         "200":
           application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "entity_type": "dataplane", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "regions": [], "entities": ["<value 1>", "<value 2>", "<value 3>"], "channels": [{"type": "IN_APP", "enabled": false}], "enabled": false, "name": "<value>"}
@@ -20056,6 +20061,7 @@ examples:
         path:
           eventId: "invoice-ready"
           subscriptionId: "<id>"
+          eventType: "invoice-ready"
       responses:
         "200":
           application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "entity_type": "dataplane", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "regions": [], "entities": [], "channels": [], "enabled": true, "name": "<value>"}
@@ -20073,6 +20079,7 @@ examples:
         path:
           eventId: "invoice-ready"
           subscriptionId: "<id>"
+          eventType: "invoice-ready"
       responses:
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
@@ -20265,10 +20272,10 @@ examples:
   create-configuration:
     speakeasy-default-create-configuration:
       requestBody:
-        application/json: {"control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "sg", "version": "3.2", "dataplane_groups": [{"provider": "aws", "region": "us-east-2", "cloud_gateway_network_id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "autoscale": {"kind": "autopilot", "base_rps": 1}, "environment": [{"name": "KONG_LOG_LEVEL", "value": "info"}]}], "kind": "dedicated.v0", "type": "api", "api_access": "private+public"}
+        application/json: {"control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "sg", "version": "3.2", "dataplane_groups": [{"provider": "aws", "region": "us-east-2", "cloud_gateway_network_id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "autoscale": {"kind": "autopilot", "base_rps": 1}, "environment": [{"name": "KONG_LOG_LEVEL", "value": "info"}]}], "kind": "dedicated.v0", "type": "api", "api_access": "private+public", "managed_by": {"owner": "terraform"}}
       responses:
         "200":
-          application/json: {"id": "edaf40f9-9fb0-4ffe-bb74-4e763a6bd471", "version": "3.2", "api_access": "private+public", "dataplane_group_config": [{"provider": "aws", "region": "us-east-2", "cloud_gateway_network_id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "autoscale": {"kind": "autopilot", "base_rps": 1}, "environment": [{"name": "KONG_LOG_LEVEL", "value": "info"}]}], "dataplane_groups": [], "kind": "dedicated.v0", "type": "api", "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "sg"}
+          application/json: {"id": "edaf40f9-9fb0-4ffe-bb74-4e763a6bd471", "version": "3.2", "api_access": "private+public", "dataplane_group_config": [{"provider": "aws", "region": "us-east-2", "cloud_gateway_network_id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "autoscale": {"kind": "autopilot", "base_rps": 1}, "environment": [{"name": "KONG_LOG_LEVEL", "value": "info"}]}], "dataplane_groups": [], "managed_by": {"owner": "terraform"}, "kind": "dedicated.v0", "type": "api", "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "sg"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "dependent_fields", "reason": "is a required field", "dependents": ["<value 1>", "<value 2>", "<value 3>"], "source": "body"}]}
         "401":
@@ -20286,7 +20293,7 @@ examples:
           configurationId: "edaf40f9-9fb0-4ffe-bb74-4e763a6bd471"
       responses:
         "200":
-          application/json: {"id": "edaf40f9-9fb0-4ffe-bb74-4e763a6bd471", "version": "3.2", "api_access": "private+public", "dataplane_group_config": [], "dataplane_groups": [{"id": "cbb8872a-1f83-4806-bf69-fdf0b4783c7e", "provider": "aws", "region": "us-east-2", "autoscale": {"kind": "autopilot", "base_rps": 1}, "environment": [{"name": "KONG_LOG_LEVEL", "value": "info"}], "cloud_gateway_network_id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "state": "terminated", "state_metadata": {"reported_status": "ERROR", "reason": "Dataplane group could not be deployed due to insufficient cloud provider compute instances.\n"}, "private_ip_addresses": ["192.168.248.132", "192.168.66.81", "192.168.137.135"], "egress_ip_addresses": ["71.78.149.75", "91.149.112.244", "51.235.15.121"], "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}], "kind": "dedicated.v0", "type": "api", "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "sg"}
+          application/json: {"id": "edaf40f9-9fb0-4ffe-bb74-4e763a6bd471", "version": "3.2", "api_access": "private+public", "dataplane_group_config": [], "dataplane_groups": [{"id": "cbb8872a-1f83-4806-bf69-fdf0b4783c7e", "provider": "aws", "region": "us-east-2", "autoscale": {"kind": "autopilot", "base_rps": 1}, "environment": [{"name": "KONG_LOG_LEVEL", "value": "info"}], "cloud_gateway_network_id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "state": "terminated", "state_metadata": {"reported_status": "ERROR", "reason": "Dataplane group could not be deployed due to insufficient cloud provider compute instances.\n"}, "private_ip_addresses": ["192.168.248.132", "192.168.66.81", "192.168.137.135"], "egress_ip_addresses": ["71.78.149.75", "91.149.112.244", "51.235.15.121"], "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}], "managed_by": {"owner": "terraform"}, "kind": "dedicated.v0", "type": "api", "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "sg"}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -20313,10 +20320,10 @@ examples:
   create-custom-domains:
     speakeasy-default-create-custom-domains:
       requestBody:
-        application/json: {"control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "us", "domain": "example.com", "kind": "dedicated.v0", "type": "api"}
+        application/json: {"control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "us", "domain": "example.com", "managed_by": {"owner": "terraform"}, "kind": "dedicated.v0", "type": "api"}
       responses:
         "201":
-          application/json: {"id": "39ed3790-085d-4605-9627-f96d86aaf425", "control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "sg", "domain": "example.com", "certificate_id": "3b7cbeee-fbec-440e-a5ef-89e7dec3b9d0", "sni_id": "a8f11ea8-af09-4422-9735-5d4f8910aba1", "state": "ready", "state_metadata": {"reported_status": "INVALID", "reason": "CNAME points to '_acme-challenge.<prefix>.gateways.konghq.tech.' instead of '_acme-challenge.<prefix>.acme.gateways.konghq.tech.'\n"}, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "kind": "dedicated.v0", "type": "api"}
+          application/json: {"id": "39ed3790-085d-4605-9627-f96d86aaf425", "control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "sg", "domain": "example.com", "managed_by": {"owner": "terraform"}, "certificate_id": "3b7cbeee-fbec-440e-a5ef-89e7dec3b9d0", "sni_id": "a8f11ea8-af09-4422-9735-5d4f8910aba1", "state": "ready", "state_metadata": {"reported_status": "INVALID", "reason": "CNAME points to '_acme-challenge.<prefix>.gateways.konghq.tech.' instead of '_acme-challenge.<prefix>.acme.gateways.konghq.tech.'\n"}, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "kind": "dedicated.v0", "type": "api"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -20334,7 +20341,7 @@ examples:
           customDomainId: "39ed3790-085d-4605-9627-f96d86aaf425"
       responses:
         "200":
-          application/json: {"id": "39ed3790-085d-4605-9627-f96d86aaf425", "control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "in", "domain": "example.com", "certificate_id": "3b7cbeee-fbec-440e-a5ef-89e7dec3b9d0", "sni_id": "a8f11ea8-af09-4422-9735-5d4f8910aba1", "state": "initializing", "state_metadata": {"reported_status": "INVALID", "reason": "CNAME points to '_acme-challenge.<prefix>.gateways.konghq.tech.' instead of '_acme-challenge.<prefix>.acme.gateways.konghq.tech.'\n"}, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "kind": "dedicated.v0", "type": "api"}
+          application/json: {"id": "39ed3790-085d-4605-9627-f96d86aaf425", "control_plane_id": "0949471e-b759-45ba-87ab-ee63fb781388", "control_plane_geo": "in", "domain": "example.com", "managed_by": {"owner": "terraform"}, "certificate_id": "3b7cbeee-fbec-440e-a5ef-89e7dec3b9d0", "sni_id": "a8f11ea8-af09-4422-9735-5d4f8910aba1", "state": "initializing", "state_metadata": {"reported_status": "INVALID", "reason": "CNAME points to '_acme-challenge.<prefix>.gateways.konghq.tech.' instead of '_acme-challenge.<prefix>.acme.gateways.konghq.tech.'\n"}, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "kind": "dedicated.v0", "type": "api"}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -20417,10 +20424,10 @@ examples:
   create-network:
     speakeasy-default-create-network:
       requestBody:
-        application/json: {"name": "us-east-2 network", "cloud_gateway_provider_account_id": "929b2449-c69f-44c4-b6ad-9ecec6f811ae", "region": "us-east-2", "availability_zones": ["use2-az1", "use2-az2", "use2-az3"], "cidr_block": "10.0.0.0/8", "state": "initializing"}
+        application/json: {"name": "us-east-2 network", "cloud_gateway_provider_account_id": "929b2449-c69f-44c4-b6ad-9ecec6f811ae", "region": "us-east-2", "availability_zones": ["use2-az1", "use2-az2", "use2-az3"], "cidr_block": "10.0.0.0/8", "managed_by": {"owner": "terraform"}, "state": "initializing"}
       responses:
         "201":
-          application/json: {"id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "name": "us-east-2 network", "default": false, "cloud_gateway_provider_account_id": "929b2449-c69f-44c4-b6ad-9ecec6f811ae", "region": "us-east-2", "availability_zones": ["use2-az1", "use2-az2", "use2-az3"], "cidr_block": "10.0.0.0/8", "state": "offline", "state_metadata": {"reported_status": "INVALID", "reason": "Network could not be deployed due to insufficient cloud provider compute instances.\n"}, "provider_metadata": {}, "transit_gateway_count": 0, "configuration_reference_count": 0, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "name": "us-east-2 network", "default": false, "cloud_gateway_provider_account_id": "929b2449-c69f-44c4-b6ad-9ecec6f811ae", "region": "us-east-2", "availability_zones": ["use2-az1", "use2-az2", "use2-az3"], "cidr_block": "10.0.0.0/8", "managed_by": {"owner": "terraform"}, "state": "offline", "state_metadata": {"reported_status": "INVALID", "reason": "Network could not be deployed due to insufficient cloud provider compute instances.\n"}, "provider_metadata": {}, "transit_gateway_count": 0, "configuration_reference_count": 0, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -20436,7 +20443,7 @@ examples:
           networkId: "36ae63d3-efd1-4bec-b246-62aa5d3f5695"
       responses:
         "200":
-          application/json: {"id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "name": "us-east-2 network", "default": false, "cloud_gateway_provider_account_id": "929b2449-c69f-44c4-b6ad-9ecec6f811ae", "region": "us-east-2", "availability_zones": ["use2-az1", "use2-az2", "use2-az3"], "cidr_block": "10.0.0.0/8", "state": "terminating", "state_metadata": {"reported_status": "INVALID", "reason": "Network could not be deployed due to insufficient cloud provider compute instances.\n"}, "provider_metadata": {}, "transit_gateway_count": 0, "configuration_reference_count": 0, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "name": "us-east-2 network", "default": false, "cloud_gateway_provider_account_id": "929b2449-c69f-44c4-b6ad-9ecec6f811ae", "region": "us-east-2", "availability_zones": ["use2-az1", "use2-az2", "use2-az3"], "cidr_block": "10.0.0.0/8", "managed_by": {"owner": "terraform"}, "state": "terminating", "state_metadata": {"reported_status": "INVALID", "reason": "Network could not be deployed due to insufficient cloud provider compute instances.\n"}, "provider_metadata": {}, "transit_gateway_count": 0, "configuration_reference_count": 0, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -20449,10 +20456,10 @@ examples:
         path:
           networkId: "36ae63d3-efd1-4bec-b246-62aa5d3f5695"
       requestBody:
-        application/json: {"name": "us-east-2 network"}
+        application/json: {"name": "us-east-2 network", "managed_by": {"owner": "terraform"}}
       responses:
         "200":
-          application/json: {"id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "name": "us-east-2 network", "default": false, "cloud_gateway_provider_account_id": "929b2449-c69f-44c4-b6ad-9ecec6f811ae", "region": "us-east-2", "availability_zones": ["use2-az1", "use2-az2", "use2-az3"], "cidr_block": "10.0.0.0/8", "state": "terminating", "state_metadata": {"reported_status": "INVALID", "reason": "Network could not be deployed due to insufficient cloud provider compute instances.\n"}, "provider_metadata": {}, "transit_gateway_count": 0, "configuration_reference_count": 0, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"id": "36ae63d3-efd1-4bec-b246-62aa5d3f5695", "name": "us-east-2 network", "default": false, "cloud_gateway_provider_account_id": "929b2449-c69f-44c4-b6ad-9ecec6f811ae", "region": "us-east-2", "availability_zones": ["use2-az1", "use2-az2", "use2-az3"], "cidr_block": "10.0.0.0/8", "managed_by": {"owner": "terraform"}, "state": "terminating", "state_metadata": {"reported_status": "INVALID", "reason": "Network could not be deployed due to insufficient cloud provider compute instances.\n"}, "provider_metadata": {}, "transit_gateway_count": 0, "configuration_reference_count": 0, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": [{"field": "name", "rule": "max_items", "maximum": 8, "source": "body", "reason": "must not have more than 8 characters"}]}
         "401":
@@ -20521,7 +20528,7 @@ examples:
         path:
           networkId: "36ae63d3-efd1-4bec-b246-62aa5d3f5695"
       requestBody:
-        application/json: {"name": "us-east-2 private dns", "private_dns_attachment_config": {"kind": "azure-private-hosted-zone-attachment", "domain_name": "example.private.azure.com", "peer_tenant_id": "87654321-4321-4321-4321-210987654321", "peer_subscription_id": "12345678-1234-1234-1234-123456789012", "peer_resource_group_id": "customer-dns-rg", "peer_vnet_link_name": "kong-vnet-link"}}
+        application/json: {"name": "us-east-2 private dns", "managed_by": {"owner": "terraform"}, "private_dns_attachment_config": {"kind": "azure-private-hosted-zone-attachment", "domain_name": "example.private.azure.com", "peer_tenant_id": "87654321-4321-4321-4321-210987654321", "peer_subscription_id": "12345678-1234-1234-1234-123456789012", "peer_resource_group_id": "customer-dns-rg", "peer_vnet_link_name": "kong-vnet-link"}}
       responses:
         "201":
           application/json: {"id": "1850820b-c69f-4a2a-b9be-bbcdbc5cd618", "state": "error", "state_metadata": {"reported_status": "ERROR", "reason": "Failed to create Private Dns due to invalid Cloud Provider configuration.\n"}, "entity_version": 1, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "name": "us-east-2 private dns", "private_dns_attachment_config": {"kind": "aws-private-hosted-zone-attachment", "hosted_zone_id": "<id>"}}
@@ -40024,6 +40031,7 @@ examples:
       parameters:
         path:
           eventId: "invoice-ready"
+          eventType: "invoice-ready"
         query:
           page[before]: "ewogICJpZCI6ICJoZWxsbyB3b3JsZCIKfQ"
           page[after]: "ewogICJpZCI6ICJoZWxsbyB3b3JsZCIKfQ"
@@ -40043,6 +40051,7 @@ examples:
       parameters:
         path:
           eventId: "invoice-ready"
+          eventType: "invoice-ready"
       requestBody:
         application/json: {"destination_ids": [], "regions": ["IN"], "entities": ["<value 1>", "<value 2>"], "enabled": false, "name": "<value>"}
       responses:
@@ -40062,6 +40071,7 @@ examples:
         path:
           eventId: "invoice-ready"
           subscriptionId: "2efea526-5094-430a-8577-7c0653ac52d0"
+          eventType: "invoice-ready"
       responses:
         "200":
           application/json: {"id": "66bfb2a0-4667-4cb0-97e0-6830475d3a01", "name": "<value>", "event_type": "<value>", "destination_ids": [], "regions": [], "entities": ["<value 1>", "<value 2>", "<value 3>"], "enabled": true, "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
@@ -40077,6 +40087,7 @@ examples:
         path:
           eventId: "invoice-ready"
           subscriptionId: "fa4719bc-b16a-4b07-a385-6f5fba92fbbf"
+          eventType: "invoice-ready"
       requestBody:
         application/json: {}
       responses:
@@ -40096,6 +40107,7 @@ examples:
         path:
           eventId: "invoice-ready"
           subscriptionId: "8e7f1c6a-cbea-4be6-a2a4-40f3e593e6d6"
+          eventType: "invoice-ready"
       responses:
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
