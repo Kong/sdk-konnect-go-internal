@@ -1,0 +1,115 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": [
+    "custom.regex",
+    "gomod",
+    "github-actions"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "schedule": "before 5am every weekday",
+  "packageRules": [
+    {
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchPackageNames": [
+        "*"
+      ],
+      "enabled": false
+    },
+    {
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchPackageNames": [
+        "github.com/stretchr/testify"
+      ],
+      "enabled": true
+    },
+    {
+      "description": "Add 'patch' label to a renovate PR if it is a minor or patch upgrade",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchPackageNames": [
+        "speakeasy-api/speakeasy"
+      ],
+      "addLabels": [
+        "patch"
+      ]
+    },
+    {
+      "description": "Group actions/* updates daily, as dependabot.yml did",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "actions/*"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "actions"
+    },
+    {
+      "description": "Group github/codeql-action/* updates daily, as dependabot.yml did",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "github/codeql-action/*"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "codeql"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Match dependencies in Makefile that are properly annotated with `# renovate: datasource={} depName={}.`",
+      "customType": "regex",
+      "fileMatch": [
+        "^Makefile$"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?)\\n\\S+ = (?<currentValue>[0-9.]+)\\n"
+      ]
+    },
+    {
+      "description": "Match dependencies in .tools_versions.yaml that are properly annotated with `# renovate: datasource={} depName={}.`",
+      "customType": "regex",
+      "fileMatch": [
+        "\\.tools_versions\\.yaml$"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?)( registryUrl=(?<registryUrl>.*?))?\\n.+\"(?<currentValue>.*?)\""
+      ]
+    },
+    {
+      "description": "Match dependencies in .mise/config.toml that are properly annotated with `# renovate: datasource={} depName={}.`",
+      "customType": "regex",
+      "fileMatch": [
+        "\\.mise/config\\.toml$"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?)\\n.+\"(?<currentValue>.*?)\""
+      ]
+    }
+  ]
+}
