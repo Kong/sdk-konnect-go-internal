@@ -1971,6 +1971,8 @@ paths:
             properties:
               type:
                 $ref: '#/components/schemas/StringFieldEqualsFilter'
+              managed_by:
+                $ref: '#/components/schemas/ManagedByFieldFilter'
           in: query
           name: filter
           description: Filter identity providers returned in the response.
@@ -3094,6 +3096,8 @@ paths:
                 $ref: '#/components/schemas/LegacyStringFieldFilter'
               konnect_managed:
                 $ref: '#/components/schemas/BooleanFieldFilter'
+              managed_by:
+                $ref: '#/components/schemas/ManagedByFieldFilter'
           in: query
           name: filter
           description: Filter system accounts returned in the response.
@@ -54290,6 +54294,8 @@ components:
           oneOf:
             - $ref: '#/components/schemas/OIDCIdentityProviderConfig'
             - $ref: '#/components/schemas/SAMLIdentityProviderConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
     UpdateIdentityProvider:
       x-speakeasy-entity: IdentityProvider
       title: Update Identity Provider
@@ -54307,6 +54313,8 @@ components:
           oneOf:
             - $ref: '#/components/schemas/OIDCIdentityProviderConfig'
             - $ref: '#/components/schemas/SAMLIdentityProviderConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
     IdentityProvider:
       x-speakeasy-entity: IdentityProvider
       title: Identity Provider
@@ -54332,6 +54340,8 @@ components:
           $ref: '#/components/schemas/CreatedAt'
         updated_at:
           $ref: '#/components/schemas/UpdatedAt'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
     OIDCIdentityProviderConfig:
       title: OIDC Identity Provider Config
       type: object
@@ -54891,6 +54901,8 @@ components:
         created_at: '2022-08-24T14:15:22Z'
         updated_at: '2022-10-05T10:33:49Z'
         konnect_managed: false
+        managed_by:
+          tool: terraform
       description: Schema of the system account.
       properties:
         id:
@@ -54917,6 +54929,8 @@ components:
         konnect_managed:
           type: boolean
           description: The system account is managed by Konnect (true/false).
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
     SystemAccountAccessToken:
       x-speakeasy-entity: SystemAccountAccessToken
       title: System Account Access Token
@@ -55091,6 +55105,21 @@ components:
       oneOf:
         - $ref: '#/components/schemas/LegacyStringFieldFilter'
         - $ref: '#/components/schemas/StringFieldExistsFilter'
+    ManagedByFieldFilter:
+      title: ManagedByFieldFilter
+      description: >
+        Filters on the resource's `managed_by` field using dot-notation, for
+        example
+
+        `filter[managed_by.tool]=terraform`.
+
+        Supported operators are `eq`, `contains`, and `exists`. Well-known keys
+        are `tool`,
+
+        `service`, `version`, `repository`, and `namespace`.
+      type: object
+      additionalProperties:
+        $ref: '#/components/schemas/LegacyStringFieldFilterWithExists'
     UUID:
       type: string
       format: uuid
@@ -166831,6 +166860,8 @@ components:
               konnect_managed:
                 type: boolean
                 description: The system account is managed by Konnect (true/false).
+              managed_by:
+                $ref: '#/components/schemas/ManagedBy'
       description: The request schema to create a system account.
     UpdateSystemAccount:
       content:
@@ -166845,6 +166876,8 @@ components:
               description:
                 type: string
                 description: Description of the system account.
+              managed_by:
+                $ref: '#/components/schemas/ManagedByUpdate'
       description: The request schema for the update system account request.
     UpdateSystemAccountAccessToken:
       content:
@@ -169417,7 +169450,7 @@ x-input-schemas:
     version: 1.4.0
     path: src/konnect/definitions/houdini-event-gateways/v1/openapi.yaml
   - title: Konnect Identity
-    version: 3.12.0
+    version: 3.12.1
     path: src/konnect/definitions/identity/v3/openapi.yaml
   - title: Konnect Kong Identity admin api
     version: 1.40.0
