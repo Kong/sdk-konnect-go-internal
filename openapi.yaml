@@ -56028,6 +56028,8 @@ components:
             instances.
           items:
             $ref: '#/components/schemas/ConfigurationDataPlaneGroup'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         kind:
           $ref: '#/components/schemas/ConfigurationKind'
         type:
@@ -56256,6 +56258,8 @@ components:
           $ref: '#/components/schemas/NetworkAvailabilityZones'
         cidr_block:
           $ref: '#/components/schemas/NetworkCIDRBlock'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/NetworkState'
         state_metadata:
@@ -56328,6 +56332,8 @@ components:
           $ref: '#/components/schemas/NetworkAvailabilityZones'
         cidr_block:
           $ref: '#/components/schemas/NetworkCIDRBlock'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/NetworkCreateState'
       required:
@@ -56345,6 +56351,8 @@ components:
       properties:
         name:
           $ref: '#/components/schemas/NetworkName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
     TransitGatewayState:
       title: Transit Gateway State
       type: string
@@ -56755,6 +56763,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -56858,6 +56868,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -56962,6 +56974,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -57023,6 +57037,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -57084,6 +57100,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/PrivateDnsId'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         state:
           $ref: '#/components/schemas/PrivateDnsState'
         state_metadata:
@@ -57250,6 +57268,8 @@ components:
       properties:
         name:
           $ref: '#/components/schemas/PrivateDnsName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
         private_dns_attachment_config:
           $ref: '#/components/schemas/AwsPrivateDnsResolverAttachmentConfig'
     PatchAzurePrivateDnsResolver:
@@ -57257,6 +57277,8 @@ components:
       properties:
         name:
           $ref: '#/components/schemas/PrivateDnsName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
         private_dns_attachment_config:
           $ref: '#/components/schemas/AzurePrivateDnsResolverAttachmentConfig'
     CreatePrivateDnsRequest:
@@ -57266,6 +57288,8 @@ components:
       properties:
         name:
           $ref: '#/components/schemas/PrivateDnsName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         private_dns_attachment_config:
           oneOf:
             - $ref: '#/components/schemas/AwsPrivateHostedZoneAttachmentConfig'
@@ -57287,6 +57311,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
         transit_gateway_attachment_config:
@@ -57359,6 +57385,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
         transit_gateway_attachment_config:
@@ -57431,6 +57459,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AwsResourceEndpointAttachmentConfigResponse'
         id:
@@ -57500,6 +57530,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AzureVNETPeeringAttachmentConfig'
         id:
@@ -57569,6 +57601,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AzureVHubPeeringAttachmentConfig'
         id:
@@ -57639,6 +57673,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/GCPVPCPeeringAttachmentConfig'
         id:
@@ -57716,6 +57752,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
         transit_gateway_attachment_config:
@@ -57733,6 +57771,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
         transit_gateway_attachment_config:
@@ -57750,6 +57790,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AwsResourceEndpointAttachmentConfig'
       required:
@@ -57764,6 +57806,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AzureVNETPeeringAttachmentConfig'
       required:
@@ -57778,6 +57822,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/AzureVHubPeeringAttachmentConfig'
       required:
@@ -57792,6 +57838,8 @@ components:
           $ref: '#/components/schemas/TransitGatewayName'
         dns_config:
           $ref: '#/components/schemas/TransitGatewayDnsConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         transit_gateway_attachment_config:
           $ref: '#/components/schemas/GCPVPCPeeringAttachmentConfig'
       required:
@@ -57814,6 +57862,8 @@ components:
       x-speakeasy-name-override: AWSResourceEndpointGateway
       description: Request schema for updating AWS Resource Endpoint.
       properties:
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
         transit_gateway_attachment_config:
           type: object
           additionalProperties: false
@@ -57835,8 +57885,19 @@ components:
       properties:
         cidr_blocks:
           $ref: '#/components/schemas/TransitGatewayCIDRBlocks'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
       required:
         - cidr_blocks
+    PatchTransitGatewayMetadata:
+      description: Request schema for updating Transit Gateway metadata.
+      type: object
+      additionalProperties: false
+      properties:
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
+      required:
+        - managed_by
     PatchTransitGatewayRequest:
       title: PatchTransitGatewayRequest
       description: Request schema for updating a transit gateway.
@@ -57844,6 +57905,7 @@ components:
       oneOf:
         - $ref: '#/components/schemas/PatchAwsResourceEndpointGateway'
         - $ref: '#/components/schemas/PatchAwsTransitGateway'
+        - $ref: '#/components/schemas/PatchTransitGatewayMetadata'
     CreateProviderAccountRequest:
       title: CreateProviderAccountRequest
       description: >-
@@ -57905,6 +57967,8 @@ components:
           $ref: '#/components/schemas/ControlPlaneGeo'
         domain:
           $ref: '#/components/schemas/CustomDomainName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         certificate_id:
           type: string
           format: uuid
@@ -58049,6 +58113,8 @@ components:
           $ref: '#/components/schemas/ConfigurationType'
         api_access:
           $ref: '#/components/schemas/ApiAccess'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
       required:
         - control_plane_id
         - control_plane_geo
@@ -58065,6 +58131,8 @@ components:
           $ref: '#/components/schemas/ControlPlaneGeo'
         domain:
           $ref: '#/components/schemas/CustomDomainName'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
         kind:
           $ref: '#/components/schemas/CustomDomainKind'
         type:
@@ -58708,6 +58776,8 @@ components:
           $ref: '#/components/schemas/IDFieldFilter'
         control_plane_geo:
           $ref: '#/components/schemas/ControlPlaneGeoFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     CustomDomainsFilterParameters:
       title: CustomDomainsFilterParameters
       type: object
@@ -58721,6 +58791,8 @@ components:
           $ref: '#/components/schemas/CloudGatewaysStringFieldFilterOverride'
         state:
           $ref: '#/components/schemas/CustomDomainStateFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     TransitGatewaysFilterParameters:
       title: TransitGatewaysFilterParameters
       type: object
@@ -58730,6 +58802,8 @@ components:
           $ref: '#/components/schemas/CloudGatewaysStringFieldFilterOverride'
         state:
           $ref: '#/components/schemas/TransitGatewayStateFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     PrivateDnsFilterParameters:
       title: PrivateDnsFilterParameters
       type: object
@@ -58739,6 +58813,8 @@ components:
           $ref: '#/components/schemas/CloudGatewaysStringFieldFilterOverride'
         state:
           $ref: '#/components/schemas/PrivateDnsStateFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     NetworksFilterParameters:
       title: NetworksFilterParameters
       type: object
@@ -58748,6 +58824,8 @@ components:
           $ref: '#/components/schemas/CloudGatewaysStringFieldFilterOverride'
         state:
           $ref: '#/components/schemas/NetworkStateFieldFilter'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByFieldFilter'
     ProviderAccountsFilterParameters:
       title: ProviderAccountsFilterParameters
       type: object
@@ -169438,7 +169516,7 @@ x-input-schemas:
     version: 2.2.0
     path: src/konnect/definitions/application-auth-strategies/v2/openapi.yaml
   - title: Konnect Cloud Gateways
-    version: 2.6.0
+    version: 2.7.0
     path: src/konnect/definitions/cloud-gateways/v2/openapi.yaml
   - title: Konnect Control Planes Configuration
     version: 3.16.0
