@@ -220,6 +220,9 @@ func main() {
             },
         },
         APIAccess: components.APIAccessPrivatePlusPublic.ToPointer(),
+        ManagedBy: map[string]string{
+            "owner": "terraform",
+        },
     })
     if err != nil {
         log.Fatal(err)
@@ -414,6 +417,9 @@ func main() {
             "use2-az3",
         },
         CidrBlock: "10.0.0.0/8",
+        ManagedBy: map[string]string{
+            "owner": "terraform",
+        },
     })
     if err != nil {
         log.Fatal(err)
@@ -531,6 +537,9 @@ func main() {
 
     res, err := s.CloudGateways.UpdateNetwork(ctx, "36ae63d3-efd1-4bec-b246-62aa5d3f5695", components.PatchNetworkRequest{
         Name: sdkkonnectgo.Pointer("us-east-2 network"),
+        ManagedBy: map[string]*string{
+            "owner": sdkkonnectgo.Pointer("terraform"),
+        },
     })
     if err != nil {
         log.Fatal(err)
@@ -1093,6 +1102,9 @@ func main() {
 
     res, err := s.CloudGateways.CreatePrivateDNS(ctx, "36ae63d3-efd1-4bec-b246-62aa5d3f5695", components.CreatePrivateDNSRequest{
         Name: sdkkonnectgo.Pointer("us-east-2 private dns"),
+        ManagedBy: map[string]string{
+            "owner": "terraform",
+        },
         PrivateDNSAttachmentConfig: sdkkonnectgo.Pointer(components.CreatePrivateDNSAttachmentConfigAzurePrivateHostedZoneAttachmentConfig(
             components.AzurePrivateHostedZoneAttachmentConfig{
                 Kind: components.AzurePrivateHostedZoneTypeAzurePrivateHostedZoneAttachment,
@@ -1791,6 +1803,9 @@ func main() {
         ControlPlaneID: "0949471e-b759-45ba-87ab-ee63fb781388",
         ControlPlaneGeo: components.ControlPlaneGeoUs,
         Domain: "example.com",
+        ManagedBy: map[string]string{
+            "owner": "terraform",
+        },
     })
     if err != nil {
         log.Fatal(err)
