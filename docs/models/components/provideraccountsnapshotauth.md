@@ -11,13 +11,25 @@ Secret values must be vault references.
 ### AiProviderAccountKeyAuth
 
 ```go
-providerAccountSnapshotAuth := components.CreateProviderAccountSnapshotAuthAiProviderAccountKeyAuth(components.AiProviderAccountKeyAuth{/* values here */})
+providerAccountSnapshotAuth := components.CreateProviderAccountSnapshotAuthKeyAuth(components.AiProviderAccountKeyAuth{/* values here */})
 ```
 
-### AiProviderAccountGenericAuth
+### AzureAccountConfigAuth
 
 ```go
-providerAccountSnapshotAuth := components.CreateProviderAccountSnapshotAuthAiProviderAccountGenericAuth(components.AiProviderAccountGenericAuth{/* values here */})
+providerAccountSnapshotAuth := components.CreateProviderAccountSnapshotAuthAzure(components.AzureAccountConfigAuth{/* values here */})
+```
+
+### AwsIamConfigAuth
+
+```go
+providerAccountSnapshotAuth := components.CreateProviderAccountSnapshotAuthAwsIam(components.AwsIamConfigAuth{/* values here */})
+```
+
+### GcpServiceAccountConfigAuth
+
+```go
+providerAccountSnapshotAuth := components.CreateProviderAccountSnapshotAuthGcpServiceAccount(components.GcpServiceAccountConfigAuth{/* values here */})
 ```
 
 ## Union Discrimination
@@ -26,9 +38,13 @@ Use the `Type` field to determine which variant is active, then access the corre
 
 ```go
 switch providerAccountSnapshotAuth.Type {
-	case components.ProviderAccountSnapshotAuthTypeAiProviderAccountKeyAuth:
+	case components.ProviderAccountSnapshotAuthTypeKeyAuth:
 		// providerAccountSnapshotAuth.AiProviderAccountKeyAuth is populated
-	case components.ProviderAccountSnapshotAuthTypeAiProviderAccountGenericAuth:
-		// providerAccountSnapshotAuth.AiProviderAccountGenericAuth is populated
+	case components.ProviderAccountSnapshotAuthTypeAzure:
+		// providerAccountSnapshotAuth.AzureAccountConfigAuth is populated
+	case components.ProviderAccountSnapshotAuthTypeAwsIam:
+		// providerAccountSnapshotAuth.AwsIamConfigAuth is populated
+	case components.ProviderAccountSnapshotAuthTypeGcpServiceAccount:
+		// providerAccountSnapshotAuth.GcpServiceAccountConfigAuth is populated
 }
 ```

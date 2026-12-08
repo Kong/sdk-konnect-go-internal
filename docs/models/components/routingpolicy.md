@@ -17,6 +17,12 @@ routingPolicy := components.CreateRoutingPolicyPriority(components.PriorityRouti
 routingPolicy := components.CreateRoutingPolicyRoundRobin(components.RoundRobinRoutingPolicy{/* values here */})
 ```
 
+### HighAvailabilityRoutingPolicy
+
+```go
+routingPolicy := components.CreateRoutingPolicyHighAvailability(components.HighAvailabilityRoutingPolicy{/* values here */})
+```
+
 ### LeastConnectionsRoutingPolicy
 
 ```go
@@ -51,6 +57,8 @@ switch routingPolicy.Type {
 		// routingPolicy.PriorityRoutingPolicy is populated
 	case components.RoutingPolicyTypeRoundRobin:
 		// routingPolicy.RoundRobinRoutingPolicy is populated
+	case components.RoutingPolicyTypeHighAvailability:
+		// routingPolicy.HighAvailabilityRoutingPolicy is populated
 	case components.RoutingPolicyTypeLeastConnections:
 		// routingPolicy.LeastConnectionsRoutingPolicy is populated
 	case components.RoutingPolicyTypeLowestLatency:

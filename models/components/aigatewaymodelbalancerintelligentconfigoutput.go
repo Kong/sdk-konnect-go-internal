@@ -83,7 +83,7 @@ type AIGatewayModelBalancerIntelligentConfigOutput struct {
 	// The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
 	FailTimeout *int64 `default:"10000" json:"fail_timeout"`
 	// Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream
-	FailoverCriteria []AIGatewayFailoverCriteria `json:"failover_criteria,omitempty"`
+	FailoverCriteria []AIGatewayModelFailoverCriteria `json:"failover_criteria,omitempty"`
 	// Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.
 	MaxFails    *int64 `default:"0" json:"max_fails"`
 	ReadTimeout *int64 `default:"60000" json:"read_timeout"`
@@ -138,7 +138,7 @@ func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetFailTimeout() *int64 
 	return a.FailTimeout
 }
 
-func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetFailoverCriteria() []AIGatewayFailoverCriteria {
+func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetFailoverCriteria() []AIGatewayModelFailoverCriteria {
 	if a == nil {
 		return nil
 	}
@@ -227,7 +227,7 @@ type AIGatewayModelBalancerIntelligentConfig struct {
 	// The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
 	FailTimeout *int64 `default:"10000" json:"fail_timeout"`
 	// Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream
-	FailoverCriteria []AIGatewayFailoverCriteria `json:"failover_criteria,omitempty"`
+	FailoverCriteria []AIGatewayModelFailoverCriteria `json:"failover_criteria,omitempty"`
 	// Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.
 	MaxFails    *int64 `default:"0" json:"max_fails"`
 	ReadTimeout *int64 `default:"60000" json:"read_timeout"`
@@ -282,7 +282,7 @@ func (a *AIGatewayModelBalancerIntelligentConfig) GetFailTimeout() *int64 {
 	return a.FailTimeout
 }
 
-func (a *AIGatewayModelBalancerIntelligentConfig) GetFailoverCriteria() []AIGatewayFailoverCriteria {
+func (a *AIGatewayModelBalancerIntelligentConfig) GetFailoverCriteria() []AIGatewayModelFailoverCriteria {
 	if a == nil {
 		return nil
 	}

@@ -1971,6 +1971,8 @@ paths:
             properties:
               type:
                 $ref: '#/components/schemas/StringFieldEqualsFilter'
+              managed_by:
+                $ref: '#/components/schemas/ManagedByFieldFilter'
           in: query
           name: filter
           description: Filter identity providers returned in the response.
@@ -3094,6 +3096,8 @@ paths:
                 $ref: '#/components/schemas/LegacyStringFieldFilter'
               konnect_managed:
                 $ref: '#/components/schemas/BooleanFieldFilter'
+              managed_by:
+                $ref: '#/components/schemas/ManagedByFieldFilter'
           in: query
           name: filter
           description: Filter system accounts returned in the response.
@@ -54290,6 +54294,8 @@ components:
           oneOf:
             - $ref: '#/components/schemas/OIDCIdentityProviderConfig'
             - $ref: '#/components/schemas/SAMLIdentityProviderConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
     UpdateIdentityProvider:
       x-speakeasy-entity: IdentityProvider
       title: Update Identity Provider
@@ -54307,6 +54313,8 @@ components:
           oneOf:
             - $ref: '#/components/schemas/OIDCIdentityProviderConfig'
             - $ref: '#/components/schemas/SAMLIdentityProviderConfig'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
     IdentityProvider:
       x-speakeasy-entity: IdentityProvider
       title: Identity Provider
@@ -54332,6 +54340,8 @@ components:
           $ref: '#/components/schemas/CreatedAt'
         updated_at:
           $ref: '#/components/schemas/UpdatedAt'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
     OIDCIdentityProviderConfig:
       title: OIDC Identity Provider Config
       type: object
@@ -54891,6 +54901,8 @@ components:
         created_at: '2022-08-24T14:15:22Z'
         updated_at: '2022-10-05T10:33:49Z'
         konnect_managed: false
+        managed_by:
+          tool: terraform
       description: Schema of the system account.
       properties:
         id:
@@ -54917,6 +54929,8 @@ components:
         konnect_managed:
           type: boolean
           description: The system account is managed by Konnect (true/false).
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
     SystemAccountAccessToken:
       x-speakeasy-entity: SystemAccountAccessToken
       title: System Account Access Token
@@ -55091,6 +55105,21 @@ components:
       oneOf:
         - $ref: '#/components/schemas/LegacyStringFieldFilter'
         - $ref: '#/components/schemas/StringFieldExistsFilter'
+    ManagedByFieldFilter:
+      title: ManagedByFieldFilter
+      description: >
+        Filters on the resource's `managed_by` field using dot-notation, for
+        example
+
+        `filter[managed_by.tool]=terraform`.
+
+        Supported operators are `eq`, `contains`, and `exists`. Well-known keys
+        are `tool`,
+
+        `service`, `version`, `repository`, and `namespace`.
+      type: object
+      additionalProperties:
+        $ref: '#/components/schemas/LegacyStringFieldFilterWithExists'
     UUID:
       type: string
       format: uuid
@@ -113725,9 +113754,6 @@ components:
           semantic: '#/components/schemas/AIGatewayModelBalancerSemanticConfig'
     AIGatewayFailoverCriteria:
       type: array
-      default:
-        - error
-        - timeout
       description: >-
         Specifies in which cases an upstream response should be failover to the
         next target. Each option in the array is equivalent to the function of
@@ -113796,6 +113822,16 @@ components:
 
           **`http_5xx` requires a minimum runtime version of `2.3`**.
         x-speakeasy-unknown-values: allow
+    AIGatewayModelFailoverCriteria:
+      description: >-
+        Specifies in which cases an upstream response should be failover to the
+        next target. Each option in the array is equivalent to the function of
+        https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream
+      default:
+        - error
+        - timeout
+      allOf:
+        - $ref: '#/components/schemas/AIGatewayFailoverCriteria'
     AIGatewayModelBalancerSessionAffinity:
       additionalProperties: false
       type: object
@@ -114148,7 +114184,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114213,7 +114249,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114469,7 +114505,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114532,7 +114568,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114606,7 +114642,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114681,7 +114717,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114744,7 +114780,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -114807,7 +114843,7 @@ components:
             unavailable after the number of unsuccessful attempts reaches
             `max_fails`.
         failover_criteria:
-          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
         max_fails:
           type: integer
           default: 0
@@ -158779,7 +158815,16 @@ components:
         Secret values must be vault references.
       oneOf:
         - $ref: '#/components/schemas/AiProviderAccountKeyAuth'
-        - $ref: '#/components/schemas/AiProviderAccountGenericAuth'
+        - $ref: '#/components/schemas/AzureAccountConfigAuth'
+        - $ref: '#/components/schemas/AwsIamConfigAuth'
+        - $ref: '#/components/schemas/GcpServiceAccountConfigAuth'
+      discriminator:
+        propertyName: type
+        mapping:
+          key_auth: '#/components/schemas/AiProviderAccountKeyAuth'
+          azure: '#/components/schemas/AzureAccountConfigAuth'
+          aws_iam: '#/components/schemas/AwsIamConfigAuth'
+          gcp_service_account: '#/components/schemas/GcpServiceAccountConfigAuth'
     AiProviderAccountKeyAuth:
       type: object
       description: Key auth credentials.
@@ -158819,17 +158864,8 @@ components:
         config:
           headers:
             x-api-key: '{vault://env/anthropic-key}'
-    AiProviderAccountGenericAuth:
+    AzureAccountConfigAuth:
       type: object
-      description: >
-        Credentials for any auth type other than `key_auth` that the model
-        library provider supports, such as
-
-        `aws_iam`, `azure_entra`, `azure_managed_identity` or
-        `gcp_service_account`. Each key in `config` is a
-
-        field in that auth type's schema. Fields the schema marks as secret must
-        be vault references.
       additionalProperties: false
       required:
         - type
@@ -158837,21 +158873,70 @@ components:
       properties:
         type:
           type: string
-          description: >-
-            The auth type, as named in the model library provider's
-            `auth_config_schemas`.
-          example: aws_iam
+          const: azure
         config:
           type: object
-          description: The value of each auth field, keyed by field name.
           additionalProperties:
             $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
-      example:
-        type: aws_iam
+          properties:
+            azure_tenant_id:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            azure_client_id:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            azure_client_secret:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            azure_user_managed_identity:
+              $ref: '#/components/schemas/AiProviderAccountAuthBoolValue'
+    AwsIamConfigAuth:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - config
+      properties:
+        type:
+          type: string
+          const: aws_iam
         config:
-          aws_region: us-east-1
-          aws_access_key_id: '{vault://env/aws-access-key-id}'
-          aws_secret_access_key: '{vault://env/aws-secret-access-key}'
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
+          properties:
+            aws_region:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_access_key_id:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_secret_access_key:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_session_token:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_assume_role_arn:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_role_session_name:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            aws_sts_endpoint_url:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+    GcpServiceAccountConfigAuth:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - config
+      properties:
+        type:
+          type: string
+          const: gcp_service_account
+        config:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
+          properties:
+            gcp_service_account_json:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            gcp_project_id:
+              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+            gcp_use_service_account:
+              $ref: '#/components/schemas/AiProviderAccountAuthBoolValue'
     AiProviderAccountAuthFieldValue:
       description: The value of an auth field.
       oneOf:
@@ -158861,6 +158946,12 @@ components:
           example: 3600
         - type: boolean
           example: true
+    AiProviderAccountAuthStringValue:
+      description: The string value of an auth field.
+      type: string
+    AiProviderAccountAuthBoolValue:
+      description: The boolean of an auth field.
+      type: boolean
     ModelInstanceName:
       type: string
       description: The machine name of the model instance, unique in the organization.
@@ -158911,10 +159002,10 @@ components:
         Defaults to `100` for those algorithms when omitted.
 
 
-        Must be omitted or `null` for the `priority`, `lowest-latency`,
-        `lowest-usage`, and `intelligent` routing algorithms, and
+        Must be omitted or `null` for the `priority`, `high-availability`,
+        `lowest-latency`, `lowest-usage`, and
 
-        is `null` for them in responses.
+        `intelligent` routing algorithms, and is `null` for them in responses.
       nullable: true
       minimum: 1
       maximum: 65535
@@ -158938,6 +159029,7 @@ components:
       oneOf:
         - $ref: '#/components/schemas/PriorityRoutingPolicy'
         - $ref: '#/components/schemas/RoundRobinRoutingPolicy'
+        - $ref: '#/components/schemas/HighAvailabilityRoutingPolicy'
         - $ref: '#/components/schemas/LeastConnectionsRoutingPolicy'
         - $ref: '#/components/schemas/LowestLatencyRoutingPolicy'
         - $ref: '#/components/schemas/LowestUsageRoutingPolicy'
@@ -158947,6 +159039,7 @@ components:
         mapping:
           priority: '#/components/schemas/PriorityRoutingPolicy'
           round-robin: '#/components/schemas/RoundRobinRoutingPolicy'
+          high-availability: '#/components/schemas/HighAvailabilityRoutingPolicy'
           least-connections: '#/components/schemas/LeastConnectionsRoutingPolicy'
           lowest-latency: '#/components/schemas/LowestLatencyRoutingPolicy'
           lowest-usage: '#/components/schemas/LowestUsageRoutingPolicy'
@@ -159111,6 +159204,26 @@ components:
           description: The load balancing algorithm.
           enum:
             - round-robin
+        failover_criteria:
+          $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
+        session_affinity:
+          $ref: '#/components/schemas/RoutingPolicySessionAffinity'
+    HighAvailabilityRoutingPolicy:
+      type: object
+      description: >
+        Requests are spread evenly across members in turn, and an unavailable
+        member is skipped until it
+
+        recovers. Members have no `weight` or `tier`.
+      additionalProperties: false
+      required:
+        - algorithm
+      properties:
+        algorithm:
+          type: string
+          description: The load balancing algorithm.
+          enum:
+            - high-availability
         failover_criteria:
           $ref: '#/components/schemas/RoutingPolicyFailoverCriteria'
         session_affinity:
@@ -166747,6 +166860,8 @@ components:
               konnect_managed:
                 type: boolean
                 description: The system account is managed by Konnect (true/false).
+              managed_by:
+                $ref: '#/components/schemas/ManagedBy'
       description: The request schema to create a system account.
     UpdateSystemAccount:
       content:
@@ -166761,6 +166876,8 @@ components:
               description:
                 type: string
                 description: Description of the system account.
+              managed_by:
+                $ref: '#/components/schemas/ManagedByUpdate'
       description: The request schema for the update system account request.
     UpdateSystemAccountAccessToken:
       content:
@@ -169309,7 +169426,7 @@ x-input-schemas:
     version: 0.12.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.14
+    version: 2.4.15
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
   - title: Konnect Analytics Dashboards
     version: 2.4.0
@@ -169333,7 +169450,7 @@ x-input-schemas:
     version: 1.4.0
     path: src/konnect/definitions/houdini-event-gateways/v1/openapi.yaml
   - title: Konnect Identity
-    version: 3.12.0
+    version: 3.12.1
     path: src/konnect/definitions/identity/v3/openapi.yaml
   - title: Konnect Kong Identity admin api
     version: 1.40.0
@@ -169348,7 +169465,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.6.0
+    version: 1.7.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.1
