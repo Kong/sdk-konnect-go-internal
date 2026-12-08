@@ -108,7 +108,13 @@ func main() {
         }),
     )
 
-    res, err := s.SystemAccounts.PostSystemAccounts(ctx, nil)
+    res, err := s.SystemAccounts.PostSystemAccounts(ctx, &components.CreateSystemAccount{
+        Name: "<value>",
+        Description: "noxious packaging amongst yuck clearly that eternity through furthermore sans",
+        ManagedBy: map[string]string{
+            "owner": "terraform",
+        },
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -220,7 +226,11 @@ func main() {
         }),
     )
 
-    res, err := s.SystemAccounts.PatchSystemAccountsID(ctx, "<id>", nil)
+    res, err := s.SystemAccounts.PatchSystemAccountsID(ctx, "<id>", &components.UpdateSystemAccount{
+        ManagedBy: map[string]*string{
+            "owner": sdkkonnectgo.Pointer("terraform"),
+        },
+    })
     if err != nil {
         log.Fatal(err)
     }

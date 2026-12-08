@@ -234,6 +234,9 @@ func main() {
                 IdpMetadataXML: sdkkonnectgo.Pointer("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<EntityDescriptor xmlns=\"urn:oasis:names:tc:SAML:2.0:metadata\">\n  <!-- SAML metadata content here -->\n</EntityDescriptor>\n"),
             },
         )),
+        ManagedBy: map[string]string{
+            "owner": "terraform",
+        },
     })
     if err != nil {
         log.Fatal(err)
@@ -377,6 +380,9 @@ func main() {
                 ClaimMappings: &components.OIDCIdentityProviderClaimMappings{},
             },
         )),
+        ManagedBy: map[string]*string{
+            "owner": sdkkonnectgo.Pointer("terraform"),
+        },
     })
     if err != nil {
         log.Fatal(err)
