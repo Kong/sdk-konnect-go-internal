@@ -4,7 +4,7 @@ The classifier model the intelligent balancer asks what kind of work a conversat
 selects a target. If the classifier does not answer in time or its answer cannot be used, the
 balancer selects a target for general work.
 
-**Requires a minimum runtime version of `2.5`**.
+**Requires a minimum runtime version of `2.4`**.
 
 
 ## Supported Types

@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 409ebf22778bdb9e902f39dc87cf4ce5
+  docChecksum: d9ee60a4b44060720ac93457886f2e23
   docVersion: 3.22.4
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
@@ -954,6 +954,10 @@ trackedFiles:
   docs/models/components/aigatewaymodelbalancerconfig.md: {}
   docs/models/components/aigatewaymodelbalancerconfigoutput.md: {}
   docs/models/components/aigatewaymodelbalancerconsistenthashingconfig.md: {}
+  docs/models/components/aigatewaymodelbalancercostqualitytradeoff.md: {}
+  docs/models/components/aigatewaymodelbalancercostqualitytradeoffbalanced.md: {}
+  docs/models/components/aigatewaymodelbalancercostqualitytradeoffcost.md: {}
+  docs/models/components/aigatewaymodelbalancercostqualitytradeoffquality.md: {}
   docs/models/components/aigatewaymodelbalancerintelligentclassifier.md: {}
   docs/models/components/aigatewaymodelbalancerintelligentclassifierauth.md: {}
   docs/models/components/aigatewaymodelbalancerintelligentclassifierauthbasic.md: {}
@@ -4230,7 +4234,6 @@ trackedFiles:
   docs/models/components/integrationviewer.md: {}
   docs/models/components/intelligentroutingpolicy.md: {}
   docs/models/components/intelligentroutingpolicyalgorithm.md: {}
-  docs/models/components/intelligentroutingpolicycostqualitytradeoff.md: {}
   docs/models/components/intelligentroutingpolicyversion.md: {}
   docs/models/components/internalerrorstatus.md: {}
   docs/models/components/internalservererrorstatus.md: {}
@@ -13356,6 +13359,10 @@ trackedFiles:
   models/components/aigatewaymodelbalancerconfig.go: {}
   models/components/aigatewaymodelbalancerconfigoutput.go: {}
   models/components/aigatewaymodelbalancerconsistenthashingconfig.go: {}
+  models/components/aigatewaymodelbalancercostqualitytradeoff.go: {}
+  models/components/aigatewaymodelbalancercostqualitytradeoffbalanced.go: {}
+  models/components/aigatewaymodelbalancercostqualitytradeoffcost.go: {}
+  models/components/aigatewaymodelbalancercostqualitytradeoffquality.go: {}
   models/components/aigatewaymodelbalancerintelligentclassifier.go: {}
   models/components/aigatewaymodelbalancerintelligentclassifierauth.go: {}
   models/components/aigatewaymodelbalancerintelligentclassifierauthbasic.go: {}

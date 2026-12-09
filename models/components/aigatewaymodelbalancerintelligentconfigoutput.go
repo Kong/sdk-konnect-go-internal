@@ -39,45 +39,12 @@ func (e *AIGatewayModelBalancerIntelligentConfigVersion) UnmarshalJSON(data []by
 	}
 }
 
-// CostQualityTradeoff - How the balancer weighs cost versus quality when selecting a target. `cost` favors the cheapest available target, `quality` favors the highest-quality target, and `balanced` weighs both.
-type CostQualityTradeoff string
-
-const (
-	CostQualityTradeoffBalanced CostQualityTradeoff = "balanced"
-	CostQualityTradeoffCost     CostQualityTradeoff = "cost"
-	CostQualityTradeoffQuality  CostQualityTradeoff = "quality"
-)
-
-func (e CostQualityTradeoff) ToPointer() *CostQualityTradeoff {
-	return &e
-}
-
-// CostQualityTradeoffValues returns every known CostQualityTradeoff value in schema order.
-func CostQualityTradeoffValues() []CostQualityTradeoff {
-	return []CostQualityTradeoff{
-		CostQualityTradeoffBalanced,
-		CostQualityTradeoffCost,
-		CostQualityTradeoffQuality,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *CostQualityTradeoff) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "balanced", "cost", "quality":
-			return true
-		}
-	}
-	return false
-}
-
 // AIGatewayModelBalancerIntelligentConfigOutput - On the first request of a conversation, asks a classifier model what kind of work it is, then
 // selects a target by the cost and quality tradeoff. Later requests in the conversation go to the
 // same target through session affinity, which is always on for this algorithm: `ttl` and `storage`
 // can be set, and `session_affinity.enabled: false` is rejected.
 //
-// **Requires a minimum runtime version of `2.5`**.
+// **Requires a minimum runtime version of `2.4`**.
 type AIGatewayModelBalancerIntelligentConfigOutput struct {
 	ConnectTimeout *int64 `default:"60000" json:"connect_timeout"`
 	// The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
@@ -100,10 +67,10 @@ type AIGatewayModelBalancerIntelligentConfigOutput struct {
 	// selects a target. If the classifier does not answer in time or its answer cannot be used, the
 	// balancer selects a target for general work.
 	//
-	// **Requires a minimum runtime version of `2.5`**.
+	// **Requires a minimum runtime version of `2.4`**.
 	Classifier AIGatewayModelBalancerIntelligentClassifierOutput `json:"classifier"`
-	// How the balancer weighs cost versus quality when selecting a target. `cost` favors the cheapest available target, `quality` favors the highest-quality target, and `balanced` weighs both.
-	CostQualityTradeoff *CostQualityTradeoff `default:"balanced" json:"cost_quality_tradeoff"`
+	// How the balancer weighs cost versus quality when selecting a target.
+	CostQualityTradeoff *AIGatewayModelBalancerCostQualityTradeoff `json:"cost_quality_tradeoff,omitempty"`
 	// Sends later requests in a conversation to the target that served the earlier turn, if that
 	// target can still take the request. This improves reuse of the provider's prompt cache.
 	// Requests are matched by conversation content and provider response IDs, not by a session
@@ -202,11 +169,32 @@ func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetClassifierCustom() *A
 	return a.GetClassifier().AIGatewayModelBalancerIntelligentClassifierCustomOutput
 }
 
-func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetCostQualityTradeoff() *CostQualityTradeoff {
+func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetCostQualityTradeoff() *AIGatewayModelBalancerCostQualityTradeoff {
 	if a == nil {
 		return nil
 	}
 	return a.CostQualityTradeoff
+}
+
+func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetCostQualityTradeoffBalanced() *AIGatewayModelBalancerCostQualityTradeoffBalanced {
+	if v := a.GetCostQualityTradeoff(); v != nil {
+		return v.AIGatewayModelBalancerCostQualityTradeoffBalanced
+	}
+	return nil
+}
+
+func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetCostQualityTradeoffCost() *AIGatewayModelBalancerCostQualityTradeoffCost {
+	if v := a.GetCostQualityTradeoff(); v != nil {
+		return v.AIGatewayModelBalancerCostQualityTradeoffCost
+	}
+	return nil
+}
+
+func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetCostQualityTradeoffQuality() *AIGatewayModelBalancerCostQualityTradeoffQuality {
+	if v := a.GetCostQualityTradeoff(); v != nil {
+		return v.AIGatewayModelBalancerCostQualityTradeoffQuality
+	}
+	return nil
 }
 
 func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetSessionAffinity() *AIGatewayModelBalancerSessionAffinityOutput {
@@ -221,7 +209,7 @@ func (a *AIGatewayModelBalancerIntelligentConfigOutput) GetSessionAffinity() *AI
 // same target through session affinity, which is always on for this algorithm: `ttl` and `storage`
 // can be set, and `session_affinity.enabled: false` is rejected.
 //
-// **Requires a minimum runtime version of `2.5`**.
+// **Requires a minimum runtime version of `2.4`**.
 type AIGatewayModelBalancerIntelligentConfig struct {
 	ConnectTimeout *int64 `default:"60000" json:"connect_timeout"`
 	// The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
@@ -244,10 +232,10 @@ type AIGatewayModelBalancerIntelligentConfig struct {
 	// selects a target. If the classifier does not answer in time or its answer cannot be used, the
 	// balancer selects a target for general work.
 	//
-	// **Requires a minimum runtime version of `2.5`**.
+	// **Requires a minimum runtime version of `2.4`**.
 	Classifier AIGatewayModelBalancerIntelligentClassifier `json:"classifier"`
-	// How the balancer weighs cost versus quality when selecting a target. `cost` favors the cheapest available target, `quality` favors the highest-quality target, and `balanced` weighs both.
-	CostQualityTradeoff *CostQualityTradeoff `default:"balanced" json:"cost_quality_tradeoff"`
+	// How the balancer weighs cost versus quality when selecting a target.
+	CostQualityTradeoff *AIGatewayModelBalancerCostQualityTradeoff `json:"cost_quality_tradeoff,omitempty"`
 	// Sends later requests in a conversation to the target that served the earlier turn, if that
 	// target can still take the request. This improves reuse of the provider's prompt cache.
 	// Requests are matched by conversation content and provider response IDs, not by a session
@@ -346,11 +334,32 @@ func (a *AIGatewayModelBalancerIntelligentConfig) GetClassifierCustom() *AIGatew
 	return a.GetClassifier().AIGatewayModelBalancerIntelligentClassifierCustom
 }
 
-func (a *AIGatewayModelBalancerIntelligentConfig) GetCostQualityTradeoff() *CostQualityTradeoff {
+func (a *AIGatewayModelBalancerIntelligentConfig) GetCostQualityTradeoff() *AIGatewayModelBalancerCostQualityTradeoff {
 	if a == nil {
 		return nil
 	}
 	return a.CostQualityTradeoff
+}
+
+func (a *AIGatewayModelBalancerIntelligentConfig) GetCostQualityTradeoffBalanced() *AIGatewayModelBalancerCostQualityTradeoffBalanced {
+	if v := a.GetCostQualityTradeoff(); v != nil {
+		return v.AIGatewayModelBalancerCostQualityTradeoffBalanced
+	}
+	return nil
+}
+
+func (a *AIGatewayModelBalancerIntelligentConfig) GetCostQualityTradeoffCost() *AIGatewayModelBalancerCostQualityTradeoffCost {
+	if v := a.GetCostQualityTradeoff(); v != nil {
+		return v.AIGatewayModelBalancerCostQualityTradeoffCost
+	}
+	return nil
+}
+
+func (a *AIGatewayModelBalancerIntelligentConfig) GetCostQualityTradeoffQuality() *AIGatewayModelBalancerCostQualityTradeoffQuality {
+	if v := a.GetCostQualityTradeoff(); v != nil {
+		return v.AIGatewayModelBalancerCostQualityTradeoffQuality
+	}
+	return nil
 }
 
 func (a *AIGatewayModelBalancerIntelligentConfig) GetSessionAffinity() *AIGatewayModelBalancerSessionAffinity {
