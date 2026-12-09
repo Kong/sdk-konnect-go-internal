@@ -160060,6 +160060,33 @@ components:
         pattern: ^[A-Za-z0-9._/:-]+$
       example:
         - glm-5.3-flash
+    ModelInstanceConfig:
+      type: object
+      description: >
+        Values for the config fields the provider model declares in `config`,
+        such as a project ID used in the
+
+        provider model's endpoints. Every required field must be set, and each
+        value must match the field's
+
+        `type`. A missing required field, a field the provider model does not
+        declare, or a value of the wrong
+
+        type returns 400. Can be empty.
+      additionalProperties:
+        $ref: '#/components/schemas/ModelInstanceConfigValue'
+      example:
+        project_id: my-gcp-project
+        location: us-central1
+    ModelInstanceConfigValue:
+      description: The value of a config field.
+      oneOf:
+        - type: string
+          example: us-central1
+        - type: number
+          example: 3600
+        - type: boolean
+          example: true
     ModelInstanceMemberIsDefault:
       type: boolean
       description: >
@@ -161004,6 +161031,8 @@ components:
           $ref: '#/components/schemas/ProviderAccountSnapshot'
         provider_model:
           $ref: '#/components/schemas/AiProviderModelSnapshot'
+        config:
+          $ref: '#/components/schemas/ModelInstanceConfig'
       description: >
         A direct model instance as it was when the revision was cut, with its
         provider account and model
@@ -161143,6 +161172,8 @@ components:
           $ref: '#/components/schemas/ProviderAccountSnapshot'
         provider_model:
           $ref: '#/components/schemas/AiProviderModelSnapshot'
+        config:
+          $ref: '#/components/schemas/ModelInstanceConfig'
         upstream_url:
           $ref: '#/components/schemas/ModelInstanceRevisionUpstreamUrl'
       description: >
@@ -170592,7 +170623,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.7.1
+    version: 1.8.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.2
