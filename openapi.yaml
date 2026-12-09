@@ -116649,6 +116649,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: anthropic
@@ -116784,6 +116795,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -116952,6 +116974,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: baseten
@@ -117102,6 +117135,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -117304,6 +117348,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: cerebras
@@ -117435,6 +117490,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -117605,6 +117671,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: dashscope
@@ -117740,6 +117817,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -117883,6 +117971,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: deepseek
@@ -118014,6 +118113,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -118178,6 +118288,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: gemini
@@ -118311,6 +118432,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -118458,6 +118590,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: kimi
@@ -118598,6 +118741,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -118754,6 +118908,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -118919,6 +119084,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: mistral
@@ -119062,6 +119238,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: ollama
@@ -119197,6 +119384,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: openai
@@ -119328,6 +119526,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -119468,6 +119677,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: vllm
@@ -119603,6 +119823,17 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
         type:
           type: string
           const: xai
@@ -119734,6 +119965,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -119910,6 +120152,17 @@ components:
             from the same base. Mutually exclusive with `upstream_url`, which
             replaces the full URL. Providers without a default upstream URL
             ignore it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          x-min-runtime-version: '2.4'
+        listed:
+          type: boolean
+          default: true
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
 
 
             **Requires a minimum runtime version of `2.4`**.
@@ -170298,7 +170551,7 @@ x-input-schemas:
     version: 0.12.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.18
+    version: 2.4.19
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
   - title: Konnect Analytics Dashboards
     version: 2.4.0
