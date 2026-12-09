@@ -89,6 +89,10 @@ type AIGatewayTargetLlama2Config struct {
 	//
 	// **Requires a minimum runtime version of `2.4`**.
 	UpstreamBaseURL *string `json:"upstream_base_url,omitempty"`
+	// Whether the model is included when listing the models available through the gateway. Set to `false` to hide the model from the list while still serving requests for it.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Listed *bool `default:"true" json:"listed"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"llama2" json:"type"`
 	// The request format to use when communicating with the Llama2 model.
@@ -223,6 +227,13 @@ func (a *AIGatewayTargetLlama2Config) GetUpstreamBaseURL() *string {
 		return nil
 	}
 	return a.UpstreamBaseURL
+}
+
+func (a *AIGatewayTargetLlama2Config) GetListed() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Listed
 }
 
 func (a *AIGatewayTargetLlama2Config) GetType() string {

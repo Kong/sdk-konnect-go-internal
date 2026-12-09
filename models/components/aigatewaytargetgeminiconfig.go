@@ -50,6 +50,10 @@ type AIGatewayTargetGeminiConfig struct {
 	//
 	// **Requires a minimum runtime version of `2.4`**.
 	UpstreamBaseURL *string `json:"upstream_base_url,omitempty"`
+	// Whether the model is included when listing the models available through the gateway. Set to `false` to hide the model from the list while still serving requests for it.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Listed *bool `default:"true" json:"listed"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"gemini" json:"type"`
 	// Configuration for a model hosted on Google Cloud Project.
@@ -184,6 +188,13 @@ func (a *AIGatewayTargetGeminiConfig) GetUpstreamBaseURL() *string {
 		return nil
 	}
 	return a.UpstreamBaseURL
+}
+
+func (a *AIGatewayTargetGeminiConfig) GetListed() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Listed
 }
 
 func (a *AIGatewayTargetGeminiConfig) GetType() string {

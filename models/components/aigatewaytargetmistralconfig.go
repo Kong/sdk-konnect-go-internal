@@ -81,6 +81,10 @@ type AIGatewayTargetMistralConfig struct {
 	//
 	// **Requires a minimum runtime version of `2.4`**.
 	UpstreamBaseURL *string `json:"upstream_base_url,omitempty"`
+	// Whether the model is included when listing the models available through the gateway. Set to `false` to hide the model from the list while still serving requests for it.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Listed *bool `default:"true" json:"listed"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"mistral" json:"type"`
 	// The request format to use when communicating with the Mistral model.
@@ -215,6 +219,13 @@ func (a *AIGatewayTargetMistralConfig) GetUpstreamBaseURL() *string {
 		return nil
 	}
 	return a.UpstreamBaseURL
+}
+
+func (a *AIGatewayTargetMistralConfig) GetListed() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Listed
 }
 
 func (a *AIGatewayTargetMistralConfig) GetType() string {
