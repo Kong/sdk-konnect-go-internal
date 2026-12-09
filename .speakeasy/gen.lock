@@ -1,10 +1,10 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 924b36eea82a0c6c0aa4093ed3832edc
+  docChecksum: fec8b130688f8ccea4d85bf7dee32c1d
   docVersion: 3.22.4
-  speakeasyVersion: 1.814.0
-  generationVersion: 2.970.0
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
   releaseVersion: 0.14.0
   configChecksum: 8c0c79f5e6508de445830e4c51df5057
 persistentEdits:
@@ -5147,6 +5147,7 @@ trackedFiles:
   docs/models/components/model.md: {}
   docs/models/components/modeladmin.md: {}
   docs/models/components/modelcreator.md: {}
+  docs/models/components/modelinstanceconfigvalue.md: {}
   docs/models/components/modelinstancemembersnapshot.md: {}
   docs/models/components/modelinstancerevision.md: {}
   docs/models/components/modelinstancesnapshot.md: {}
@@ -15536,6 +15537,7 @@ trackedFiles:
   models/components/missingpermission.go:
     id: ef3b0ab03df1
     pristine_git_object: f170cd04429369b83c64be1199819aa256dacc49
+  models/components/modelinstanceconfigvalue.go: {}
   models/components/modelinstancemembersnapshot.go: {}
   models/components/modelinstancerevision.go: {}
   models/components/modelinstancesnapshot.go: {}
