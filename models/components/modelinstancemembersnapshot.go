@@ -25,10 +25,6 @@ type ModelInstanceMemberSnapshot struct {
 	// for every other routing algorithm, and is `null` for them in responses.
 	//
 	Tier *int64 `json:"tier"`
-	// Whether this member is the default member of the virtual model instance. At most one member can be the
-	// default.
-	//
-	IsDefault *bool `default:"false" json:"is_default"`
 	// A direct model instance resolved as a member of a virtual model instance. It carries its own
 	// `upstream_url`, since each member of a virtual instance resolves its own upstream.
 	//
@@ -72,13 +68,6 @@ func (m *ModelInstanceMemberSnapshot) GetTier() *int64 {
 		return nil
 	}
 	return m.Tier
-}
-
-func (m *ModelInstanceMemberSnapshot) GetIsDefault() *bool {
-	if m == nil {
-		return nil
-	}
-	return m.IsDefault
 }
 
 func (m *ModelInstanceMemberSnapshot) GetModelInstance() DirectModelInstanceMemberSnapshot {
