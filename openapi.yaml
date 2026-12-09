@@ -160087,15 +160087,6 @@ components:
           example: 3600
         - type: boolean
           example: true
-    ModelInstanceMemberIsDefault:
-      type: boolean
-      description: >
-        Whether this member is the default member of the virtual model instance.
-        At most one member can be the
-
-        default.
-      default: false
-      example: false
     ModelInstanceMemberWeight:
       type: integer
       description: >
@@ -161301,7 +161292,6 @@ components:
         - description
         - weight
         - tier
-        - is_default
         - model_instance
       properties:
         revision_id:
@@ -161319,8 +161309,6 @@ components:
           $ref: '#/components/schemas/ModelInstanceMemberWeight'
         tier:
           $ref: '#/components/schemas/ModelInstanceMemberTier'
-        is_default:
-          $ref: '#/components/schemas/ModelInstanceMemberIsDefault'
         model_instance:
           $ref: '#/components/schemas/DirectModelInstanceMemberSnapshot'
     VirtualModelInstanceSnapshot:
@@ -161391,7 +161379,6 @@ components:
             description: Primary, highest quality
             weight: 70
             tier: null
-            is_default: true
             model_instance:
               type: direct
               id: 9e7a1c2d-3b4f-4a5e-8c6d-7f8091a2b3c4
@@ -161491,7 +161478,6 @@ components:
             description: Lowest cost
             weight: 30
             tier: null
-            is_default: false
             model_instance:
               type: direct
               id: 4b8e2d6a-1c7f-4093-a5e8-3d9b0c6f7a12
@@ -170623,7 +170609,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.9.0
+    version: 1.9.1
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.2
