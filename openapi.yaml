@@ -167539,6 +167539,9 @@ components:
                 description: The desired role.
                 enum:
                   - Admin
+                  - AI Gateways Admin
+                  - AI Gateways Creator
+                  - AI Gateways Viewer
                   - Appearance Maintainer
                   - Application Registration
                   - Certificate Admin
@@ -167557,6 +167560,9 @@ components:
                   - Integration Viewer
                   - Key Admin
                   - Maintainer
+                  - Model Admin
+                  - Model Creator
+                  - Model Viewer
                   - Network Admin
                   - Network Creator
                   - Network Viewer
@@ -167574,6 +167580,19 @@ components:
                   - Upstream Admin
                   - Vault Admin
                   - Viewer
+                  - Workspace Admin
+                  - Workspace Certificate Admin
+                  - Workspace Consumer Admin
+                  - Workspace Creator
+                  - Workspace Deployer
+                  - Workspace Gateway Service Admin
+                  - Workspace Key Admin
+                  - Workspace Plugin Admin
+                  - Workspace Route Admin
+                  - Workspace SNI Admin
+                  - Workspace Upstream Admin
+                  - Workspace Vault Admin
+                  - Workspace Viewer
                   - Registration Approver
                   - Content Editor
                   - Add On Admin
@@ -167592,6 +167611,8 @@ components:
                 description: The type of entity.
                 enum:
                   - Add Ons
+                  - AI Gateways
+                  - AI Models
                   - APIs
                   - API Products
                   - Application Auth Strategies
@@ -167599,6 +167620,8 @@ components:
                   - Control Planes
                   - Dashboards
                   - DCR Providers
+                  - Event Gateway
+                  - MCP Servers
                   - Mesh Control Planes
                   - Networks
                   - Portals
@@ -170299,7 +170322,7 @@ x-input-schemas:
     version: 1.4.0
     path: src/konnect/definitions/houdini-event-gateways/v1/openapi.yaml
   - title: Konnect Identity
-    version: 3.12.1
+    version: 3.14.0
     path: src/konnect/definitions/identity/v3/openapi.yaml
   - title: Konnect Kong Identity admin api
     version: 1.41.0
