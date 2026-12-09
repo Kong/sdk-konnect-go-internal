@@ -115096,17 +115096,7 @@ components:
         classifier:
           $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifier'
         cost_quality_tradeoff:
-          type: string
-          enum:
-            - balanced
-            - cost
-            - quality
-          default: balanced
-          description: >-
-            How the balancer weighs cost versus quality when selecting a target.
-            `cost` favors the cheapest available target, `quality` favors the
-            highest-quality target, and `balanced` weighs both.
-          x-speakeasy-unknown-values: allow
+          $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoff'
         session_affinity:
           $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       x-min-runtime-version: '2.4'
@@ -115127,6 +115117,63 @@ components:
       required:
         - algorithm
         - classifier
+    AIGatewayModelBalancerCostQualityTradeoff:
+      description: How the balancer weighs cost versus quality when selecting a target.
+      default:
+        type: balanced
+      oneOf:
+        - $ref: >-
+            #/components/schemas/AIGatewayModelBalancerCostQualityTradeoffBalanced
+        - $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffCost'
+        - $ref: >-
+            #/components/schemas/AIGatewayModelBalancerCostQualityTradeoffQuality
+      discriminator:
+        propertyName: type
+        mapping:
+          balanced: >-
+            #/components/schemas/AIGatewayModelBalancerCostQualityTradeoffBalanced
+          cost: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffCost'
+          quality: >-
+            #/components/schemas/AIGatewayModelBalancerCostQualityTradeoffQuality
+    AIGatewayModelBalancerCostQualityTradeoffBalanced:
+      title: AIGatewayModelBalancerCostQualityTradeoffBalanced
+      type: object
+      additionalProperties: false
+      description: Weighs both cost and quality.
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          const: balanced
+      example:
+        type: balanced
+    AIGatewayModelBalancerCostQualityTradeoffCost:
+      title: AIGatewayModelBalancerCostQualityTradeoffCost
+      type: object
+      additionalProperties: false
+      description: Favors the cheapest available target.
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          const: cost
+      example:
+        type: cost
+    AIGatewayModelBalancerCostQualityTradeoffQuality:
+      title: AIGatewayModelBalancerCostQualityTradeoffQuality
+      type: object
+      additionalProperties: false
+      description: Favors the highest-quality target.
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          const: quality
+      example:
+        type: quality
     AIGatewayModelBalancerIntelligentClassifier:
       x-min-runtime-version: '2.4'
       description: >-
@@ -170228,7 +170275,7 @@ x-input-schemas:
     version: 0.12.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.17
+    version: 2.4.18
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
   - title: Konnect Analytics Dashboards
     version: 2.4.0
