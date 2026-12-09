@@ -163249,18 +163249,18 @@ components:
                 aws_access_key_id:
                   description: >-
                     Set this if you are using an AWS provider (Bedrock) and you
-                    are authenticating using static IAM User credentials.
-                    Setting this will override the AWS_ACCESS_KEY_ID environment
-                    variable for this plugin instance.
+                    are authenticating using static IAM User credentials. Set it
+                    together with aws_secret_access_key. If neither is set, Kong
+                    uses the AWS default credential chain.
                   type: string
                   x-encrypted: true
                   x-referenceable: true
                 aws_secret_access_key:
                   description: >-
                     Set this if you are using an AWS provider (Bedrock) and you
-                    are authenticating using static IAM User credentials.
-                    Setting this will override the AWS_SECRET_ACCESS_KEY
-                    environment variable for this plugin instance.
+                    are authenticating using static IAM User credentials. Set it
+                    together with aws_access_key_id. If neither is set, Kong
+                    uses the AWS default credential chain.
                   type: string
                   x-encrypted: true
                   x-referenceable: true
@@ -163548,18 +163548,18 @@ components:
                 aws_access_key_id:
                   description: >-
                     Set this if you are using an AWS provider (Bedrock) and you
-                    are authenticating using static IAM User credentials.
-                    Setting this will override the AWS_ACCESS_KEY_ID environment
-                    variable for this plugin instance.
+                    are authenticating using static IAM User credentials. Set it
+                    together with aws_secret_access_key. If neither is set, Kong
+                    uses the AWS default credential chain.
                   type: string
                   x-encrypted: true
                   x-referenceable: true
                 aws_secret_access_key:
                   description: >-
                     Set this if you are using an AWS provider (Bedrock) and you
-                    are authenticating using static IAM User credentials.
-                    Setting this will override the AWS_SECRET_ACCESS_KEY
-                    environment variable for this plugin instance.
+                    are authenticating using static IAM User credentials. Set it
+                    together with aws_access_key_id. If neither is set, Kong
+                    uses the AWS default credential chain.
                   type: string
                   x-encrypted: true
                   x-referenceable: true
@@ -164599,7 +164599,7 @@ components:
                     maximum: 65535
                     minimum: 0
                 type: object
-              minLength: 1
+              minItems: 1
             connect_timeout:
               description: >-
                 An integer representing a timeout in milliseconds. Must be
@@ -164711,7 +164711,7 @@ components:
                     maximum: 65535
                     minimum: 0
                 type: object
-              minLength: 1
+              minItems: 1
             sentinel_password:
               description: >-
                 Sentinel password to authenticate with a Redis Sentinel
@@ -165118,7 +165118,7 @@ components:
                         maximum: 65535
                         minimum: 0
                     type: object
-                  minLength: 1
+                  minItems: 1
                 connect_timeout:
                   description: >-
                     An integer representing a timeout in milliseconds. Must be
@@ -165233,7 +165233,7 @@ components:
                         maximum: 65535
                         minimum: 0
                     type: object
-                  minLength: 1
+                  minItems: 1
                 sentinel_password:
                   description: >-
                     Sentinel password to authenticate with a Redis Sentinel
@@ -165862,7 +165862,7 @@ components:
             x-speakeasy-unknown-values: allow
           default:
             - https
-          minLength: 1
+          minItems: 1
           nullable: true
         request_buffering:
           description: >-
@@ -166065,7 +166065,7 @@ components:
             x-speakeasy-unknown-values: allow
           default:
             - https
-          minLength: 1
+          minItems: 1
           nullable: true
         regex_priority:
           description: >-
@@ -170599,7 +170599,7 @@ x-input-schemas:
     version: 2.7.0
     path: src/konnect/definitions/cloud-gateways/v2/openapi.yaml
   - title: Konnect Control Planes Configuration
-    version: 3.16.0
+    version: 3.17.0
     path: src/konnect/definitions/control-planes-config/v2/openapi.yaml
   - title: Konnect Control Planes
     version: 2.1.5
