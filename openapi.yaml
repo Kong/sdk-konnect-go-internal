@@ -115109,7 +115109,7 @@ components:
           x-speakeasy-unknown-values: allow
         session_affinity:
           $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
-      x-min-runtime-version: '2.5'
+      x-min-runtime-version: '2.4'
       description: >-
         On the first request of a conversation, asks a classifier model what
         kind of work it is, then
@@ -115123,12 +115123,12 @@ components:
         can be set, and `session_affinity.enabled: false` is rejected.
 
 
-        **Requires a minimum runtime version of `2.5`**.
+        **Requires a minimum runtime version of `2.4`**.
       required:
         - algorithm
         - classifier
     AIGatewayModelBalancerIntelligentClassifier:
-      x-min-runtime-version: '2.5'
+      x-min-runtime-version: '2.4'
       description: >-
         The classifier model the intelligent balancer asks what kind of work a
         conversation is, before it
@@ -115139,7 +115139,7 @@ components:
         balancer selects a target for general work.
 
 
-        **Requires a minimum runtime version of `2.5`**.
+        **Requires a minimum runtime version of `2.4`**.
       oneOf:
         - $ref: >-
             #/components/schemas/AIGatewayModelBalancerIntelligentClassifierCustom
@@ -115152,13 +115152,13 @@ components:
       title: AIGatewayModelBalancerIntelligentClassifierCustom
       type: object
       additionalProperties: false
-      x-min-runtime-version: '2.5'
+      x-min-runtime-version: '2.4'
       description: >-
         A classifier service configured by hand, by its address, model name and
         credentials.
 
 
-        **Requires a minimum runtime version of `2.5`**.
+        **Requires a minimum runtime version of `2.4`**.
       required:
         - type
         - url
@@ -115223,8 +115223,8 @@ components:
       description: |-
         The credentials sent to the classifier service with each request.
 
-        **Requires a minimum runtime version of `2.5`**.
-      x-min-runtime-version: '2.5'
+        **Requires a minimum runtime version of `2.4`**.
+      x-min-runtime-version: '2.4'
       oneOf:
         - $ref: >-
             #/components/schemas/AIGatewayModelBalancerIntelligentClassifierAuthBasic
@@ -115237,13 +115237,13 @@ components:
       title: AIGatewayModelBalancerIntelligentClassifierAuthBasic
       type: object
       additionalProperties: false
-      x-min-runtime-version: '2.5'
+      x-min-runtime-version: '2.4'
       description: >-
         Sends one header, such as an API key, with each request to the
         classifier service.
 
 
-        **Requires a minimum runtime version of `2.5`**.
+        **Requires a minimum runtime version of `2.4`**.
       required:
         - type
       properties:
@@ -170228,7 +170228,7 @@ x-input-schemas:
     version: 0.12.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.15
+    version: 2.4.16
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
   - title: Konnect Analytics Dashboards
     version: 2.4.0
