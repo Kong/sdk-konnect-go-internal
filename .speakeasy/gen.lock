@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 174e65118ebffc608844c152b920ca8c
+  docChecksum: c42638a1041eb6eb85cd378746de60d6
   docVersion: 3.22.4
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
@@ -25744,6 +25744,8 @@ examples:
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "404":
           application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+        "409":
+          application/problem+json: {"status": 409, "title": "Conflict", "type": "https://httpstatuses.com/409", "instance": "kong:trace:1234567890", "detail": "Conflict"}
   get-system-account-id-access-tokens:
     speakeasy-default-get-system-account-id-access-tokens:
       parameters:
