@@ -17,7 +17,7 @@ const (
 
 // AIGatewayModelBalancerIntelligentClassifierAuthOutput - The credentials sent to the classifier service with each request.
 //
-// **Requires a minimum runtime version of `2.5`**.
+// **Requires a minimum runtime version of `2.4`**.
 type AIGatewayModelBalancerIntelligentClassifierAuthOutput struct {
 	AIGatewayModelBalancerIntelligentClassifierAuthBasicOutput *AIGatewayModelBalancerIntelligentClassifierAuthBasicOutput `queryParam:"inline" union:"member"`
 

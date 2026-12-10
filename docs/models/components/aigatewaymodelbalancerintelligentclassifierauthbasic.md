@@ -2,7 +2,7 @@
 
 Sends one header, such as an API key, with each request to the classifier service.
 
-**Requires a minimum runtime version of `2.5`**.
+**Requires a minimum runtime version of `2.4`**.
 
 
 ## Fields

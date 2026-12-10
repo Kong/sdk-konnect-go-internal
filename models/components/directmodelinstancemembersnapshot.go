@@ -70,6 +70,12 @@ type DirectModelInstanceMemberSnapshot struct {
 	ProviderAccount ProviderAccountSnapshot `json:"provider_account"`
 	// A model offered by a model library provider, with its provider and model resolved.
 	ProviderModel AiProviderModelSnapshot `json:"provider_model"`
+	// Values for the config fields the provider model declares in `config`, such as a project ID used in the
+	// provider model's endpoints. Every required field must be set, and each value must match the field's
+	// `type`. A missing required field, a field the provider model does not declare, or a value of the wrong
+	// type returns 400. Can be empty.
+	//
+	Config map[string]ModelInstanceConfigValue `json:"config,omitempty"`
 	// The upstream URL the instance calls, derived from the provider's upstream URL with the provider
 	// account's upstream config filled into any templated variables.
 	//
@@ -155,6 +161,13 @@ func (d *DirectModelInstanceMemberSnapshot) GetProviderModel() AiProviderModelSn
 		return AiProviderModelSnapshot{}
 	}
 	return d.ProviderModel
+}
+
+func (d *DirectModelInstanceMemberSnapshot) GetConfig() map[string]ModelInstanceConfigValue {
+	if d == nil {
+		return nil
+	}
+	return d.Config
 }
 
 func (d *DirectModelInstanceMemberSnapshot) GetUpstreamURL() string {

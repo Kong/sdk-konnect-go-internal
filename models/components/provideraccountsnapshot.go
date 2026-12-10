@@ -529,8 +529,12 @@ type ProviderAccountSnapshot struct {
 	//
 	// Keys must be of length 1-63 characters, and cannot start with "kong", "konnect", "mesh", "kic", or "_".
 	//
-	Labels map[string]string            `json:"labels"`
-	Auth   *ProviderAccountSnapshotAuth `json:"auth"`
+	Labels map[string]string `json:"labels"`
+	// The credentials used to call the provider. `type` must be one of the auth types in the model library
+	// provider's `auth_config_schemas`, and the fields must match that auth type's schema.
+	// Secret values must be vault references.
+	//
+	Auth *ProviderAccountSnapshotAuth `json:"auth"`
 	// Values for the upstream config fields the model library provider declares in `upstream.config`, such as a
 	// region used in the provider's upstream URL. Every required field must be set. A missing required field or
 	// a field the provider does not declare returns 400. Can be empty.

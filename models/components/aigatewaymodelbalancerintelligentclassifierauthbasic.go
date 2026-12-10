@@ -44,7 +44,7 @@ func (h *Headers) GetValue() *string {
 
 // AIGatewayModelBalancerIntelligentClassifierAuthBasic - Sends one header, such as an API key, with each request to the classifier service.
 //
-// **Requires a minimum runtime version of `2.5`**.
+// **Requires a minimum runtime version of `2.4`**.
 type AIGatewayModelBalancerIntelligentClassifierAuthBasic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"basic" json:"type"`

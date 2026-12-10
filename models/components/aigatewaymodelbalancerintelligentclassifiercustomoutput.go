@@ -8,7 +8,7 @@ import (
 
 // AIGatewayModelBalancerIntelligentClassifierCustomOutput - A classifier service configured by hand, by its address, model name and credentials.
 //
-// **Requires a minimum runtime version of `2.5`**.
+// **Requires a minimum runtime version of `2.4`**.
 type AIGatewayModelBalancerIntelligentClassifierCustomOutput struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"custom" json:"type"`
@@ -30,7 +30,7 @@ type AIGatewayModelBalancerIntelligentClassifierCustomOutput struct {
 	ContextWindow int64 `json:"context_window"`
 	// The credentials sent to the classifier service with each request.
 	//
-	// **Requires a minimum runtime version of `2.5`**.
+	// **Requires a minimum runtime version of `2.4`**.
 	Auth *AIGatewayModelBalancerIntelligentClassifierAuthOutput `json:"auth,omitempty"`
 }
 

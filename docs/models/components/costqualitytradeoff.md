@@ -1,6 +1,8 @@
 # CostQualityTradeoff
 
-How the balancer weighs cost versus quality when selecting a target. `cost` favors the cheapest available target, `quality` favors the highest-quality target, and `balanced` weighs both.
+How cost is weighed against quality when picking a member. `cost` favors the cheapest member,
+`quality` the highest-quality member, and `balanced` weighs both.
+
 
 ## Example Usage
 

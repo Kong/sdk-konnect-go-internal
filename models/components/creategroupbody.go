@@ -2,14 +2,48 @@
 
 package components
 
+// CreateGroupBodyType - Deprecated: use `kind`. Type of the group. Immutable after creation.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+type CreateGroupBodyType string
+
+const (
+	CreateGroupBodyTypeGroup   CreateGroupBodyType = "group"
+	CreateGroupBodyTypeProject CreateGroupBodyType = "project"
+)
+
+func (e CreateGroupBodyType) ToPointer() *CreateGroupBodyType {
+	return &e
+}
+
+// CreateGroupBodyTypeValues returns every known CreateGroupBodyType value in schema order.
+func CreateGroupBodyTypeValues() []CreateGroupBodyType {
+	return []CreateGroupBodyType{
+		CreateGroupBodyTypeGroup,
+		CreateGroupBodyTypeProject,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreateGroupBodyType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "group", "project":
+			return true
+		}
+	}
+	return false
+}
+
 // CreateGroupBodyKind - Kind of the group. When both `kind` and the deprecated `type` are omitted, the group is a `group`.
 // Immutable after creation. `team` is not accepted: teams come from the organization import.
 // `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
 type CreateGroupBodyKind string
 
 const (
-	CreateGroupBodyKindGroup CreateGroupBodyKind = "group"
-	CreateGroupBodyKindTeam  CreateGroupBodyKind = "team"
+	CreateGroupBodyKindGroup   CreateGroupBodyKind = "group"
+	CreateGroupBodyKindTeam    CreateGroupBodyKind = "team"
+	CreateGroupBodyKindProject CreateGroupBodyKind = "project"
 )
 
 func (e CreateGroupBodyKind) ToPointer() *CreateGroupBodyKind {
@@ -21,6 +55,7 @@ func CreateGroupBodyKindValues() []CreateGroupBodyKind {
 	return []CreateGroupBodyKind{
 		CreateGroupBodyKindGroup,
 		CreateGroupBodyKindTeam,
+		CreateGroupBodyKindProject,
 	}
 }
 
@@ -28,7 +63,7 @@ func CreateGroupBodyKindValues() []CreateGroupBodyKind {
 func (e *CreateGroupBodyKind) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "group", "team":
+		case "group", "team", "project":
 			return true
 		}
 	}
@@ -45,7 +80,7 @@ type CreateGroupBody struct {
 	Description *string `json:"description,omitempty"`
 	// Deprecated: use `kind`. Type of the group. Immutable after creation.
 	//
-	Type *CreateGroupType `json:"type,omitempty"`
+	Type *CreateGroupBodyType `json:"type,omitempty"`
 	// Kind of the group. When both `kind` and the deprecated `type` are omitted, the group is a `group`.
 	// Immutable after creation. `team` is not accepted: teams come from the organization import.
 	// `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
@@ -81,7 +116,7 @@ func (c *CreateGroupBody) GetDescription() *string {
 	return c.Description
 }
 
-func (c *CreateGroupBody) GetType() *CreateGroupType {
+func (c *CreateGroupBody) GetType() *CreateGroupBodyType {
 	if c == nil {
 		return nil
 	}

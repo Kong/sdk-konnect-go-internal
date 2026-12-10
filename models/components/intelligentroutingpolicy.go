@@ -70,31 +70,31 @@ func (e *IntelligentRoutingPolicyVersion) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// IntelligentRoutingPolicyCostQualityTradeoff - How cost is weighed against quality when picking a member. `cost` favors the cheapest member,
+// CostQualityTradeoff - How cost is weighed against quality when picking a member. `cost` favors the cheapest member,
 // `quality` the highest-quality member, and `balanced` weighs both.
-type IntelligentRoutingPolicyCostQualityTradeoff string
+type CostQualityTradeoff string
 
 const (
-	IntelligentRoutingPolicyCostQualityTradeoffBalanced IntelligentRoutingPolicyCostQualityTradeoff = "balanced"
-	IntelligentRoutingPolicyCostQualityTradeoffCost     IntelligentRoutingPolicyCostQualityTradeoff = "cost"
-	IntelligentRoutingPolicyCostQualityTradeoffQuality  IntelligentRoutingPolicyCostQualityTradeoff = "quality"
+	CostQualityTradeoffBalanced CostQualityTradeoff = "balanced"
+	CostQualityTradeoffCost     CostQualityTradeoff = "cost"
+	CostQualityTradeoffQuality  CostQualityTradeoff = "quality"
 )
 
-func (e IntelligentRoutingPolicyCostQualityTradeoff) ToPointer() *IntelligentRoutingPolicyCostQualityTradeoff {
+func (e CostQualityTradeoff) ToPointer() *CostQualityTradeoff {
 	return &e
 }
 
-// IntelligentRoutingPolicyCostQualityTradeoffValues returns every known IntelligentRoutingPolicyCostQualityTradeoff value in schema order.
-func IntelligentRoutingPolicyCostQualityTradeoffValues() []IntelligentRoutingPolicyCostQualityTradeoff {
-	return []IntelligentRoutingPolicyCostQualityTradeoff{
-		IntelligentRoutingPolicyCostQualityTradeoffBalanced,
-		IntelligentRoutingPolicyCostQualityTradeoffCost,
-		IntelligentRoutingPolicyCostQualityTradeoffQuality,
+// CostQualityTradeoffValues returns every known CostQualityTradeoff value in schema order.
+func CostQualityTradeoffValues() []CostQualityTradeoff {
+	return []CostQualityTradeoff{
+		CostQualityTradeoffBalanced,
+		CostQualityTradeoffCost,
+		CostQualityTradeoffQuality,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *IntelligentRoutingPolicyCostQualityTradeoff) IsExact() bool {
+func (e *CostQualityTradeoff) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "balanced", "cost", "quality":
@@ -116,7 +116,7 @@ type IntelligentRoutingPolicy struct {
 	// How cost is weighed against quality when picking a member. `cost` favors the cheapest member,
 	// `quality` the highest-quality member, and `balanced` weighs both.
 	//
-	CostQualityTradeoff *IntelligentRoutingPolicyCostQualityTradeoff `default:"balanced" json:"cost_quality_tradeoff"`
+	CostQualityTradeoff *CostQualityTradeoff `default:"balanced" json:"cost_quality_tradeoff"`
 	// The classifier model asked what kind of work a conversation is, discriminated on `type`. If it doesn't
 	// answer in time or its answer can't be used, a member is picked for general work.
 	//
@@ -156,7 +156,7 @@ func (i *IntelligentRoutingPolicy) GetVersion() *IntelligentRoutingPolicyVersion
 	return i.Version
 }
 
-func (i *IntelligentRoutingPolicy) GetCostQualityTradeoff() *IntelligentRoutingPolicyCostQualityTradeoff {
+func (i *IntelligentRoutingPolicy) GetCostQualityTradeoff() *CostQualityTradeoff {
 	if i == nil {
 		return nil
 	}
