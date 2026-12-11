@@ -160693,6 +160693,15 @@ components:
       properties:
         type:
           type: string
+          description: >-
+            The config type. It names the variant of the model instance config
+            values.
+          enum:
+            - gemini_enterprise
+            - anthropic
+            - cohere
+            - mistral
+          x-speakeasy-unknown-values: allow
         schema:
           type: object
           additionalProperties:
@@ -160700,8 +160709,14 @@ components:
     EmptyAiProviderModelConfigSnapshot:
       type: object
       description: An empty configuration, for a provider model that has none.
-      maxProperties: 0
       additionalProperties: false
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - empty
     AiProviderModelSnapshot:
       type: object
       description: >-
@@ -160792,11 +160807,21 @@ components:
               streaming_available: true
         config:
           description: >
-            The provider model's configuration, or an empty object when the
-            model has no configuration.
+            The provider model's configuration. `type` selects the variant.
+            `empty` is the config of a
+
+            provider model that has no config fields.
           oneOf:
             - $ref: '#/components/schemas/AiProviderModelConfigSnapshot'
             - $ref: '#/components/schemas/EmptyAiProviderModelConfigSnapshot'
+          discriminator:
+            propertyName: type
+            mapping:
+              empty: '#/components/schemas/EmptyAiProviderModelConfigSnapshot'
+              gemini_enterprise: '#/components/schemas/AiProviderModelConfigSnapshot'
+              anthropic: '#/components/schemas/AiProviderModelConfigSnapshot'
+              cohere: '#/components/schemas/AiProviderModelConfigSnapshot'
+              mistral: '#/components/schemas/AiProviderModelConfigSnapshot'
         verified_at:
           description: An ISO-8601 timestamp representation of entity verified at date.
           allOf:
@@ -160943,8 +160968,27 @@ components:
                 - openai
                 - ollama
               x-speakeasy-unknown-values: allow
-    DirectModelInstanceConfigValueSnapshot:
+    EmptyModelInstanceConfigValues:
+      type: object
+      description: >-
+        The config of a model instance whose provider model has no config
+        fields.
+      additionalProperties: false
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - empty
+    DirectModelInstanceConfigSnapshot:
+      description: >
+        The config values of a direct model instance. `type` selects the
+        variant. `empty` is the config of a
+
+        model instance whose provider model has no config fields.
       oneOf:
+        - $ref: '#/components/schemas/EmptyModelInstanceConfigValues'
         - $ref: '#/components/schemas/GeminiEnterpriseConfigValues'
         - $ref: '#/components/schemas/AnthropicConfigValues'
         - $ref: '#/components/schemas/CohereConfigValues'
@@ -160952,6 +160996,7 @@ components:
       discriminator:
         propertyName: type
         mapping:
+          empty: '#/components/schemas/EmptyModelInstanceConfigValues'
           gemini_enterprise: '#/components/schemas/GeminiEnterpriseConfigValues'
           anthropic: '#/components/schemas/AnthropicConfigValues'
           cohere: '#/components/schemas/CohereConfigValues'
@@ -160997,9 +161042,7 @@ components:
         provider_model:
           $ref: '#/components/schemas/AiProviderModelSnapshot'
         config:
-          oneOf:
-            - $ref: '#/components/schemas/EmptyAiProviderModelConfigSnapshot'
-            - $ref: '#/components/schemas/DirectModelInstanceConfigValueSnapshot'
+          $ref: '#/components/schemas/DirectModelInstanceConfigSnapshot'
       description: >
         A direct model instance as it was when the revision was cut, with its
         provider account and model
@@ -161016,7 +161059,8 @@ components:
           - claude-sonnet-4-5
         created_at: '2026-10-02T09:30:00.000Z'
         updated_at: '2026-10-20T14:05:00.000Z'
-        config: {}
+        config:
+          type: empty
         provider_account:
           id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
           name: anthropic-prod
@@ -161099,7 +161143,8 @@ components:
           endpoints:
             - path: /v1/messages
               streaming_available: true
-          config: {}
+          config:
+            type: empty
           verified_at: '2026-10-01T00:00:00.000Z'
     DirectModelInstanceMemberSnapshot:
       type: object
@@ -161143,9 +161188,7 @@ components:
         provider_model:
           $ref: '#/components/schemas/AiProviderModelSnapshot'
         config:
-          oneOf:
-            - $ref: '#/components/schemas/EmptyAiProviderModelConfigSnapshot'
-            - $ref: '#/components/schemas/DirectModelInstanceConfigValueSnapshot'
+          $ref: '#/components/schemas/DirectModelInstanceConfigSnapshot'
         upstream_url:
           $ref: '#/components/schemas/ModelInstanceRevisionUpstreamUrl'
       description: >
@@ -161165,7 +161208,8 @@ components:
           - claude-sonnet-4-5
         created_at: '2026-10-02T09:30:00.000Z'
         updated_at: '2026-10-20T14:05:00.000Z'
-        config: {}
+        config:
+          type: empty
         provider_account:
           id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
           name: anthropic-prod
@@ -161262,7 +161306,8 @@ components:
               streaming_available: true
             - path: /v1/messages
               streaming_available: true
-          config: {}
+          config:
+            type: empty
           verified_at: '2026-10-01T00:00:00.000Z'
         upstream_url: https://api.anthropic.com:443
     ModelInstanceMemberSnapshot:
@@ -161373,7 +161418,8 @@ components:
                 - claude-sonnet-4-5
               created_at: '2026-10-02T09:30:00.000Z'
               updated_at: '2026-10-20T14:05:00.000Z'
-              config: {}
+              config:
+                type: empty
               provider_account:
                 id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
                 name: anthropic-prod
@@ -161456,7 +161502,8 @@ components:
                 endpoints:
                   - path: /v1/messages
                     streaming_available: true
-                config: {}
+                config:
+                  type: empty
                 verified_at: '2026-10-01T00:00:00.000Z'
               upstream_url: https://api.anthropic.com:443
           - revision_id: 8d2b4f19-6e03-4a85-b7c1-0f9a3e5d2c47
@@ -161474,7 +161521,8 @@ components:
                 - claude-haiku-4-5
               created_at: '2026-10-02T09:30:00.000Z'
               updated_at: '2026-10-20T14:05:00.000Z'
-              config: {}
+              config:
+                type: empty
               provider_account:
                 id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
                 name: anthropic-prod
@@ -161557,7 +161605,8 @@ components:
                 endpoints:
                   - path: /v1/messages
                     streaming_available: true
-                config: {}
+                config:
+                  type: empty
                 verified_at: '2026-10-01T00:00:00.000Z'
               upstream_url: https://api.anthropic.com:443
         routing_policy:
@@ -170598,7 +170647,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.10.0
+    version: 1.11.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.2
