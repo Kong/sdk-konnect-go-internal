@@ -3,6 +3,7 @@
 package components
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/Kong/sdk-konnect-go/internal/utils"
@@ -87,11 +88,15 @@ func (a *AiProviderModelSnapshotModalities) GetOutput() []string {
 type AiProviderModelSnapshotConfigType string
 
 const (
-	AiProviderModelSnapshotConfigTypeAiProviderModelConfigSnapshot      AiProviderModelSnapshotConfigType = "AiProviderModelConfigSnapshot"
-	AiProviderModelSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot AiProviderModelSnapshotConfigType = "EmptyAiProviderModelConfigSnapshot"
+	AiProviderModelSnapshotConfigTypeEmpty            AiProviderModelSnapshotConfigType = "empty"
+	AiProviderModelSnapshotConfigTypeGeminiEnterprise AiProviderModelSnapshotConfigType = "gemini_enterprise"
+	AiProviderModelSnapshotConfigTypeAnthropic        AiProviderModelSnapshotConfigType = "anthropic"
+	AiProviderModelSnapshotConfigTypeCohere           AiProviderModelSnapshotConfigType = "cohere"
+	AiProviderModelSnapshotConfigTypeMistral          AiProviderModelSnapshotConfigType = "mistral"
 )
 
-// AiProviderModelSnapshotConfig - The provider model's configuration, or an empty object when the model has no configuration.
+// AiProviderModelSnapshotConfig - The provider model's configuration. `type` selects the variant. `empty` is the config of a
+// provider model that has no config fields.
 type AiProviderModelSnapshotConfig struct {
 	AiProviderModelConfigSnapshot      *AiProviderModelConfigSnapshot      `queryParam:"inline" union:"member"`
 	EmptyAiProviderModelConfigSnapshot *EmptyAiProviderModelConfigSnapshot `queryParam:"inline" union:"member"`
@@ -99,21 +104,63 @@ type AiProviderModelSnapshotConfig struct {
 	Type AiProviderModelSnapshotConfigType
 }
 
-func CreateAiProviderModelSnapshotConfigAiProviderModelConfigSnapshot(aiProviderModelConfigSnapshot AiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
-	typ := AiProviderModelSnapshotConfigTypeAiProviderModelConfigSnapshot
+func CreateAiProviderModelSnapshotConfigEmpty(empty EmptyAiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
+	typ := AiProviderModelSnapshotConfigTypeEmpty
+
+	typStr := EmptyAiProviderModelConfigSnapshotType(typ)
+	empty.Type = typStr
 
 	return AiProviderModelSnapshotConfig{
-		AiProviderModelConfigSnapshot: &aiProviderModelConfigSnapshot,
+		EmptyAiProviderModelConfigSnapshot: &empty,
+		Type:                               typ,
+	}
+}
+
+func CreateAiProviderModelSnapshotConfigGeminiEnterprise(geminiEnterprise AiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
+	typ := AiProviderModelSnapshotConfigTypeGeminiEnterprise
+
+	typStr := AiProviderModelConfigSnapshotType(typ)
+	geminiEnterprise.Type = typStr
+
+	return AiProviderModelSnapshotConfig{
+		AiProviderModelConfigSnapshot: &geminiEnterprise,
 		Type:                          typ,
 	}
 }
 
-func CreateAiProviderModelSnapshotConfigEmptyAiProviderModelConfigSnapshot(emptyAiProviderModelConfigSnapshot EmptyAiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
-	typ := AiProviderModelSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot
+func CreateAiProviderModelSnapshotConfigAnthropic(anthropic AiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
+	typ := AiProviderModelSnapshotConfigTypeAnthropic
+
+	typStr := AiProviderModelConfigSnapshotType(typ)
+	anthropic.Type = typStr
 
 	return AiProviderModelSnapshotConfig{
-		EmptyAiProviderModelConfigSnapshot: &emptyAiProviderModelConfigSnapshot,
-		Type:                               typ,
+		AiProviderModelConfigSnapshot: &anthropic,
+		Type:                          typ,
+	}
+}
+
+func CreateAiProviderModelSnapshotConfigCohere(cohere AiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
+	typ := AiProviderModelSnapshotConfigTypeCohere
+
+	typStr := AiProviderModelConfigSnapshotType(typ)
+	cohere.Type = typStr
+
+	return AiProviderModelSnapshotConfig{
+		AiProviderModelConfigSnapshot: &cohere,
+		Type:                          typ,
+	}
+}
+
+func CreateAiProviderModelSnapshotConfigMistral(mistral AiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
+	typ := AiProviderModelSnapshotConfigTypeMistral
+
+	typStr := AiProviderModelConfigSnapshotType(typ)
+	mistral.Type = typStr
+
+	return AiProviderModelSnapshotConfig{
+		AiProviderModelConfigSnapshot: &mistral,
+		Type:                          typ,
 	}
 }
 
@@ -126,17 +173,60 @@ func (u *AiProviderModelSnapshotConfig) UnmarshalJSON(data []byte) (err error) {
 		}
 	}()
 
-	var aiProviderModelConfigSnapshot AiProviderModelConfigSnapshot = AiProviderModelConfigSnapshot{}
-	if err := utils.UnmarshalJSON(data, &aiProviderModelConfigSnapshot, "", true, nil); err == nil {
-		u.AiProviderModelConfigSnapshot = &aiProviderModelConfigSnapshot
-		u.Type = AiProviderModelSnapshotConfigTypeAiProviderModelConfigSnapshot
-		return nil
+	type discriminator struct {
+		Type string `json:"type"`
 	}
 
-	var emptyAiProviderModelConfigSnapshot EmptyAiProviderModelConfigSnapshot = EmptyAiProviderModelConfigSnapshot{}
-	if err := utils.UnmarshalJSON(data, &emptyAiProviderModelConfigSnapshot, "", true, nil); err == nil {
-		u.EmptyAiProviderModelConfigSnapshot = &emptyAiProviderModelConfigSnapshot
-		u.Type = AiProviderModelSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot
+	dis := new(discriminator)
+	if err := json.Unmarshal(data, &dis); err != nil {
+		return fmt.Errorf("could not unmarshal discriminator: %w", err)
+	}
+
+	switch dis.Type {
+	case "empty":
+		emptyAiProviderModelConfigSnapshot := new(EmptyAiProviderModelConfigSnapshot)
+		if err := utils.UnmarshalJSON(data, &emptyAiProviderModelConfigSnapshot, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == empty) type EmptyAiProviderModelConfigSnapshot within AiProviderModelSnapshotConfig: %w", string(data), err)
+		}
+
+		u.EmptyAiProviderModelConfigSnapshot = emptyAiProviderModelConfigSnapshot
+		u.Type = AiProviderModelSnapshotConfigTypeEmpty
+		return nil
+	case "gemini_enterprise":
+		aiProviderModelConfigSnapshot := new(AiProviderModelConfigSnapshot)
+		if err := utils.UnmarshalJSON(data, &aiProviderModelConfigSnapshot, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == gemini_enterprise) type AiProviderModelConfigSnapshot within AiProviderModelSnapshotConfig: %w", string(data), err)
+		}
+
+		u.AiProviderModelConfigSnapshot = aiProviderModelConfigSnapshot
+		u.Type = AiProviderModelSnapshotConfigTypeGeminiEnterprise
+		return nil
+	case "anthropic":
+		aiProviderModelConfigSnapshot := new(AiProviderModelConfigSnapshot)
+		if err := utils.UnmarshalJSON(data, &aiProviderModelConfigSnapshot, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == anthropic) type AiProviderModelConfigSnapshot within AiProviderModelSnapshotConfig: %w", string(data), err)
+		}
+
+		u.AiProviderModelConfigSnapshot = aiProviderModelConfigSnapshot
+		u.Type = AiProviderModelSnapshotConfigTypeAnthropic
+		return nil
+	case "cohere":
+		aiProviderModelConfigSnapshot := new(AiProviderModelConfigSnapshot)
+		if err := utils.UnmarshalJSON(data, &aiProviderModelConfigSnapshot, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == cohere) type AiProviderModelConfigSnapshot within AiProviderModelSnapshotConfig: %w", string(data), err)
+		}
+
+		u.AiProviderModelConfigSnapshot = aiProviderModelConfigSnapshot
+		u.Type = AiProviderModelSnapshotConfigTypeCohere
+		return nil
+	case "mistral":
+		aiProviderModelConfigSnapshot := new(AiProviderModelConfigSnapshot)
+		if err := utils.UnmarshalJSON(data, &aiProviderModelConfigSnapshot, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mistral) type AiProviderModelConfigSnapshot within AiProviderModelSnapshotConfig: %w", string(data), err)
+		}
+
+		u.AiProviderModelConfigSnapshot = aiProviderModelConfigSnapshot
+		u.Type = AiProviderModelSnapshotConfigTypeMistral
 		return nil
 	}
 
@@ -173,7 +263,8 @@ type AiProviderModelSnapshot struct {
 	// Model modalities.
 	Modalities AiProviderModelSnapshotModalities `json:"modalities"`
 	Endpoints  []ProviderModelEndpointsSnapshot  `json:"endpoints"`
-	// The provider model's configuration, or an empty object when the model has no configuration.
+	// The provider model's configuration. `type` selects the variant. `empty` is the config of a
+	// provider model that has no config fields.
 	//
 	Config AiProviderModelSnapshotConfig `json:"config"`
 	// An ISO-8601 timestamp representation of entity verified at date.
@@ -252,6 +343,26 @@ func (a *AiProviderModelSnapshot) GetConfig() AiProviderModelSnapshotConfig {
 		return AiProviderModelSnapshotConfig{}
 	}
 	return a.Config
+}
+
+func (a *AiProviderModelSnapshot) GetConfigEmpty() *EmptyAiProviderModelConfigSnapshot {
+	return a.GetConfig().EmptyAiProviderModelConfigSnapshot
+}
+
+func (a *AiProviderModelSnapshot) GetConfigGeminiEnterprise() *AiProviderModelConfigSnapshot {
+	return a.GetConfig().AiProviderModelConfigSnapshot
+}
+
+func (a *AiProviderModelSnapshot) GetConfigAnthropic() *AiProviderModelConfigSnapshot {
+	return a.GetConfig().AiProviderModelConfigSnapshot
+}
+
+func (a *AiProviderModelSnapshot) GetConfigCohere() *AiProviderModelConfigSnapshot {
+	return a.GetConfig().AiProviderModelConfigSnapshot
+}
+
+func (a *AiProviderModelSnapshot) GetConfigMistral() *AiProviderModelConfigSnapshot {
+	return a.GetConfig().AiProviderModelConfigSnapshot
 }
 
 func (a *AiProviderModelSnapshot) GetVerifiedAt() time.Time {

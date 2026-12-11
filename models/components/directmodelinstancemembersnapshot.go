@@ -4,7 +4,6 @@ package components
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 	"time"
@@ -41,76 +40,6 @@ func (e *DirectModelInstanceMemberSnapshotType) UnmarshalJSON(data []byte) error
 	}
 }
 
-type DirectModelInstanceMemberSnapshotConfigType string
-
-const (
-	DirectModelInstanceMemberSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot     DirectModelInstanceMemberSnapshotConfigType = "EmptyAiProviderModelConfigSnapshot"
-	DirectModelInstanceMemberSnapshotConfigTypeDirectModelInstanceConfigValueSnapshot DirectModelInstanceMemberSnapshotConfigType = "DirectModelInstanceConfigValueSnapshot"
-)
-
-type DirectModelInstanceMemberSnapshotConfig struct {
-	EmptyAiProviderModelConfigSnapshot     *EmptyAiProviderModelConfigSnapshot     `queryParam:"inline" union:"member"`
-	DirectModelInstanceConfigValueSnapshot *DirectModelInstanceConfigValueSnapshot `queryParam:"inline" union:"member"`
-
-	Type DirectModelInstanceMemberSnapshotConfigType
-}
-
-func CreateDirectModelInstanceMemberSnapshotConfigEmptyAiProviderModelConfigSnapshot(emptyAiProviderModelConfigSnapshot EmptyAiProviderModelConfigSnapshot) DirectModelInstanceMemberSnapshotConfig {
-	typ := DirectModelInstanceMemberSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot
-
-	return DirectModelInstanceMemberSnapshotConfig{
-		EmptyAiProviderModelConfigSnapshot: &emptyAiProviderModelConfigSnapshot,
-		Type:                               typ,
-	}
-}
-
-func CreateDirectModelInstanceMemberSnapshotConfigDirectModelInstanceConfigValueSnapshot(directModelInstanceConfigValueSnapshot DirectModelInstanceConfigValueSnapshot) DirectModelInstanceMemberSnapshotConfig {
-	typ := DirectModelInstanceMemberSnapshotConfigTypeDirectModelInstanceConfigValueSnapshot
-
-	return DirectModelInstanceMemberSnapshotConfig{
-		DirectModelInstanceConfigValueSnapshot: &directModelInstanceConfigValueSnapshot,
-		Type:                                   typ,
-	}
-}
-
-func (u *DirectModelInstanceMemberSnapshotConfig) UnmarshalJSON(data []byte) (err error) {
-	previous := *u
-	*u = DirectModelInstanceMemberSnapshotConfig{}
-	defer func() {
-		if err != nil {
-			*u = previous
-		}
-	}()
-
-	var emptyAiProviderModelConfigSnapshot EmptyAiProviderModelConfigSnapshot = EmptyAiProviderModelConfigSnapshot{}
-	if err := utils.UnmarshalJSON(data, &emptyAiProviderModelConfigSnapshot, "", true, nil); err == nil {
-		u.EmptyAiProviderModelConfigSnapshot = &emptyAiProviderModelConfigSnapshot
-		u.Type = DirectModelInstanceMemberSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot
-		return nil
-	}
-
-	var directModelInstanceConfigValueSnapshot DirectModelInstanceConfigValueSnapshot = DirectModelInstanceConfigValueSnapshot{}
-	if err := utils.UnmarshalJSON(data, &directModelInstanceConfigValueSnapshot, "", true, nil); err == nil {
-		u.DirectModelInstanceConfigValueSnapshot = &directModelInstanceConfigValueSnapshot
-		u.Type = DirectModelInstanceMemberSnapshotConfigTypeDirectModelInstanceConfigValueSnapshot
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DirectModelInstanceMemberSnapshotConfig", string(data))
-}
-
-func (u DirectModelInstanceMemberSnapshotConfig) MarshalJSON() ([]byte, error) {
-	if u.EmptyAiProviderModelConfigSnapshot != nil {
-		return utils.MarshalJSON(u.EmptyAiProviderModelConfigSnapshot, "", true)
-	}
-
-	if u.DirectModelInstanceConfigValueSnapshot != nil {
-		return utils.MarshalJSON(u.DirectModelInstanceConfigValueSnapshot, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type DirectModelInstanceMemberSnapshotConfig: all fields are null")
-}
-
 // DirectModelInstanceMemberSnapshot - A direct model instance resolved as a member of a virtual model instance. It carries its own
 // `upstream_url`, since each member of a virtual instance resolves its own upstream.
 type DirectModelInstanceMemberSnapshot struct {
@@ -140,8 +69,11 @@ type DirectModelInstanceMemberSnapshot struct {
 	//
 	ProviderAccount ProviderAccountSnapshot `json:"provider_account"`
 	// A model offered by a model library provider, with its provider and model resolved.
-	ProviderModel AiProviderModelSnapshot                 `json:"provider_model"`
-	Config        DirectModelInstanceMemberSnapshotConfig `json:"config"`
+	ProviderModel AiProviderModelSnapshot `json:"provider_model"`
+	// The config values of a direct model instance. `type` selects the variant. `empty` is the config of a
+	// model instance whose provider model has no config fields.
+	//
+	Config DirectModelInstanceConfigSnapshot `json:"config"`
 	// The upstream URL the instance calls, derived from the provider's upstream URL with the provider
 	// account's upstream config filled into any templated variables.
 	//
@@ -229,11 +161,31 @@ func (d *DirectModelInstanceMemberSnapshot) GetProviderModel() AiProviderModelSn
 	return d.ProviderModel
 }
 
-func (d *DirectModelInstanceMemberSnapshot) GetConfig() DirectModelInstanceMemberSnapshotConfig {
+func (d *DirectModelInstanceMemberSnapshot) GetConfig() DirectModelInstanceConfigSnapshot {
 	if d == nil {
-		return DirectModelInstanceMemberSnapshotConfig{}
+		return DirectModelInstanceConfigSnapshot{}
 	}
 	return d.Config
+}
+
+func (d *DirectModelInstanceMemberSnapshot) GetConfigEmpty() *EmptyModelInstanceConfigValues {
+	return d.GetConfig().EmptyModelInstanceConfigValues
+}
+
+func (d *DirectModelInstanceMemberSnapshot) GetConfigGeminiEnterprise() *GeminiEnterpriseConfigValues {
+	return d.GetConfig().GeminiEnterpriseConfigValues
+}
+
+func (d *DirectModelInstanceMemberSnapshot) GetConfigAnthropic() *AnthropicConfigValues {
+	return d.GetConfig().AnthropicConfigValues
+}
+
+func (d *DirectModelInstanceMemberSnapshot) GetConfigCohere() *CohereConfigValues {
+	return d.GetConfig().CohereConfigValues
+}
+
+func (d *DirectModelInstanceMemberSnapshot) GetConfigMistral() *MistralConfigValues {
+	return d.GetConfig().MistralConfigValues
 }
 
 func (d *DirectModelInstanceMemberSnapshot) GetUpstreamURL() string {
