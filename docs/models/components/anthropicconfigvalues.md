@@ -1,0 +1,9 @@
+# AnthropicConfigValues
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `Type`                                                                                           | [components.AnthropicConfigValuesType](../../models/components/anthropicconfigvaluestype.md)     | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `Values`                                                                                         | [components.AnthropicConfigValuesValues](../../models/components/anthropicconfigvaluesvalues.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
