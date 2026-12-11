@@ -92,10 +92,6 @@ func (e *AIGatewayModelModelConfigResponseStreaming) IsExact() bool {
 type AIGatewayModelModelConfigModel struct {
 	// Display the model name selected in the X-Kong-LLM-Model response header
 	NameHeader *bool `default:"true" json:"name_header"`
-	// Whether the model is included when listing the models available through the gateway. Set to `false` to hide the model from the list while still serving requests for it.
-	//
-	// **Requires a minimum runtime version of `2.4`**.
-	Listed *bool `default:"true" json:"listed"`
 }
 
 func (a AIGatewayModelModelConfigModel) MarshalJSON() ([]byte, error) {
@@ -116,13 +112,6 @@ func (a *AIGatewayModelModelConfigModel) GetNameHeader() *bool {
 	return a.NameHeader
 }
 
-func (a *AIGatewayModelModelConfigModel) GetListed() *bool {
-	if a == nil {
-		return nil
-	}
-	return a.Listed
-}
-
 // AIGatewayModelModelConfigOutput - Routing, logging, and load balancing configuration for the model.
 type AIGatewayModelModelConfigOutput struct {
 	// The route of the model.
@@ -138,6 +127,10 @@ type AIGatewayModelModelConfigOutput struct {
 	//
 	MaxRequestBodySize *int64                          `json:"max_request_body_size,omitempty"`
 	Model              *AIGatewayModelModelConfigModel `json:"model,omitempty"`
+	// Whether the model is included when listing the models available through the gateway. Set to `false` to hide the model from the list while still serving requests for it.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Listed *bool `default:"true" json:"listed"`
 	// Configuration for a model's load balancer when multiple target models are configured.
 	Balancer *AIGatewayModelBalancerConfigOutput `json:"balancer,omitempty"`
 	// HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider.
@@ -188,6 +181,13 @@ func (a *AIGatewayModelModelConfigOutput) GetModel() *AIGatewayModelModelConfigM
 		return nil
 	}
 	return a.Model
+}
+
+func (a *AIGatewayModelModelConfigOutput) GetListed() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Listed
 }
 
 func (a *AIGatewayModelModelConfigOutput) GetBalancer() *AIGatewayModelBalancerConfigOutput {
@@ -275,6 +275,10 @@ type AIGatewayModelModelConfig struct {
 	//
 	MaxRequestBodySize *int64                          `json:"max_request_body_size,omitempty"`
 	Model              *AIGatewayModelModelConfigModel `json:"model,omitempty"`
+	// Whether the model is included when listing the models available through the gateway. Set to `false` to hide the model from the list while still serving requests for it.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Listed *bool `default:"true" json:"listed"`
 	// Configuration for a model's load balancer when multiple target models are configured.
 	Balancer *AIGatewayModelBalancerConfig `json:"balancer,omitempty"`
 	// HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider.
@@ -325,6 +329,13 @@ func (a *AIGatewayModelModelConfig) GetModel() *AIGatewayModelModelConfigModel {
 		return nil
 	}
 	return a.Model
+}
+
+func (a *AIGatewayModelModelConfig) GetListed() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Listed
 }
 
 func (a *AIGatewayModelModelConfig) GetBalancer() *AIGatewayModelBalancerConfig {
