@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Konnect API - Go Internal SDK
-  version: 3.22.4
+  version: 3.23.0
   description: The Konnect platform API
   contact:
     name: Kong Inc
@@ -3201,6 +3201,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/IdentityNotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
       description: >-
         Deletes the specified system account. Returns 404 if the requested
         account was not found.
@@ -159819,33 +159821,6 @@ components:
         pattern: ^[A-Za-z0-9._/:-]+$
       example:
         - glm-5.3-flash
-    ModelInstanceConfig:
-      type: object
-      description: >
-        Values for the config fields the provider model declares in `config`,
-        such as a project ID used in the
-
-        provider model's endpoints. Every required field must be set, and each
-        value must match the field's
-
-        `type`. A missing required field, a field the provider model does not
-        declare, or a value of the wrong
-
-        type returns 400. Can be empty.
-      additionalProperties:
-        $ref: '#/components/schemas/ModelInstanceConfigValue'
-      example:
-        project_id: my-gcp-project
-        location: us-central1
-    ModelInstanceConfigValue:
-      description: The value of a config field.
-      oneOf:
-        - type: string
-          example: us-central1
-        - type: number
-          example: 3600
-        - type: boolean
-          example: true
     ModelInstanceMemberWeight:
       type: integer
       description: >
@@ -160593,6 +160568,133 @@ components:
           type: string
         streaming_available:
           type: boolean
+    ProviderModelStringConfigSnapshot:
+      type: object
+      required:
+        - display_name
+        - description
+        - required
+        - type
+      properties:
+        display_name:
+          type: string
+          description: User friendly name of the configuration field.
+        description:
+          type: string
+          description: Brief description of the configuration field.
+        required:
+          type: boolean
+          description: Denotes whether the config field is a required value.
+        type:
+          type: string
+          description: The field type of the config value.
+          enum:
+            - string
+        enum:
+          type: array
+          description: The allowed values for the config field.
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+        default:
+          type: string
+          description: >-
+            The default value for the config field. When `enum` is set, it must
+            be one of its values.
+      title: ProviderModelStringConfigSnapshot
+      description: >-
+        Defines a string config field, optionally limited to a fixed set of
+        values.
+    ProviderModelBooleanConfigSnapshot:
+      type: object
+      required:
+        - display_name
+        - description
+        - required
+        - type
+      properties:
+        display_name:
+          type: string
+          description: User friendly name of the configuration field.
+        description:
+          type: string
+          description: Brief description of the configuration field.
+        required:
+          type: boolean
+          description: Denotes whether the config field is a required value.
+        type:
+          type: string
+          description: The field type of the config value.
+          enum:
+            - boolean
+        default:
+          type: boolean
+          description: The default value for the config field.
+      title: ProviderModelBooleanConfigSnapshot
+      description: Defines a boolean config field.
+    ProviderModelNumberConfigSnapshot:
+      type: object
+      required:
+        - display_name
+        - description
+        - required
+        - type
+      properties:
+        display_name:
+          type: string
+          description: User friendly name of the configuration field.
+        description:
+          type: string
+          description: Brief description of the configuration field.
+        required:
+          type: boolean
+          description: Denotes whether the config field is a required value.
+        type:
+          type: string
+          description: The field type of the config value.
+          enum:
+            - number
+        default:
+          type: number
+          description: The default value for the config field.
+      title: ProviderModelNumberConfigSnapshot
+      description: Defines a number config field.
+    ProviderModelConfigSnapshot:
+      description: >
+        A config field of a provider model. The type of `default` matches the
+        field's `type`, and only
+
+        `string` fields can be limited to a fixed set of values with `enum`.
+      oneOf:
+        - $ref: '#/components/schemas/ProviderModelStringConfigSnapshot'
+        - $ref: '#/components/schemas/ProviderModelBooleanConfigSnapshot'
+        - $ref: '#/components/schemas/ProviderModelNumberConfigSnapshot'
+      discriminator:
+        propertyName: type
+        mapping:
+          string: '#/components/schemas/ProviderModelStringConfigSnapshot'
+          boolean: '#/components/schemas/ProviderModelBooleanConfigSnapshot'
+          number: '#/components/schemas/ProviderModelNumberConfigSnapshot'
+    AiProviderModelConfigSnapshot:
+      type: object
+      description: The configuration schema of a provider model.
+      additionalProperties: false
+      required:
+        - type
+        - schema
+      properties:
+        type:
+          type: string
+        schema:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/ProviderModelConfigSnapshot'
+    EmptyAiProviderModelConfigSnapshot:
+      type: object
+      description: An empty configuration, for a provider model that has none.
+      maxProperties: 0
+      additionalProperties: false
     AiProviderModelSnapshot:
       type: object
       description: >-
@@ -160607,6 +160709,7 @@ components:
         - limit
         - modalities
         - endpoints
+        - config
         - verified_at
       properties:
         id:
@@ -160680,6 +160783,13 @@ components:
           example:
             - path: /chat/completions
               streaming_available: true
+        config:
+          description: >
+            The provider model's configuration, or an empty object when the
+            model has no configuration.
+          oneOf:
+            - $ref: '#/components/schemas/AiProviderModelConfigSnapshot'
+            - $ref: '#/components/schemas/EmptyAiProviderModelConfigSnapshot'
         verified_at:
           description: An ISO-8601 timestamp representation of entity verified at date.
           allOf:
@@ -160742,6 +160852,103 @@ components:
           $ref: '#/components/schemas/AiProviderAccountUpstreamConfig'
         provider:
           $ref: '#/components/schemas/AiProviderSnapshot'
+    GeminiEnterpriseConfigValues:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - values
+      properties:
+        type:
+          type: string
+          enum:
+            - gemini_enterprise
+        values:
+          type: object
+          additionalProperties: true
+          properties:
+            project_id:
+              type: string
+            publisher:
+              type: string
+            location:
+              type: string
+    AnthropicConfigValues:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - values
+      properties:
+        type:
+          type: string
+          enum:
+            - anthropic
+        values:
+          type: object
+          additionalProperties: true
+          properties:
+            api_version:
+              type: string
+              enum:
+                - '2023-06-01'
+                - '2023-01-01'
+              x-speakeasy-unknown-values: allow
+    CohereConfigValues:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - values
+      properties:
+        type:
+          type: string
+          enum:
+            - cohere
+        values:
+          type: object
+          additionalProperties: true
+          properties:
+            api_version:
+              type: string
+              enum:
+                - v1
+                - v2
+              x-speakeasy-unknown-values: allow
+    MistralConfigValues:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - values
+      properties:
+        type:
+          type: string
+          enum:
+            - mistral
+        values:
+          type: object
+          additionalProperties: true
+          properties:
+            format:
+              type: string
+              enum:
+                - openai
+                - ollama
+              x-speakeasy-unknown-values: allow
+    DirectModelInstanceConfigValueSnapshot:
+      oneOf:
+        - $ref: '#/components/schemas/GeminiEnterpriseConfigValues'
+        - $ref: '#/components/schemas/AnthropicConfigValues'
+        - $ref: '#/components/schemas/CohereConfigValues'
+        - $ref: '#/components/schemas/MistralConfigValues'
+      discriminator:
+        propertyName: type
+        mapping:
+          gemini_enterprise: '#/components/schemas/GeminiEnterpriseConfigValues'
+          anthropic: '#/components/schemas/AnthropicConfigValues'
+          cohere: '#/components/schemas/CohereConfigValues'
+          mistral: '#/components/schemas/MistralConfigValues'
     DirectModelInstanceSnapshot:
       type: object
       required:
@@ -160755,6 +160962,7 @@ components:
         - type
         - provider_account
         - provider_model
+        - config
       properties:
         id:
           type: string
@@ -160782,7 +160990,9 @@ components:
         provider_model:
           $ref: '#/components/schemas/AiProviderModelSnapshot'
         config:
-          $ref: '#/components/schemas/ModelInstanceConfig'
+          oneOf:
+            - $ref: '#/components/schemas/EmptyAiProviderModelConfigSnapshot'
+            - $ref: '#/components/schemas/DirectModelInstanceConfigValueSnapshot'
       description: >
         A direct model instance as it was when the revision was cut, with its
         provider account and model
@@ -160799,6 +161009,7 @@ components:
           - claude-sonnet-4-5
         created_at: '2026-10-02T09:30:00.000Z'
         updated_at: '2026-10-20T14:05:00.000Z'
+        config: {}
         provider_account:
           id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
           name: anthropic-prod
@@ -160881,6 +161092,7 @@ components:
           endpoints:
             - path: /v1/messages
               streaming_available: true
+          config: {}
           verified_at: '2026-10-01T00:00:00.000Z'
     DirectModelInstanceMemberSnapshot:
       type: object
@@ -160895,6 +161107,7 @@ components:
         - type
         - provider_account
         - provider_model
+        - config
         - upstream_url
       properties:
         id:
@@ -160923,7 +161136,9 @@ components:
         provider_model:
           $ref: '#/components/schemas/AiProviderModelSnapshot'
         config:
-          $ref: '#/components/schemas/ModelInstanceConfig'
+          oneOf:
+            - $ref: '#/components/schemas/EmptyAiProviderModelConfigSnapshot'
+            - $ref: '#/components/schemas/DirectModelInstanceConfigValueSnapshot'
         upstream_url:
           $ref: '#/components/schemas/ModelInstanceRevisionUpstreamUrl'
       description: >
@@ -160943,6 +161158,7 @@ components:
           - claude-sonnet-4-5
         created_at: '2026-10-02T09:30:00.000Z'
         updated_at: '2026-10-20T14:05:00.000Z'
+        config: {}
         provider_account:
           id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
           name: anthropic-prod
@@ -161039,6 +161255,7 @@ components:
               streaming_available: true
             - path: /v1/messages
               streaming_available: true
+          config: {}
           verified_at: '2026-10-01T00:00:00.000Z'
         upstream_url: https://api.anthropic.com:443
     ModelInstanceMemberSnapshot:
@@ -161149,6 +161366,7 @@ components:
                 - claude-sonnet-4-5
               created_at: '2026-10-02T09:30:00.000Z'
               updated_at: '2026-10-20T14:05:00.000Z'
+              config: {}
               provider_account:
                 id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
                 name: anthropic-prod
@@ -161231,6 +161449,7 @@ components:
                 endpoints:
                   - path: /v1/messages
                     streaming_available: true
+                config: {}
                 verified_at: '2026-10-01T00:00:00.000Z'
               upstream_url: https://api.anthropic.com:443
           - revision_id: 8d2b4f19-6e03-4a85-b7c1-0f9a3e5d2c47
@@ -161248,6 +161467,7 @@ components:
                 - claude-haiku-4-5
               created_at: '2026-10-02T09:30:00.000Z'
               updated_at: '2026-10-20T14:05:00.000Z'
+              config: {}
               provider_account:
                 id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
                 name: anthropic-prod
@@ -161330,6 +161550,7 @@ components:
                 endpoints:
                   - path: /v1/messages
                     streaming_available: true
+                config: {}
                 verified_at: '2026-10-01T00:00:00.000Z'
               upstream_url: https://api.anthropic.com:443
         routing_policy:
@@ -170329,8 +170550,9 @@ x-input-schemas:
     version: 0.12.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.23
+    version: 2.4.26
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
+    x-latest-public-runtime-version: '2.3'
   - title: Konnect Analytics Dashboards
     version: 2.4.0
     path: src/konnect/definitions/analytics-dashboards/v2/openapi.yaml
@@ -170352,8 +170574,9 @@ x-input-schemas:
   - title: Konnect Control Planes Configuration for Event Gateways
     version: 1.4.0
     path: src/konnect/definitions/houdini-event-gateways/v1/openapi.yaml
+    x-latest-public-runtime-version: '1.3'
   - title: Konnect Identity
-    version: 3.14.0
+    version: 3.15.0
     path: src/konnect/definitions/identity/v3/openapi.yaml
   - title: Konnect Kong Identity admin api
     version: 1.41.1
@@ -170368,13 +170591,13 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.9.1
+    version: 1.10.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.2
     path: src/konnect/definitions/notification-hub/v1/openapi.yaml
   - title: Portal Management V3
-    version: 3.22.4
+    version: 3.23.0
     path: src/konnect/definitions/portal-management/v3/openapi.yaml
   - title: Konnect Service Catalog
     version: 1.3.4

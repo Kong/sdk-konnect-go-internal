@@ -1,0 +1,9 @@
+# GeminiEnterpriseConfigValues
+
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `Type`                                                                                                         | [components.GeminiEnterpriseConfigValuesType](../../models/components/geminienterpriseconfigvaluestype.md)     | :heavy_check_mark:                                                                                             | N/A                                                                                                            |
+| `Values`                                                                                                       | [components.GeminiEnterpriseConfigValuesValues](../../models/components/geminienterpriseconfigvaluesvalues.md) | :heavy_check_mark:                                                                                             | N/A                                                                                                            |

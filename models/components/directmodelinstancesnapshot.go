@@ -4,6 +4,7 @@ package components
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 	"time"
@@ -40,6 +41,76 @@ func (e *DirectModelInstanceSnapshotType) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type DirectModelInstanceSnapshotConfigType string
+
+const (
+	DirectModelInstanceSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot     DirectModelInstanceSnapshotConfigType = "EmptyAiProviderModelConfigSnapshot"
+	DirectModelInstanceSnapshotConfigTypeDirectModelInstanceConfigValueSnapshot DirectModelInstanceSnapshotConfigType = "DirectModelInstanceConfigValueSnapshot"
+)
+
+type DirectModelInstanceSnapshotConfig struct {
+	EmptyAiProviderModelConfigSnapshot     *EmptyAiProviderModelConfigSnapshot     `queryParam:"inline" union:"member"`
+	DirectModelInstanceConfigValueSnapshot *DirectModelInstanceConfigValueSnapshot `queryParam:"inline" union:"member"`
+
+	Type DirectModelInstanceSnapshotConfigType
+}
+
+func CreateDirectModelInstanceSnapshotConfigEmptyAiProviderModelConfigSnapshot(emptyAiProviderModelConfigSnapshot EmptyAiProviderModelConfigSnapshot) DirectModelInstanceSnapshotConfig {
+	typ := DirectModelInstanceSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot
+
+	return DirectModelInstanceSnapshotConfig{
+		EmptyAiProviderModelConfigSnapshot: &emptyAiProviderModelConfigSnapshot,
+		Type:                               typ,
+	}
+}
+
+func CreateDirectModelInstanceSnapshotConfigDirectModelInstanceConfigValueSnapshot(directModelInstanceConfigValueSnapshot DirectModelInstanceConfigValueSnapshot) DirectModelInstanceSnapshotConfig {
+	typ := DirectModelInstanceSnapshotConfigTypeDirectModelInstanceConfigValueSnapshot
+
+	return DirectModelInstanceSnapshotConfig{
+		DirectModelInstanceConfigValueSnapshot: &directModelInstanceConfigValueSnapshot,
+		Type:                                   typ,
+	}
+}
+
+func (u *DirectModelInstanceSnapshotConfig) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DirectModelInstanceSnapshotConfig{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var emptyAiProviderModelConfigSnapshot EmptyAiProviderModelConfigSnapshot = EmptyAiProviderModelConfigSnapshot{}
+	if err := utils.UnmarshalJSON(data, &emptyAiProviderModelConfigSnapshot, "", true, nil); err == nil {
+		u.EmptyAiProviderModelConfigSnapshot = &emptyAiProviderModelConfigSnapshot
+		u.Type = DirectModelInstanceSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot
+		return nil
+	}
+
+	var directModelInstanceConfigValueSnapshot DirectModelInstanceConfigValueSnapshot = DirectModelInstanceConfigValueSnapshot{}
+	if err := utils.UnmarshalJSON(data, &directModelInstanceConfigValueSnapshot, "", true, nil); err == nil {
+		u.DirectModelInstanceConfigValueSnapshot = &directModelInstanceConfigValueSnapshot
+		u.Type = DirectModelInstanceSnapshotConfigTypeDirectModelInstanceConfigValueSnapshot
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DirectModelInstanceSnapshotConfig", string(data))
+}
+
+func (u DirectModelInstanceSnapshotConfig) MarshalJSON() ([]byte, error) {
+	if u.EmptyAiProviderModelConfigSnapshot != nil {
+		return utils.MarshalJSON(u.EmptyAiProviderModelConfigSnapshot, "", true)
+	}
+
+	if u.DirectModelInstanceConfigValueSnapshot != nil {
+		return utils.MarshalJSON(u.DirectModelInstanceConfigValueSnapshot, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DirectModelInstanceSnapshotConfig: all fields are null")
+}
+
 // DirectModelInstanceSnapshot - A direct model instance as it was when the revision was cut, with its provider account and model
 // library provider model resolved in place.
 type DirectModelInstanceSnapshot struct {
@@ -69,13 +140,8 @@ type DirectModelInstanceSnapshot struct {
 	//
 	ProviderAccount ProviderAccountSnapshot `json:"provider_account"`
 	// A model offered by a model library provider, with its provider and model resolved.
-	ProviderModel AiProviderModelSnapshot `json:"provider_model"`
-	// Values for the config fields the provider model declares in `config`, such as a project ID used in the
-	// provider model's endpoints. Every required field must be set, and each value must match the field's
-	// `type`. A missing required field, a field the provider model does not declare, or a value of the wrong
-	// type returns 400. Can be empty.
-	//
-	Config map[string]ModelInstanceConfigValue `json:"config,omitempty"`
+	ProviderModel AiProviderModelSnapshot           `json:"provider_model"`
+	Config        DirectModelInstanceSnapshotConfig `json:"config"`
 }
 
 func (d DirectModelInstanceSnapshot) MarshalJSON() ([]byte, error) {
@@ -83,7 +149,7 @@ func (d DirectModelInstanceSnapshot) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DirectModelInstanceSnapshot) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"id", "name", "display_name", "labels", "aliases", "created_at", "updated_at", "type", "provider_account", "provider_model"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"id", "name", "display_name", "labels", "aliases", "created_at", "updated_at", "type", "provider_account", "provider_model", "config"}); err != nil {
 		return err
 	}
 	return nil
@@ -159,9 +225,9 @@ func (d *DirectModelInstanceSnapshot) GetProviderModel() AiProviderModelSnapshot
 	return d.ProviderModel
 }
 
-func (d *DirectModelInstanceSnapshot) GetConfig() map[string]ModelInstanceConfigValue {
+func (d *DirectModelInstanceSnapshot) GetConfig() DirectModelInstanceSnapshotConfig {
 	if d == nil {
-		return nil
+		return DirectModelInstanceSnapshotConfig{}
 	}
 	return d.Config
 }

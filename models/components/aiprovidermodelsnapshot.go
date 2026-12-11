@@ -3,6 +3,8 @@
 package components
 
 import (
+	"errors"
+	"fmt"
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 	"time"
 )
@@ -82,6 +84,77 @@ func (a *AiProviderModelSnapshotModalities) GetOutput() []string {
 	return a.Output
 }
 
+type AiProviderModelSnapshotConfigType string
+
+const (
+	AiProviderModelSnapshotConfigTypeAiProviderModelConfigSnapshot      AiProviderModelSnapshotConfigType = "AiProviderModelConfigSnapshot"
+	AiProviderModelSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot AiProviderModelSnapshotConfigType = "EmptyAiProviderModelConfigSnapshot"
+)
+
+// AiProviderModelSnapshotConfig - The provider model's configuration, or an empty object when the model has no configuration.
+type AiProviderModelSnapshotConfig struct {
+	AiProviderModelConfigSnapshot      *AiProviderModelConfigSnapshot      `queryParam:"inline" union:"member"`
+	EmptyAiProviderModelConfigSnapshot *EmptyAiProviderModelConfigSnapshot `queryParam:"inline" union:"member"`
+
+	Type AiProviderModelSnapshotConfigType
+}
+
+func CreateAiProviderModelSnapshotConfigAiProviderModelConfigSnapshot(aiProviderModelConfigSnapshot AiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
+	typ := AiProviderModelSnapshotConfigTypeAiProviderModelConfigSnapshot
+
+	return AiProviderModelSnapshotConfig{
+		AiProviderModelConfigSnapshot: &aiProviderModelConfigSnapshot,
+		Type:                          typ,
+	}
+}
+
+func CreateAiProviderModelSnapshotConfigEmptyAiProviderModelConfigSnapshot(emptyAiProviderModelConfigSnapshot EmptyAiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
+	typ := AiProviderModelSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot
+
+	return AiProviderModelSnapshotConfig{
+		EmptyAiProviderModelConfigSnapshot: &emptyAiProviderModelConfigSnapshot,
+		Type:                               typ,
+	}
+}
+
+func (u *AiProviderModelSnapshotConfig) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AiProviderModelSnapshotConfig{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var aiProviderModelConfigSnapshot AiProviderModelConfigSnapshot = AiProviderModelConfigSnapshot{}
+	if err := utils.UnmarshalJSON(data, &aiProviderModelConfigSnapshot, "", true, nil); err == nil {
+		u.AiProviderModelConfigSnapshot = &aiProviderModelConfigSnapshot
+		u.Type = AiProviderModelSnapshotConfigTypeAiProviderModelConfigSnapshot
+		return nil
+	}
+
+	var emptyAiProviderModelConfigSnapshot EmptyAiProviderModelConfigSnapshot = EmptyAiProviderModelConfigSnapshot{}
+	if err := utils.UnmarshalJSON(data, &emptyAiProviderModelConfigSnapshot, "", true, nil); err == nil {
+		u.EmptyAiProviderModelConfigSnapshot = &emptyAiProviderModelConfigSnapshot
+		u.Type = AiProviderModelSnapshotConfigTypeEmptyAiProviderModelConfigSnapshot
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AiProviderModelSnapshotConfig", string(data))
+}
+
+func (u AiProviderModelSnapshotConfig) MarshalJSON() ([]byte, error) {
+	if u.AiProviderModelConfigSnapshot != nil {
+		return utils.MarshalJSON(u.AiProviderModelConfigSnapshot, "", true)
+	}
+
+	if u.EmptyAiProviderModelConfigSnapshot != nil {
+		return utils.MarshalJSON(u.EmptyAiProviderModelConfigSnapshot, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AiProviderModelSnapshotConfig: all fields are null")
+}
+
 // AiProviderModelSnapshot - A model offered by a model library provider, with its provider and model resolved.
 type AiProviderModelSnapshot struct {
 	// The unique identifier of the AI Provider Model.
@@ -100,6 +173,9 @@ type AiProviderModelSnapshot struct {
 	// Model modalities.
 	Modalities AiProviderModelSnapshotModalities `json:"modalities"`
 	Endpoints  []ProviderModelEndpointsSnapshot  `json:"endpoints"`
+	// The provider model's configuration, or an empty object when the model has no configuration.
+	//
+	Config AiProviderModelSnapshotConfig `json:"config"`
 	// An ISO-8601 timestamp representation of entity verified at date.
 	VerifiedAt time.Time `json:"verified_at"`
 }
@@ -109,7 +185,7 @@ func (a AiProviderModelSnapshot) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AiProviderModelSnapshot) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"id", "provider", "model", "canonical_name", "display_name", "limit", "modalities", "endpoints", "verified_at"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"id", "provider", "model", "canonical_name", "display_name", "limit", "modalities", "endpoints", "config", "verified_at"}); err != nil {
 		return err
 	}
 	return nil
@@ -169,6 +245,13 @@ func (a *AiProviderModelSnapshot) GetEndpoints() []ProviderModelEndpointsSnapsho
 		return []ProviderModelEndpointsSnapshot{}
 	}
 	return a.Endpoints
+}
+
+func (a *AiProviderModelSnapshot) GetConfig() AiProviderModelSnapshotConfig {
+	if a == nil {
+		return AiProviderModelSnapshotConfig{}
+	}
+	return a.Config
 }
 
 func (a *AiProviderModelSnapshot) GetVerifiedAt() time.Time {
