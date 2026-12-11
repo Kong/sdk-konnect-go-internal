@@ -78615,9 +78615,12 @@ components:
           $ref: '#/components/schemas/TLSVersionRange'
         allow_plaintext:
           type: boolean
+          deprecated: true
           description: >
-            If false, only TLS connections are allowed. If true, both TLS and
-            plaintext connections are allowed.
+            Deprecated. This property has no effect and will be removed in a
+            future version.
+
+            Setting it does not change which connections the listener accepts.
           default: false
         client_authentication:
           type: object
@@ -78746,9 +78749,12 @@ components:
           $ref: '#/components/schemas/TLSVersionRange'
         allow_plaintext:
           type: boolean
+          deprecated: true
           description: >
-            If false, only TLS connections are allowed. If true, both TLS and
-            plaintext connections are allowed.
+            Deprecated. This property has no effect and will be removed in a
+            future version.
+
+            Setting it does not change which connections the listener accepts.
           default: false
         client_authentication:
           type: object
@@ -114336,19 +114342,20 @@ components:
                 Display the model name selected in the X-Kong-LLM-Model response
                 header
               default: true
-            listed:
-              type: boolean
-              default: true
-              description: >-
-                Whether the model is included when listing the models available
-                through the gateway. Set to `false` to hide the model from the
-                list while still serving requests for it.
-
-
-                **Requires a minimum runtime version of `2.4`**.
-              x-min-runtime-version: '2.4'
           default:
             name_header: true
+        listed:
+          type: boolean
+          description: >-
+            Whether the model is included when listing the models available
+            through the gateway. Set to `false` to hide the model from the list
+            while still serving requests for it.
+
+
+            **Requires a minimum runtime version of `2.4`**.
+          default: true
+          example: true
+          x-min-runtime-version: '2.4'
         balancer:
           $ref: '#/components/schemas/AIGatewayModelBalancerConfig'
         proxy:
@@ -170550,7 +170557,7 @@ x-input-schemas:
     version: 0.12.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.26
+    version: 2.4.27
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
     x-latest-public-runtime-version: '2.3'
   - title: Konnect Analytics Dashboards
@@ -170572,7 +170579,7 @@ x-input-schemas:
     version: 2.1.5
     path: src/konnect/definitions/control-planes/v2/openapi.yaml
   - title: Konnect Control Planes Configuration for Event Gateways
-    version: 1.4.0
+    version: 1.4.1
     path: src/konnect/definitions/houdini-event-gateways/v1/openapi.yaml
     x-latest-public-runtime-version: '1.3'
   - title: Konnect Identity
