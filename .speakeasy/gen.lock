@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 1423d6b2f3bf8b8142fdde4dd9a8c989
+  docChecksum: 694ba0743b8128ec758647a8a49f9513
   docVersion: 3.23.0
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 0.16.0
-  configChecksum: 4b7180257b2a3070963bb0d6166756c4
+  speakeasyVersion: 1.814.3
+  generationVersion: 2.973.1
+  releaseVersion: 0.17.0
+  configChecksum: cccba40a7fc050d224d3d24dffbcfb80
 persistentEdits:
   generation_id: 13c2163a-60e6-4c35-b896-a9ea41a6dd75
   pristine_commit_hash: 14753c7fba454bec4419143dc7ad13be13ff031f
@@ -1281,6 +1281,7 @@ trackedFiles:
   docs/models/components/aiprovideraccountkeyauthauthtype.md: {}
   docs/models/components/aiproviderauthconfigschemasnapshot.md: {}
   docs/models/components/aiprovidermodelconfigsnapshot.md: {}
+  docs/models/components/aiprovidermodelconfigsnapshottype.md: {}
   docs/models/components/aiprovidermodelsnapshot.md: {}
   docs/models/components/aiprovidermodelsnapshotconfig.md: {}
   docs/models/components/aiprovidermodelsnapshotlimit.md: {}
@@ -3562,12 +3563,10 @@ trackedFiles:
   docs/models/components/dimensions.md:
     id: 30df06acad8b
     pristine_git_object: bcd0e7cb6459eb0b0f02250320267f48a61cdd94
-  docs/models/components/directmodelinstanceconfigvaluesnapshot.md: {}
+  docs/models/components/directmodelinstanceconfigsnapshot.md: {}
   docs/models/components/directmodelinstancemembersnapshot.md: {}
-  docs/models/components/directmodelinstancemembersnapshotconfig.md: {}
   docs/models/components/directmodelinstancemembersnapshottype.md: {}
   docs/models/components/directmodelinstancesnapshot.md: {}
-  docs/models/components/directmodelinstancesnapshotconfig.md: {}
   docs/models/components/directmodelinstancesnapshottype.md: {}
   docs/models/components/directories.md: {}
   docs/models/components/directoryid.md: {}
@@ -3631,7 +3630,10 @@ trackedFiles:
   docs/models/components/embeddinginputtype.md: {}
   docs/models/components/embeddings.md: {}
   docs/models/components/emptyaiprovidermodelconfigsnapshot.md: {}
+  docs/models/components/emptyaiprovidermodelconfigsnapshottype.md: {}
   docs/models/components/emptyfilters.md: {}
+  docs/models/components/emptymodelinstanceconfigvalues.md: {}
+  docs/models/components/emptymodelinstanceconfigvaluestype.md: {}
   docs/models/components/emptyschema.md:
     id: 903c044edc50
     pristine_git_object: fce5b2bd5b8da79a2120e89b300d7a3beeaf9955
@@ -14675,7 +14677,7 @@ trackedFiles:
   models/components/deviceconfirmationrequest.go:
     id: 57e6e08c7a25
     pristine_git_object: c59e82644bec90bbc93811c4fe6337097e9aa0dc
-  models/components/directmodelinstanceconfigvaluesnapshot.go: {}
+  models/components/directmodelinstanceconfigsnapshot.go: {}
   models/components/directmodelinstancemembersnapshot.go: {}
   models/components/directmodelinstancesnapshot.go: {}
   models/components/dnsrecord.go:
@@ -14722,6 +14724,7 @@ trackedFiles:
     id: 6d47ed249423
     pristine_git_object: c830ec8623a42d6887f63579f05e026bb954ca7b
   models/components/emptyaiprovidermodelconfigsnapshot.go: {}
+  models/components/emptymodelinstanceconfigvalues.go: {}
   models/components/encryptionfailuremode.go: {}
   models/components/encryptionkey.go: {}
   models/components/encryptionkeyaws.go: {}
@@ -32293,7 +32296,7 @@ examples:
         application/json: {"display_name": "My GPT 5 model", "name": "my-gpt-5-model", "enabled": true, "formats": [{"type": "openai"}], "targets": [], "policies": ["<value 1>", "<value 2>", "<value 3>"], "type": "api", "config": {"route": {"headers": {"version": ["v1", "v2"]}, "hosts": ["foo.example.com"], "https_redirect_status_code": 426, "preserve_host": false, "regex_priority": 0, "request_buffering": true, "response_buffering": true, "strip_path": true}, "response_streaming": "allow", "max_request_body_size": 8388608, "balancer": {"connect_timeout": 60000, "fail_timeout": 10000, "max_fails": 0, "read_timeout": 60000, "retries": 5, "slots": 10000, "write_timeout": 60000, "algorithm": "lowest-usage", "tokens_count_strategy": "total-tokens"}}, "capabilities": ["files"]}
       responses:
         "201":
-          application/json: {"display_name": "My GPT 5 model", "name": "my-gpt-5-model", "enabled": true, "formats": [], "targets": [{"name": "gpt-5-model", "weight": 100, "allow_auth_override": false, "provider": "azure-ai-se", "config": {"type": "cohere", "api_version": "v2", "embedding_input_type": "classification", "wait_for_model": false}}], "policies": ["<value 1>", "<value 2>", "<value 3>"], "type": "model", "config": {"route": {"headers": {"version": ["v1", "v2"]}, "hosts": ["foo.example.com"], "https_redirect_status_code": 426, "preserve_host": false, "regex_priority": 0, "request_buffering": true, "response_buffering": true, "strip_path": true}, "response_streaming": "allow", "max_request_body_size": 8388608, "model": {"name_header": true, "listed": true}, "balancer": {"connect_timeout": 60000, "fail_timeout": 10000, "max_fails": 0, "read_timeout": 60000, "retries": 5, "slots": 10000, "write_timeout": 60000, "algorithm": "consistent-hashing", "hash_on_header": "X-Kong-LLM-Request-ID"}}, "capabilities": ["agentic"], "id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"display_name": "My GPT 5 model", "name": "my-gpt-5-model", "enabled": true, "formats": [], "targets": [{"name": "gpt-5-model", "weight": 100, "allow_auth_override": false, "provider": "azure-ai-se", "config": {"type": "cohere", "api_version": "v2", "embedding_input_type": "classification", "wait_for_model": false}}], "policies": ["<value 1>", "<value 2>", "<value 3>"], "type": "model", "config": {"route": {"headers": {"version": ["v1", "v2"]}, "hosts": ["foo.example.com"], "https_redirect_status_code": 426, "preserve_host": false, "regex_priority": 0, "request_buffering": true, "response_buffering": true, "strip_path": true}, "response_streaming": "allow", "max_request_body_size": 8388608, "model": {"name_header": true}, "listed": true, "balancer": {"connect_timeout": 60000, "fail_timeout": 10000, "max_fails": 0, "read_timeout": 60000, "retries": 5, "slots": 10000, "write_timeout": 60000, "algorithm": "consistent-hashing", "hash_on_header": "X-Kong-LLM-Request-ID"}}, "capabilities": ["agentic"], "id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -32315,7 +32318,7 @@ examples:
           modelIdOrName: "my-entity-name"
       responses:
         "200":
-          application/json: {"display_name": "My GPT 5 model", "name": "my-gpt-5-model", "enabled": true, "formats": [], "targets": [{"name": "gpt-5-model", "weight": 100, "allow_auth_override": false, "provider": "azure-ai-se", "config": {"type": "dashscope", "international": true}}], "policies": ["<value 1>", "<value 2>"], "type": "model", "config": {"route": {"headers": {"version": ["v1", "v2"]}, "hosts": ["foo.example.com"], "https_redirect_status_code": 426, "preserve_host": false, "regex_priority": 0, "request_buffering": true, "response_buffering": true, "strip_path": true}, "response_streaming": "allow", "max_request_body_size": 8388608, "model": {"name_header": true, "listed": true}, "balancer": {"connect_timeout": 60000, "fail_timeout": 10000, "max_fails": 0, "read_timeout": 60000, "retries": 5, "slots": 10000, "write_timeout": 60000, "algorithm": "semantic", "embeddings": {"allow_auth_override": false, "provider": "azure-ai-se", "name": "<value>", "config": {"type": "ollama"}}, "vectordb": {"type": "redis", "dimensions": 401198, "distance_metric": "euclidean", "connect_timeout": 2000, "connection_is_proxied": false, "database": 0, "host": "127.0.0.1", "read_timeout": 2000, "send_timeout": 2000, "ssl": true, "ssl_verify": true}}}, "capabilities": [], "id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"display_name": "My GPT 5 model", "name": "my-gpt-5-model", "enabled": true, "formats": [], "targets": [{"name": "gpt-5-model", "weight": 100, "allow_auth_override": false, "provider": "azure-ai-se", "config": {"type": "dashscope", "international": true}}], "policies": ["<value 1>", "<value 2>"], "type": "model", "config": {"route": {"headers": {"version": ["v1", "v2"]}, "hosts": ["foo.example.com"], "https_redirect_status_code": 426, "preserve_host": false, "regex_priority": 0, "request_buffering": true, "response_buffering": true, "strip_path": true}, "response_streaming": "allow", "max_request_body_size": 8388608, "model": {"name_header": true}, "listed": true, "balancer": {"connect_timeout": 60000, "fail_timeout": 10000, "max_fails": 0, "read_timeout": 60000, "retries": 5, "slots": 10000, "write_timeout": 60000, "algorithm": "semantic", "embeddings": {"allow_auth_override": false, "provider": "azure-ai-se", "name": "<value>", "config": {"type": "ollama"}}, "vectordb": {"type": "redis", "dimensions": 401198, "distance_metric": "euclidean", "connect_timeout": 2000, "connection_is_proxied": false, "database": 0, "host": "127.0.0.1", "read_timeout": 2000, "send_timeout": 2000, "ssl": true, "ssl_verify": true}}}, "capabilities": [], "id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z"}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -44836,7 +44839,7 @@ examples:
           revisionId: "023b61a8-29d7-4a23-acb7-d2a4fbeb21c6"
       responses:
         "200":
-          application/json: {"id": "9662373a-8ded-435a-bdad-0b4038936694", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "model_instance": {"id": "9e7a1c2d-3b4f-4a5e-8c6d-7f8091a2b3c4", "name": "claude-sonnet-4-5", "display_name": "Claude Sonnet 4.5 (Production)", "labels": {"env": "prod"}, "aliases": ["claude-sonnet-4-5"], "created_at": "2026-10-02T09:30:00.000Z", "updated_at": "2026-10-20T14:05:00.000Z", "type": "direct", "provider_account": {"id": "5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c", "name": "anthropic-prod", "display_name": "Anthropic (Production)", "labels": {"env": "prod"}, "auth": {"type": "key_auth", "config": {"headers": {"x-api-key": "{vault://env/anthropic-key}"}}}, "upstream_config": {}, "provider": {"id": "363d8ddc-d367-40a7-8b89-08a5eebecb36", "canonical_name": "anthropic", "display_name": "Anthropic", "upstream": {"url": "https://api.anthropic.com:443", "config": {}}, "auth_config_schemas": [{"type": "key_auth", "config": {"headers": [{"name": "x-api-key", "display_name": "API Key", "description": "The API Key for the provider"}]}}], "verified_at": "2026-10-01T00:00:00.000Z"}}, "provider_model": {"id": "2d508e8b-55b4-4f38-8b48-f358e0899c51", "provider": {"id": "363d8ddc-d367-40a7-8b89-08a5eebecb36", "canonical_name": "anthropic", "display_name": "Anthropic", "upstream": {"url": "https://api.anthropic.com:443", "config": {}}, "auth_config_schemas": [{"type": "key_auth", "config": {"headers": [{"name": "x-api-key", "display_name": "API Key", "description": "The API Key for the provider"}]}}], "verified_at": "2026-10-01T00:00:00.000Z"}, "model": {"id": "b1d9a0f4-6c52-4e1c-8a73-0f5d2c9e7a11", "canonical_name": "anthropic/claude-sonnet-4-5", "author": "anthropic", "display_name": "Claude Sonnet 4.5", "family": "claude-sonnet", "weights": "CLOSED", "reasoning": true, "limit": {"context": 200000, "input": null, "output": 64000}, "modalities": {"input": ["text", "image", "pdf"], "output": ["text"]}, "release_date": "2025-09-29T00:00:00.000Z", "knowledge_cutoff": "2025-07-01T00:00:00.000Z", "verified_at": "2026-10-01T00:00:00.000Z"}, "canonical_name": "claude-sonnet-4-5", "display_name": "Anthropic - Claude Sonnet 4.5", "limit": {"context": 200000, "input": null, "output": 64000}, "modalities": {"input": ["text", "image", "pdf"], "output": ["text"]}, "endpoints": [{"path": "/v1/messages", "streaming_available": true}], "config": {}, "verified_at": "2026-10-01T00:00:00.000Z"}, "config": {}}, "upstream_url": "https://api.anthropic.com:443"}
+          application/json: {"id": "9662373a-8ded-435a-bdad-0b4038936694", "created_at": "2022-11-04T20:10:06.927Z", "updated_at": "2022-11-04T20:10:06.927Z", "model_instance": {"id": "9e7a1c2d-3b4f-4a5e-8c6d-7f8091a2b3c4", "name": "claude-sonnet-4-5", "display_name": "Claude Sonnet 4.5 (Production)", "labels": {"env": "prod"}, "aliases": ["claude-sonnet-4-5"], "created_at": "2026-10-02T09:30:00.000Z", "updated_at": "2026-10-20T14:05:00.000Z", "type": "direct", "provider_account": {"id": "5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c", "name": "anthropic-prod", "display_name": "Anthropic (Production)", "labels": {"env": "prod"}, "auth": {"type": "key_auth", "config": {"headers": {"x-api-key": "{vault://env/anthropic-key}"}}}, "upstream_config": {}, "provider": {"id": "363d8ddc-d367-40a7-8b89-08a5eebecb36", "canonical_name": "anthropic", "display_name": "Anthropic", "upstream": {"url": "https://api.anthropic.com:443", "config": {}}, "auth_config_schemas": [{"type": "key_auth", "config": {"headers": [{"name": "x-api-key", "display_name": "API Key", "description": "The API Key for the provider"}]}}], "verified_at": "2026-10-01T00:00:00.000Z"}}, "provider_model": {"id": "2d508e8b-55b4-4f38-8b48-f358e0899c51", "provider": {"id": "363d8ddc-d367-40a7-8b89-08a5eebecb36", "canonical_name": "anthropic", "display_name": "Anthropic", "upstream": {"url": "https://api.anthropic.com:443", "config": {}}, "auth_config_schemas": [{"type": "key_auth", "config": {"headers": [{"name": "x-api-key", "display_name": "API Key", "description": "The API Key for the provider"}]}}], "verified_at": "2026-10-01T00:00:00.000Z"}, "model": {"id": "b1d9a0f4-6c52-4e1c-8a73-0f5d2c9e7a11", "canonical_name": "anthropic/claude-sonnet-4-5", "author": "anthropic", "display_name": "Claude Sonnet 4.5", "family": "claude-sonnet", "weights": "CLOSED", "reasoning": true, "limit": {"context": 200000, "input": null, "output": 64000}, "modalities": {"input": ["text", "image", "pdf"], "output": ["text"]}, "release_date": "2025-09-29T00:00:00.000Z", "knowledge_cutoff": "2025-07-01T00:00:00.000Z", "verified_at": "2026-10-01T00:00:00.000Z"}, "canonical_name": "claude-sonnet-4-5", "display_name": "Anthropic - Claude Sonnet 4.5", "limit": {"context": 200000, "input": null, "output": 64000}, "modalities": {"input": ["text", "image", "pdf"], "output": ["text"]}, "endpoints": [{"path": "/v1/messages", "streaming_available": true}], "config": {"type": "empty"}, "verified_at": "2026-10-01T00:00:00.000Z"}, "config": {"type": "empty"}}, "upstream_url": "https://api.anthropic.com:443"}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":

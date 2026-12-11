@@ -6,9 +6,45 @@ import (
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
 
+// AiProviderModelConfigSnapshotType - The config type. It names the variant of the model instance config values.
+type AiProviderModelConfigSnapshotType string
+
+const (
+	AiProviderModelConfigSnapshotTypeGeminiEnterprise AiProviderModelConfigSnapshotType = "gemini_enterprise"
+	AiProviderModelConfigSnapshotTypeAnthropic        AiProviderModelConfigSnapshotType = "anthropic"
+	AiProviderModelConfigSnapshotTypeCohere           AiProviderModelConfigSnapshotType = "cohere"
+	AiProviderModelConfigSnapshotTypeMistral          AiProviderModelConfigSnapshotType = "mistral"
+)
+
+func (e AiProviderModelConfigSnapshotType) ToPointer() *AiProviderModelConfigSnapshotType {
+	return &e
+}
+
+// AiProviderModelConfigSnapshotTypeValues returns every known AiProviderModelConfigSnapshotType value in schema order.
+func AiProviderModelConfigSnapshotTypeValues() []AiProviderModelConfigSnapshotType {
+	return []AiProviderModelConfigSnapshotType{
+		AiProviderModelConfigSnapshotTypeGeminiEnterprise,
+		AiProviderModelConfigSnapshotTypeAnthropic,
+		AiProviderModelConfigSnapshotTypeCohere,
+		AiProviderModelConfigSnapshotTypeMistral,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AiProviderModelConfigSnapshotType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "gemini_enterprise", "anthropic", "cohere", "mistral":
+			return true
+		}
+	}
+	return false
+}
+
 // AiProviderModelConfigSnapshot - The configuration schema of a provider model.
 type AiProviderModelConfigSnapshot struct {
-	Type   string                                 `json:"type"`
+	// The config type. It names the variant of the model instance config values.
+	Type   AiProviderModelConfigSnapshotType      `json:"type"`
 	Schema map[string]ProviderModelConfigSnapshot `json:"schema"`
 }
 
@@ -23,9 +59,9 @@ func (a *AiProviderModelConfigSnapshot) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *AiProviderModelConfigSnapshot) GetType() string {
+func (a *AiProviderModelConfigSnapshot) GetType() AiProviderModelConfigSnapshotType {
 	if a == nil {
-		return ""
+		return AiProviderModelConfigSnapshotType("")
 	}
 	return a.Type
 }
