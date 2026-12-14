@@ -160699,6 +160699,7 @@ components:
           enum:
             - gemini_enterprise
             - anthropic
+            - azure
             - cohere
             - mistral
           x-speakeasy-unknown-values: allow
@@ -160712,11 +160713,16 @@ components:
       additionalProperties: false
       required:
         - type
+        - schema
       properties:
         type:
           type: string
           enum:
             - empty
+        schema:
+          type: object
+          maxProperties: 0
+          additionalProperties: false
     AiProviderModelSnapshot:
       type: object
       description: >-
@@ -160820,6 +160826,7 @@ components:
               empty: '#/components/schemas/EmptyAiProviderModelConfigSnapshot'
               gemini_enterprise: '#/components/schemas/AiProviderModelConfigSnapshot'
               anthropic: '#/components/schemas/AiProviderModelConfigSnapshot'
+              azure: '#/components/schemas/AiProviderModelConfigSnapshot'
               cohere: '#/components/schemas/AiProviderModelConfigSnapshot'
               mistral: '#/components/schemas/AiProviderModelConfigSnapshot'
         verified_at:
@@ -160922,10 +160929,23 @@ components:
           properties:
             api_version:
               type: string
-              enum:
-                - '2023-06-01'
-                - '2023-01-01'
-              x-speakeasy-unknown-values: allow
+    AzureConfigValues:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - values
+      properties:
+        type:
+          type: string
+          enum:
+            - azure
+        values:
+          type: object
+          additionalProperties: true
+          properties:
+            api_version:
+              type: string
     CohereConfigValues:
       type: object
       additionalProperties: false
@@ -160943,10 +160963,6 @@ components:
           properties:
             api_version:
               type: string
-              enum:
-                - v1
-                - v2
-              x-speakeasy-unknown-values: allow
     MistralConfigValues:
       type: object
       additionalProperties: false
@@ -160964,10 +160980,6 @@ components:
           properties:
             format:
               type: string
-              enum:
-                - openai
-                - ollama
-              x-speakeasy-unknown-values: allow
     EmptyModelInstanceConfigValues:
       type: object
       description: >-
@@ -160976,11 +160988,16 @@ components:
       additionalProperties: false
       required:
         - type
+        - values
       properties:
         type:
           type: string
           enum:
             - empty
+        values:
+          type: object
+          maxProperties: 0
+          additionalProperties: false
     DirectModelInstanceConfigSnapshot:
       description: >
         The config values of a direct model instance. `type` selects the
@@ -160992,6 +161009,7 @@ components:
         - $ref: '#/components/schemas/GeminiEnterpriseConfigValues'
         - $ref: '#/components/schemas/AnthropicConfigValues'
         - $ref: '#/components/schemas/CohereConfigValues'
+        - $ref: '#/components/schemas/AzureConfigValues'
         - $ref: '#/components/schemas/MistralConfigValues'
       discriminator:
         propertyName: type
@@ -160999,6 +161017,7 @@ components:
           empty: '#/components/schemas/EmptyModelInstanceConfigValues'
           gemini_enterprise: '#/components/schemas/GeminiEnterpriseConfigValues'
           anthropic: '#/components/schemas/AnthropicConfigValues'
+          azure: '#/components/schemas/AzureConfigValues'
           cohere: '#/components/schemas/CohereConfigValues'
           mistral: '#/components/schemas/MistralConfigValues'
     DirectModelInstanceSnapshot:
@@ -161061,6 +161080,7 @@ components:
         updated_at: '2026-10-20T14:05:00.000Z'
         config:
           type: empty
+          values: {}
         provider_account:
           id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
           name: anthropic-prod
@@ -161145,6 +161165,7 @@ components:
               streaming_available: true
           config:
             type: empty
+            schema: {}
           verified_at: '2026-10-01T00:00:00.000Z'
     DirectModelInstanceMemberSnapshot:
       type: object
@@ -161210,6 +161231,7 @@ components:
         updated_at: '2026-10-20T14:05:00.000Z'
         config:
           type: empty
+          values: {}
         provider_account:
           id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
           name: anthropic-prod
@@ -161308,6 +161330,7 @@ components:
               streaming_available: true
           config:
             type: empty
+            schema: {}
           verified_at: '2026-10-01T00:00:00.000Z'
         upstream_url: https://api.anthropic.com:443
     ModelInstanceMemberSnapshot:
@@ -161420,6 +161443,7 @@ components:
               updated_at: '2026-10-20T14:05:00.000Z'
               config:
                 type: empty
+                values: {}
               provider_account:
                 id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
                 name: anthropic-prod
@@ -161504,6 +161528,7 @@ components:
                     streaming_available: true
                 config:
                   type: empty
+                  schema: {}
                 verified_at: '2026-10-01T00:00:00.000Z'
               upstream_url: https://api.anthropic.com:443
           - revision_id: 8d2b4f19-6e03-4a85-b7c1-0f9a3e5d2c47
@@ -161523,6 +161548,7 @@ components:
               updated_at: '2026-10-20T14:05:00.000Z'
               config:
                 type: empty
+                values: {}
               provider_account:
                 id: 5b1c6a3e-2f4d-4e8a-9c7b-1d2e3f4a5b6c
                 name: anthropic-prod
@@ -161607,6 +161633,7 @@ components:
                     streaming_available: true
                 config:
                   type: empty
+                  schema: {}
                 verified_at: '2026-10-01T00:00:00.000Z'
               upstream_url: https://api.anthropic.com:443
         routing_policy:
@@ -170647,7 +170674,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.11.0
+    version: 1.13.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.2
