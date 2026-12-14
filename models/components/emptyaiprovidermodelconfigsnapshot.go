@@ -3,11 +3,44 @@
 package components
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
 
+type EmptyAiProviderModelConfigSnapshotType string
+
+const (
+	EmptyAiProviderModelConfigSnapshotTypeEmpty EmptyAiProviderModelConfigSnapshotType = "empty"
+)
+
+func (e EmptyAiProviderModelConfigSnapshotType) ToPointer() *EmptyAiProviderModelConfigSnapshotType {
+	return &e
+}
+
+// EmptyAiProviderModelConfigSnapshotTypeValues returns every known EmptyAiProviderModelConfigSnapshotType value in schema order.
+func EmptyAiProviderModelConfigSnapshotTypeValues() []EmptyAiProviderModelConfigSnapshotType {
+	return []EmptyAiProviderModelConfigSnapshotType{
+		EmptyAiProviderModelConfigSnapshotTypeEmpty,
+	}
+}
+func (e *EmptyAiProviderModelConfigSnapshotType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "empty":
+		*e = EmptyAiProviderModelConfigSnapshotType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EmptyAiProviderModelConfigSnapshotType: %v", v)
+	}
+}
+
 // EmptyAiProviderModelConfigSnapshot - An empty configuration, for a provider model that has none.
 type EmptyAiProviderModelConfigSnapshot struct {
+	Type EmptyAiProviderModelConfigSnapshotType `json:"type"`
 }
 
 func (e EmptyAiProviderModelConfigSnapshot) MarshalJSON() ([]byte, error) {
@@ -15,8 +48,15 @@ func (e EmptyAiProviderModelConfigSnapshot) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EmptyAiProviderModelConfigSnapshot) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"type"}); err != nil {
 		return err
 	}
 	return nil
+}
+
+func (e *EmptyAiProviderModelConfigSnapshot) GetType() EmptyAiProviderModelConfigSnapshotType {
+	if e == nil {
+		return EmptyAiProviderModelConfigSnapshotType("")
+	}
+	return e.Type
 }
