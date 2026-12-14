@@ -12,6 +12,7 @@ type AiProviderModelConfigSnapshotType string
 const (
 	AiProviderModelConfigSnapshotTypeGeminiEnterprise AiProviderModelConfigSnapshotType = "gemini_enterprise"
 	AiProviderModelConfigSnapshotTypeAnthropic        AiProviderModelConfigSnapshotType = "anthropic"
+	AiProviderModelConfigSnapshotTypeAzure            AiProviderModelConfigSnapshotType = "azure"
 	AiProviderModelConfigSnapshotTypeCohere           AiProviderModelConfigSnapshotType = "cohere"
 	AiProviderModelConfigSnapshotTypeMistral          AiProviderModelConfigSnapshotType = "mistral"
 )
@@ -25,6 +26,7 @@ func AiProviderModelConfigSnapshotTypeValues() []AiProviderModelConfigSnapshotTy
 	return []AiProviderModelConfigSnapshotType{
 		AiProviderModelConfigSnapshotTypeGeminiEnterprise,
 		AiProviderModelConfigSnapshotTypeAnthropic,
+		AiProviderModelConfigSnapshotTypeAzure,
 		AiProviderModelConfigSnapshotTypeCohere,
 		AiProviderModelConfigSnapshotTypeMistral,
 	}
@@ -34,7 +36,7 @@ func AiProviderModelConfigSnapshotTypeValues() []AiProviderModelConfigSnapshotTy
 func (e *AiProviderModelConfigSnapshotType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "gemini_enterprise", "anthropic", "cohere", "mistral":
+		case "gemini_enterprise", "anthropic", "azure", "cohere", "mistral":
 			return true
 		}
 	}

@@ -176,6 +176,10 @@ func (d *DirectModelInstanceSnapshot) GetConfigAnthropic() *AnthropicConfigValue
 	return d.GetConfig().AnthropicConfigValues
 }
 
+func (d *DirectModelInstanceSnapshot) GetConfigAzure() *AzureConfigValues {
+	return d.GetConfig().AzureConfigValues
+}
+
 func (d *DirectModelInstanceSnapshot) GetConfigCohere() *CohereConfigValues {
 	return d.GetConfig().CohereConfigValues
 }

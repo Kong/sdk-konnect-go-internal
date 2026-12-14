@@ -38,39 +38,9 @@ func (e *MistralConfigValuesType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type MistralConfigValuesFormat string
-
-const (
-	MistralConfigValuesFormatOpenai MistralConfigValuesFormat = "openai"
-	MistralConfigValuesFormatOllama MistralConfigValuesFormat = "ollama"
-)
-
-func (e MistralConfigValuesFormat) ToPointer() *MistralConfigValuesFormat {
-	return &e
-}
-
-// MistralConfigValuesFormatValues returns every known MistralConfigValuesFormat value in schema order.
-func MistralConfigValuesFormatValues() []MistralConfigValuesFormat {
-	return []MistralConfigValuesFormat{
-		MistralConfigValuesFormatOpenai,
-		MistralConfigValuesFormatOllama,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *MistralConfigValuesFormat) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "openai", "ollama":
-			return true
-		}
-	}
-	return false
-}
-
 type MistralConfigValuesValues struct {
-	Format               *MistralConfigValuesFormat `json:"format,omitempty"`
-	AdditionalProperties map[string]any             `additionalProperties:"true" json:"-"`
+	Format               *string        `json:"format,omitempty"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
 }
 
 func (m MistralConfigValuesValues) MarshalJSON() ([]byte, error) {
@@ -84,7 +54,7 @@ func (m *MistralConfigValuesValues) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (m *MistralConfigValuesValues) GetFormat() *MistralConfigValuesFormat {
+func (m *MistralConfigValuesValues) GetFormat() *string {
 	if m == nil {
 		return nil
 	}

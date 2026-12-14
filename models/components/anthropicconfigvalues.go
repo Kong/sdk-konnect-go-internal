@@ -38,39 +38,9 @@ func (e *AnthropicConfigValuesType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type AnthropicConfigValuesAPIVersion string
-
-const (
-	AnthropicConfigValuesAPIVersionTwoThousandAndTwentyThreeMinus06Minus01 AnthropicConfigValuesAPIVersion = "2023-06-01"
-	AnthropicConfigValuesAPIVersionTwoThousandAndTwentyThreeMinus01Minus01 AnthropicConfigValuesAPIVersion = "2023-01-01"
-)
-
-func (e AnthropicConfigValuesAPIVersion) ToPointer() *AnthropicConfigValuesAPIVersion {
-	return &e
-}
-
-// AnthropicConfigValuesAPIVersionValues returns every known AnthropicConfigValuesAPIVersion value in schema order.
-func AnthropicConfigValuesAPIVersionValues() []AnthropicConfigValuesAPIVersion {
-	return []AnthropicConfigValuesAPIVersion{
-		AnthropicConfigValuesAPIVersionTwoThousandAndTwentyThreeMinus06Minus01,
-		AnthropicConfigValuesAPIVersionTwoThousandAndTwentyThreeMinus01Minus01,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AnthropicConfigValuesAPIVersion) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "2023-06-01", "2023-01-01":
-			return true
-		}
-	}
-	return false
-}
-
 type AnthropicConfigValuesValues struct {
-	APIVersion           *AnthropicConfigValuesAPIVersion `json:"api_version,omitempty"`
-	AdditionalProperties map[string]any                   `additionalProperties:"true" json:"-"`
+	APIVersion           *string        `json:"api_version,omitempty"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
 }
 
 func (a AnthropicConfigValuesValues) MarshalJSON() ([]byte, error) {
@@ -84,7 +54,7 @@ func (a *AnthropicConfigValuesValues) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *AnthropicConfigValuesValues) GetAPIVersion() *AnthropicConfigValuesAPIVersion {
+func (a *AnthropicConfigValuesValues) GetAPIVersion() *string {
 	if a == nil {
 		return nil
 	}

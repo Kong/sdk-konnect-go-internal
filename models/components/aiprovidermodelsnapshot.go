@@ -91,6 +91,7 @@ const (
 	AiProviderModelSnapshotConfigTypeEmpty            AiProviderModelSnapshotConfigType = "empty"
 	AiProviderModelSnapshotConfigTypeGeminiEnterprise AiProviderModelSnapshotConfigType = "gemini_enterprise"
 	AiProviderModelSnapshotConfigTypeAnthropic        AiProviderModelSnapshotConfigType = "anthropic"
+	AiProviderModelSnapshotConfigTypeAzure            AiProviderModelSnapshotConfigType = "azure"
 	AiProviderModelSnapshotConfigTypeCohere           AiProviderModelSnapshotConfigType = "cohere"
 	AiProviderModelSnapshotConfigTypeMistral          AiProviderModelSnapshotConfigType = "mistral"
 )
@@ -136,6 +137,18 @@ func CreateAiProviderModelSnapshotConfigAnthropic(anthropic AiProviderModelConfi
 
 	return AiProviderModelSnapshotConfig{
 		AiProviderModelConfigSnapshot: &anthropic,
+		Type:                          typ,
+	}
+}
+
+func CreateAiProviderModelSnapshotConfigAzure(azure AiProviderModelConfigSnapshot) AiProviderModelSnapshotConfig {
+	typ := AiProviderModelSnapshotConfigTypeAzure
+
+	typStr := AiProviderModelConfigSnapshotType(typ)
+	azure.Type = typStr
+
+	return AiProviderModelSnapshotConfig{
+		AiProviderModelConfigSnapshot: &azure,
 		Type:                          typ,
 	}
 }
@@ -209,6 +222,15 @@ func (u *AiProviderModelSnapshotConfig) UnmarshalJSON(data []byte) (err error) {
 
 		u.AiProviderModelConfigSnapshot = aiProviderModelConfigSnapshot
 		u.Type = AiProviderModelSnapshotConfigTypeAnthropic
+		return nil
+	case "azure":
+		aiProviderModelConfigSnapshot := new(AiProviderModelConfigSnapshot)
+		if err := utils.UnmarshalJSON(data, &aiProviderModelConfigSnapshot, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == azure) type AiProviderModelConfigSnapshot within AiProviderModelSnapshotConfig: %w", string(data), err)
+		}
+
+		u.AiProviderModelConfigSnapshot = aiProviderModelConfigSnapshot
+		u.Type = AiProviderModelSnapshotConfigTypeAzure
 		return nil
 	case "cohere":
 		aiProviderModelConfigSnapshot := new(AiProviderModelConfigSnapshot)
@@ -354,6 +376,10 @@ func (a *AiProviderModelSnapshot) GetConfigGeminiEnterprise() *AiProviderModelCo
 }
 
 func (a *AiProviderModelSnapshot) GetConfigAnthropic() *AiProviderModelConfigSnapshot {
+	return a.GetConfig().AiProviderModelConfigSnapshot
+}
+
+func (a *AiProviderModelSnapshot) GetConfigAzure() *AiProviderModelConfigSnapshot {
 	return a.GetConfig().AiProviderModelConfigSnapshot
 }
 

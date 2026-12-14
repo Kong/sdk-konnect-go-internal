@@ -38,39 +38,9 @@ func (e *CohereConfigValuesType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type CohereConfigValuesAPIVersion string
-
-const (
-	CohereConfigValuesAPIVersionV1 CohereConfigValuesAPIVersion = "v1"
-	CohereConfigValuesAPIVersionV2 CohereConfigValuesAPIVersion = "v2"
-)
-
-func (e CohereConfigValuesAPIVersion) ToPointer() *CohereConfigValuesAPIVersion {
-	return &e
-}
-
-// CohereConfigValuesAPIVersionValues returns every known CohereConfigValuesAPIVersion value in schema order.
-func CohereConfigValuesAPIVersionValues() []CohereConfigValuesAPIVersion {
-	return []CohereConfigValuesAPIVersion{
-		CohereConfigValuesAPIVersionV1,
-		CohereConfigValuesAPIVersionV2,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *CohereConfigValuesAPIVersion) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "v1", "v2":
-			return true
-		}
-	}
-	return false
-}
-
 type CohereConfigValuesValues struct {
-	APIVersion           *CohereConfigValuesAPIVersion `json:"api_version,omitempty"`
-	AdditionalProperties map[string]any                `additionalProperties:"true" json:"-"`
+	APIVersion           *string        `json:"api_version,omitempty"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
 }
 
 func (c CohereConfigValuesValues) MarshalJSON() ([]byte, error) {
@@ -84,7 +54,7 @@ func (c *CohereConfigValuesValues) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *CohereConfigValuesValues) GetAPIVersion() *CohereConfigValuesAPIVersion {
+func (c *CohereConfigValuesValues) GetAPIVersion() *string {
 	if c == nil {
 		return nil
 	}
