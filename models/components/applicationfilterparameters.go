@@ -2,7 +2,7 @@
 
 package components
 
-type FilterApplications struct {
+type ApplicationFilterParameters struct {
 	// Filter using **one** of the following operators: `eq`, `oeq`, `neq`
 	DeveloperID *UUIDFieldFilter `queryParam:"name=developer_id"`
 	// Filter using **one** of the following operators: `eq`, `oeq`, `neq`, `contains`, `ocontains`
@@ -11,23 +11,23 @@ type FilterApplications struct {
 	TeamID *UUIDFieldFilter `queryParam:"name=team_id"`
 }
 
-func (f *FilterApplications) GetDeveloperID() *UUIDFieldFilter {
-	if f == nil {
+func (a *ApplicationFilterParameters) GetDeveloperID() *UUIDFieldFilter {
+	if a == nil {
 		return nil
 	}
-	return f.DeveloperID
+	return a.DeveloperID
 }
 
-func (f *FilterApplications) GetName() *StringFieldFilter {
-	if f == nil {
+func (a *ApplicationFilterParameters) GetName() *StringFieldFilter {
+	if a == nil {
 		return nil
 	}
-	return f.Name
+	return a.Name
 }
 
-func (f *FilterApplications) GetTeamID() *UUIDFieldFilter {
-	if f == nil {
+func (a *ApplicationFilterParameters) GetTeamID() *UUIDFieldFilter {
+	if a == nil {
 		return nil
 	}
-	return f.TeamID
+	return a.TeamID
 }

@@ -1,8 +1,8 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: d59da5aeb4f654d86d4a988c91266d41
-  docVersion: 3.23.0
+  docChecksum: 4698fbd361bd58c186e03a4784f12977
+  docVersion: 3.23.1
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
   releaseVersion: 0.17.0
@@ -1631,6 +1631,7 @@ trackedFiles:
   docs/models/components/applicationdeveloperdetailed.md:
     id: befd09d9034a
     pristine_git_object: d8c9e90c405b50c98b21c84a22d2c9c4683679ab
+  docs/models/components/applicationfilterparameters.md: {}
   docs/models/components/applicationowner.md: {}
   docs/models/components/applicationownertype.md: {}
   docs/models/components/applicationregistration.md:
@@ -3890,7 +3891,6 @@ trackedFiles:
   docs/models/components/fields.md: {}
   docs/models/components/file.md: {}
   docs/models/components/files.md: {}
-  docs/models/components/filterapplications.md: {}
   docs/models/components/filters.md:
     id: be92131899b5
     pristine_git_object: 443e40238ba901746fe3833d8bfe4dd97584b1d7
@@ -13726,6 +13726,7 @@ trackedFiles:
   models/components/applicationdeveloperdetailed.go:
     id: 7b65f31b9222
     pristine_git_object: f94410a4547a7644112b6b1e84fa2b4f47dba054
+  models/components/applicationfilterparameters.go: {}
   models/components/applicationowner.go: {}
   models/components/applicationownertype.go: {}
   models/components/applicationregistration.go:
@@ -14905,7 +14906,6 @@ trackedFiles:
   models/components/fetchkongidentityprincipalfailuremode.go: {}
   models/components/fetchkongidentityprincipalfetchby.go: {}
   models/components/fetchkongidentityprincipaloauthbearer.go: {}
-  models/components/filterapplications.go: {}
   models/components/forbiddenerror.go: {}
   models/components/formresponseentry.go: {}
   models/components/formresponseinput.go: {}
