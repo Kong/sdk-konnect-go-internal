@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Konnect API - Go Internal SDK
-  version: 3.23.1
+  version: 3.23.2
   description: The Konnect platform API
   contact:
     name: Kong Inc
@@ -160456,6 +160456,39 @@ components:
           description: An ISO-8601 timestamp representation of entity verified at date.
           allOf:
             - $ref: '#/components/schemas/UpdatedAt'
+    ModalitiesSnapshot:
+      type: object
+      description: Model modalities.
+      required:
+        - input
+        - output
+      properties:
+        input:
+          type: array
+          description: Supported input modalities
+          items:
+            $ref: '#/components/schemas/ModalitySnapshot'
+          example:
+            - text
+            - image
+            - pdf
+        output:
+          type: array
+          description: Supported output modalities
+          items:
+            $ref: '#/components/schemas/ModalitySnapshot'
+          example:
+            - text
+    ModalitySnapshot:
+      type: string
+      description: A supported modality.
+      enum:
+        - text
+        - image
+        - pdf
+        - video
+        - audio
+      x-speakeasy-unknown-values: allow
     AiModelSnapshot:
       type: object
       description: An AI model from the model library.
@@ -160528,28 +160561,7 @@ components:
               description: Maximum output tokens
               example: 128000
         modalities:
-          type: object
-          description: Model modalities.
-          required:
-            - input
-            - output
-          properties:
-            input:
-              type: array
-              description: Supported input modalities
-              items:
-                type: string
-              example:
-                - text
-                - image
-                - pdf
-            output:
-              type: array
-              description: Supported output modalities
-              items:
-                type: string
-              example:
-                - text
+          $ref: '#/components/schemas/ModalitiesSnapshot'
         release_date:
           type: string
           format: date-time
@@ -160784,28 +160796,7 @@ components:
               description: Maximum output tokens
               example: 128000
         modalities:
-          type: object
-          description: Model modalities.
-          required:
-            - input
-            - output
-          properties:
-            input:
-              type: array
-              description: Supported input modalities
-              items:
-                type: string
-              example:
-                - text
-                - image
-                - pdf
-            output:
-              type: array
-              description: Supported output modalities
-              items:
-                type: string
-              example:
-                - text
+          $ref: '#/components/schemas/ModalitiesSnapshot'
         endpoints:
           type: array
           items:
@@ -169613,8 +169604,7 @@ components:
                 description: >-
                   Name of the theme to use for the default content created upon
                   creation of this portal. Must match an available theme name;
-                  if omitted or unrecognized, the default theme is used. Only
-                  applies when `create_default_content` is true.
+                  if omitted or unrecognized, the default theme is used.
             required:
               - name
     UpdatePortal:
@@ -170676,13 +170666,13 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.13.0
+    version: 1.14.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.2
     path: src/konnect/definitions/notification-hub/v1/openapi.yaml
   - title: Portal Management V3
-    version: 3.23.1
+    version: 3.23.2
     path: src/konnect/definitions/portal-management/v3/openapi.yaml
   - title: Konnect Service Catalog
     version: 1.3.4
