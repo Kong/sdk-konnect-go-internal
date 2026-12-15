@@ -1,8 +1,8 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 4698fbd361bd58c186e03a4784f12977
-  docVersion: 3.23.1
+  docChecksum: cc9d4087a77e3559def2f27b01467d9c
+  docVersion: 3.23.2
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
   releaseVersion: 0.18.0
@@ -1285,7 +1285,6 @@ trackedFiles:
   docs/models/components/aiprovidermodelsnapshot.md: {}
   docs/models/components/aiprovidermodelsnapshotconfig.md: {}
   docs/models/components/aiprovidermodelsnapshotlimit.md: {}
-  docs/models/components/aiprovidermodelsnapshotmodalities.md: {}
   docs/models/components/aiprovidersnapshot.md: {}
   docs/models/components/aiprovidersnapshotupstream.md: {}
   docs/models/components/aisearch.md: {}
@@ -5164,7 +5163,8 @@ trackedFiles:
   docs/models/components/mistralconfigvaluesvalues.md: {}
   docs/models/components/mistralformat.md: {}
   docs/models/components/modal.md: {}
-  docs/models/components/modalities.md: {}
+  docs/models/components/modalitiessnapshot.md: {}
+  docs/models/components/modalitysnapshot.md: {}
   docs/models/components/mode.md:
     id: ecad6afdf106
     pristine_git_object: 6af65e0480df6238ecfb6e7a71ee81eaaab06e1f
@@ -15577,6 +15577,8 @@ trackedFiles:
     id: ef3b0ab03df1
     pristine_git_object: f170cd04429369b83c64be1199819aa256dacc49
   models/components/mistralconfigvalues.go: {}
+  models/components/modalitiessnapshot.go: {}
+  models/components/modalitysnapshot.go: {}
   models/components/modelinstancemembersnapshot.go: {}
   models/components/modelinstancerevision.go: {}
   models/components/modelinstancesnapshot.go: {}
