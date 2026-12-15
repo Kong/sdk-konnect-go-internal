@@ -25,6 +25,12 @@ directModelInstanceConfigSnapshot := components.CreateDirectModelInstanceConfigS
 directModelInstanceConfigSnapshot := components.CreateDirectModelInstanceConfigSnapshotAnthropic(components.AnthropicConfigValues{/* values here */})
 ```
 
+### AzureConfigValues
+
+```go
+directModelInstanceConfigSnapshot := components.CreateDirectModelInstanceConfigSnapshotAzure(components.AzureConfigValues{/* values here */})
+```
+
 ### CohereConfigValues
 
 ```go
@@ -49,6 +55,8 @@ switch directModelInstanceConfigSnapshot.Type {
 		// directModelInstanceConfigSnapshot.GeminiEnterpriseConfigValues is populated
 	case components.DirectModelInstanceConfigSnapshotTypeAnthropic:
 		// directModelInstanceConfigSnapshot.AnthropicConfigValues is populated
+	case components.DirectModelInstanceConfigSnapshotTypeAzure:
+		// directModelInstanceConfigSnapshot.AzureConfigValues is populated
 	case components.DirectModelInstanceConfigSnapshotTypeCohere:
 		// directModelInstanceConfigSnapshot.CohereConfigValues is populated
 	case components.DirectModelInstanceConfigSnapshotTypeMistral:

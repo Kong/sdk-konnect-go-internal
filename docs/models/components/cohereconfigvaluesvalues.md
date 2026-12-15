@@ -3,7 +3,7 @@
 
 ## Fields
 
-| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         |
-| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `APIVersion`                                                                                        | [*components.CohereConfigValuesAPIVersion](../../models/components/cohereconfigvaluesapiversion.md) | :heavy_minus_sign:                                                                                  | N/A                                                                                                 |
-| `AdditionalProperties`                                                                              | map[string]`any`                                                                                    | :heavy_minus_sign:                                                                                  | N/A                                                                                                 |
+| Field                  | Type                   | Required               | Description            |
+| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
+| `APIVersion`           | `*string`              | :heavy_minus_sign:     | N/A                    |
+| `AdditionalProperties` | map[string]`any`       | :heavy_minus_sign:     | N/A                    |

@@ -38,9 +38,24 @@ func (e *EmptyModelInstanceConfigValuesType) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type EmptyModelInstanceConfigValuesValues struct {
+}
+
+func (e EmptyModelInstanceConfigValuesValues) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EmptyModelInstanceConfigValuesValues) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
 // EmptyModelInstanceConfigValues - The config of a model instance whose provider model has no config fields.
 type EmptyModelInstanceConfigValues struct {
-	Type EmptyModelInstanceConfigValuesType `json:"type"`
+	Type   EmptyModelInstanceConfigValuesType   `json:"type"`
+	Values EmptyModelInstanceConfigValuesValues `json:"values"`
 }
 
 func (e EmptyModelInstanceConfigValues) MarshalJSON() ([]byte, error) {
@@ -48,7 +63,7 @@ func (e EmptyModelInstanceConfigValues) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EmptyModelInstanceConfigValues) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"type"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"type", "values"}); err != nil {
 		return err
 	}
 	return nil
@@ -59,4 +74,11 @@ func (e *EmptyModelInstanceConfigValues) GetType() EmptyModelInstanceConfigValue
 		return EmptyModelInstanceConfigValuesType("")
 	}
 	return e.Type
+}
+
+func (e *EmptyModelInstanceConfigValues) GetValues() EmptyModelInstanceConfigValuesValues {
+	if e == nil {
+		return EmptyModelInstanceConfigValuesValues{}
+	}
+	return e.Values
 }

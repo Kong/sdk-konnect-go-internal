@@ -28,6 +28,12 @@ aiProviderModelSnapshotConfig := components.CreateAiProviderModelSnapshotConfigA
 ### AiProviderModelConfigSnapshot
 
 ```go
+aiProviderModelSnapshotConfig := components.CreateAiProviderModelSnapshotConfigAzure(components.AiProviderModelConfigSnapshot{/* values here */})
+```
+
+### AiProviderModelConfigSnapshot
+
+```go
 aiProviderModelSnapshotConfig := components.CreateAiProviderModelSnapshotConfigCohere(components.AiProviderModelConfigSnapshot{/* values here */})
 ```
 
@@ -48,6 +54,8 @@ switch aiProviderModelSnapshotConfig.Type {
 	case components.AiProviderModelSnapshotConfigTypeGeminiEnterprise:
 		// aiProviderModelSnapshotConfig.AiProviderModelConfigSnapshot is populated
 	case components.AiProviderModelSnapshotConfigTypeAnthropic:
+		// aiProviderModelSnapshotConfig.AiProviderModelConfigSnapshot is populated
+	case components.AiProviderModelSnapshotConfigTypeAzure:
 		// aiProviderModelSnapshotConfig.AiProviderModelConfigSnapshot is populated
 	case components.AiProviderModelSnapshotConfigTypeCohere:
 		// aiProviderModelSnapshotConfig.AiProviderModelConfigSnapshot is populated

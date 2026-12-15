@@ -38,9 +38,24 @@ func (e *EmptyAiProviderModelConfigSnapshotType) UnmarshalJSON(data []byte) erro
 	}
 }
 
+type Schema struct {
+}
+
+func (s Schema) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *Schema) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
 // EmptyAiProviderModelConfigSnapshot - An empty configuration, for a provider model that has none.
 type EmptyAiProviderModelConfigSnapshot struct {
-	Type EmptyAiProviderModelConfigSnapshotType `json:"type"`
+	Type   EmptyAiProviderModelConfigSnapshotType `json:"type"`
+	Schema Schema                                 `json:"schema"`
 }
 
 func (e EmptyAiProviderModelConfigSnapshot) MarshalJSON() ([]byte, error) {
@@ -48,7 +63,7 @@ func (e EmptyAiProviderModelConfigSnapshot) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EmptyAiProviderModelConfigSnapshot) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"type"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"type", "schema"}); err != nil {
 		return err
 	}
 	return nil
@@ -59,4 +74,11 @@ func (e *EmptyAiProviderModelConfigSnapshot) GetType() EmptyAiProviderModelConfi
 		return EmptyAiProviderModelConfigSnapshotType("")
 	}
 	return e.Type
+}
+
+func (e *EmptyAiProviderModelConfigSnapshot) GetSchema() Schema {
+	if e == nil {
+		return Schema{}
+	}
+	return e.Schema
 }

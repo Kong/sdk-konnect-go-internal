@@ -15,6 +15,7 @@ const (
 	DirectModelInstanceConfigSnapshotTypeEmpty            DirectModelInstanceConfigSnapshotType = "empty"
 	DirectModelInstanceConfigSnapshotTypeGeminiEnterprise DirectModelInstanceConfigSnapshotType = "gemini_enterprise"
 	DirectModelInstanceConfigSnapshotTypeAnthropic        DirectModelInstanceConfigSnapshotType = "anthropic"
+	DirectModelInstanceConfigSnapshotTypeAzure            DirectModelInstanceConfigSnapshotType = "azure"
 	DirectModelInstanceConfigSnapshotTypeCohere           DirectModelInstanceConfigSnapshotType = "cohere"
 	DirectModelInstanceConfigSnapshotTypeMistral          DirectModelInstanceConfigSnapshotType = "mistral"
 )
@@ -26,6 +27,7 @@ type DirectModelInstanceConfigSnapshot struct {
 	GeminiEnterpriseConfigValues   *GeminiEnterpriseConfigValues   `queryParam:"inline" union:"member"`
 	AnthropicConfigValues          *AnthropicConfigValues          `queryParam:"inline" union:"member"`
 	CohereConfigValues             *CohereConfigValues             `queryParam:"inline" union:"member"`
+	AzureConfigValues              *AzureConfigValues              `queryParam:"inline" union:"member"`
 	MistralConfigValues            *MistralConfigValues            `queryParam:"inline" union:"member"`
 
 	Type DirectModelInstanceConfigSnapshotType
@@ -64,6 +66,18 @@ func CreateDirectModelInstanceConfigSnapshotAnthropic(anthropic AnthropicConfigV
 	return DirectModelInstanceConfigSnapshot{
 		AnthropicConfigValues: &anthropic,
 		Type:                  typ,
+	}
+}
+
+func CreateDirectModelInstanceConfigSnapshotAzure(azure AzureConfigValues) DirectModelInstanceConfigSnapshot {
+	typ := DirectModelInstanceConfigSnapshotTypeAzure
+
+	typStr := AzureConfigValuesType(typ)
+	azure.Type = typStr
+
+	return DirectModelInstanceConfigSnapshot{
+		AzureConfigValues: &azure,
+		Type:              typ,
 	}
 }
 
@@ -137,6 +151,15 @@ func (u *DirectModelInstanceConfigSnapshot) UnmarshalJSON(data []byte) (err erro
 		u.AnthropicConfigValues = anthropicConfigValues
 		u.Type = DirectModelInstanceConfigSnapshotTypeAnthropic
 		return nil
+	case "azure":
+		azureConfigValues := new(AzureConfigValues)
+		if err := utils.UnmarshalJSON(data, &azureConfigValues, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == azure) type AzureConfigValues within DirectModelInstanceConfigSnapshot: %w", string(data), err)
+		}
+
+		u.AzureConfigValues = azureConfigValues
+		u.Type = DirectModelInstanceConfigSnapshotTypeAzure
+		return nil
 	case "cohere":
 		cohereConfigValues := new(CohereConfigValues)
 		if err := utils.UnmarshalJSON(data, &cohereConfigValues, "", true, nil); err != nil {
@@ -175,6 +198,10 @@ func (u DirectModelInstanceConfigSnapshot) MarshalJSON() ([]byte, error) {
 
 	if u.CohereConfigValues != nil {
 		return utils.MarshalJSON(u.CohereConfigValues, "", true)
+	}
+
+	if u.AzureConfigValues != nil {
+		return utils.MarshalJSON(u.AzureConfigValues, "", true)
 	}
 
 	if u.MistralConfigValues != nil {

@@ -22,5 +22,6 @@ custom := components.AiProviderModelConfigSnapshotType("custom_value")
 | --------------------------------------------------- | --------------------------------------------------- |
 | `AiProviderModelConfigSnapshotTypeGeminiEnterprise` | gemini_enterprise                                   |
 | `AiProviderModelConfigSnapshotTypeAnthropic`        | anthropic                                           |
+| `AiProviderModelConfigSnapshotTypeAzure`            | azure                                               |
 | `AiProviderModelConfigSnapshotTypeCohere`           | cohere                                              |
 | `AiProviderModelConfigSnapshotTypeMistral`          | mistral                                             |
