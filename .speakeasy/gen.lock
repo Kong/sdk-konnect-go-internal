@@ -5,8 +5,8 @@ management:
   docVersion: 3.23.1
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.17.0
-  configChecksum: cccba40a7fc050d224d3d24dffbcfb80
+  releaseVersion: 0.18.0
+  configChecksum: bff054828da85051d81a954f9164b1a0
 persistentEdits:
   generation_id: 13c2163a-60e6-4c35-b896-a9ea41a6dd75
   pristine_commit_hash: 14753c7fba454bec4419143dc7ad13be13ff031f
