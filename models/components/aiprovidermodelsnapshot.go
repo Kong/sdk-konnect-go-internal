@@ -52,39 +52,6 @@ func (a *AiProviderModelSnapshotLimit) GetOutput() *float64 {
 	return a.Output
 }
 
-// AiProviderModelSnapshotModalities - Model modalities.
-type AiProviderModelSnapshotModalities struct {
-	// Supported input modalities
-	Input []string `json:"input"`
-	// Supported output modalities
-	Output []string `json:"output"`
-}
-
-func (a AiProviderModelSnapshotModalities) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AiProviderModelSnapshotModalities) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"input", "output"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AiProviderModelSnapshotModalities) GetInput() []string {
-	if a == nil {
-		return []string{}
-	}
-	return a.Input
-}
-
-func (a *AiProviderModelSnapshotModalities) GetOutput() []string {
-	if a == nil {
-		return []string{}
-	}
-	return a.Output
-}
-
 type AiProviderModelSnapshotConfigType string
 
 const (
@@ -283,8 +250,8 @@ type AiProviderModelSnapshot struct {
 	// Model limits
 	Limit AiProviderModelSnapshotLimit `json:"limit"`
 	// Model modalities.
-	Modalities AiProviderModelSnapshotModalities `json:"modalities"`
-	Endpoints  []ProviderModelEndpointsSnapshot  `json:"endpoints"`
+	Modalities ModalitiesSnapshot               `json:"modalities"`
+	Endpoints  []ProviderModelEndpointsSnapshot `json:"endpoints"`
 	// The provider model's configuration. `type` selects the variant. `empty` is the config of a
 	// provider model that has no config fields.
 	//
@@ -346,9 +313,9 @@ func (a *AiProviderModelSnapshot) GetLimit() AiProviderModelSnapshotLimit {
 	return a.Limit
 }
 
-func (a *AiProviderModelSnapshot) GetModalities() AiProviderModelSnapshotModalities {
+func (a *AiProviderModelSnapshot) GetModalities() ModalitiesSnapshot {
 	if a == nil {
-		return AiProviderModelSnapshotModalities{}
+		return ModalitiesSnapshot{}
 	}
 	return a.Modalities
 }

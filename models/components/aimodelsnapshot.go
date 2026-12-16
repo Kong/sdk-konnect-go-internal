@@ -49,39 +49,6 @@ func (a *AiModelSnapshotLimit) GetOutput() *float64 {
 	return a.Output
 }
 
-// Modalities - Model modalities.
-type Modalities struct {
-	// Supported input modalities
-	Input []string `json:"input"`
-	// Supported output modalities
-	Output []string `json:"output"`
-}
-
-func (m Modalities) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(m, "", false)
-}
-
-func (m *Modalities) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &m, "", false, []string{"input", "output"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (m *Modalities) GetInput() []string {
-	if m == nil {
-		return []string{}
-	}
-	return m.Input
-}
-
-func (m *Modalities) GetOutput() []string {
-	if m == nil {
-		return []string{}
-	}
-	return m.Output
-}
-
 // AiModelSnapshot - An AI model from the model library.
 type AiModelSnapshot struct {
 	// The unique identifier of the AI Model.
@@ -101,7 +68,7 @@ type AiModelSnapshot struct {
 	// Model limits
 	Limit AiModelSnapshotLimit `json:"limit"`
 	// Model modalities.
-	Modalities Modalities `json:"modalities"`
+	Modalities ModalitiesSnapshot `json:"modalities"`
 	// First public release date.
 	ReleaseDate time.Time `json:"release_date"`
 	// Knowledge-cutoff date.
@@ -177,9 +144,9 @@ func (a *AiModelSnapshot) GetLimit() AiModelSnapshotLimit {
 	return a.Limit
 }
 
-func (a *AiModelSnapshot) GetModalities() Modalities {
+func (a *AiModelSnapshot) GetModalities() ModalitiesSnapshot {
 	if a == nil {
-		return Modalities{}
+		return ModalitiesSnapshot{}
 	}
 	return a.Modalities
 }
