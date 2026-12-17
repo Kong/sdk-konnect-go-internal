@@ -145,6 +145,8 @@ func main() {
                 // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderHuggingface is populated
             case components.AIGatewayModelProviderTypeKimi:
                 // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderKimi is populated
+            case components.AIGatewayModelProviderTypeKongStargate:
+                // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderKongStargate is populated
             case components.AIGatewayModelProviderTypeLlama2:
                 // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderLlama2 is populated
             case components.AIGatewayModelProviderTypeMeta:
@@ -255,6 +257,8 @@ func main() {
                 // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderHuggingface is populated
             case components.AIGatewayModelProviderTypeKimi:
                 // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderKimi is populated
+            case components.AIGatewayModelProviderTypeKongStargate:
+                // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderKongStargate is populated
             case components.AIGatewayModelProviderTypeLlama2:
                 // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderLlama2 is populated
             case components.AIGatewayModelProviderTypeMeta:
@@ -377,6 +381,8 @@ func main() {
                 // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderHuggingface is populated
             case components.AIGatewayModelProviderTypeKimi:
                 // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderKimi is populated
+            case components.AIGatewayModelProviderTypeKongStargate:
+                // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderKongStargate is populated
             case components.AIGatewayModelProviderTypeLlama2:
                 // res.AIGatewayModelProvider.AIGatewayModelProviderAIGatewayModelProviderLlama2 is populated
             case components.AIGatewayModelProviderTypeMeta:

@@ -12,58 +12,60 @@ import (
 type AIGatewayTargetConfigType string
 
 const (
-	AIGatewayTargetConfigTypeAnthropic   AIGatewayTargetConfigType = "anthropic"
-	AIGatewayTargetConfigTypeAzure       AIGatewayTargetConfigType = "azure"
-	AIGatewayTargetConfigTypeBaseten     AIGatewayTargetConfigType = "baseten"
-	AIGatewayTargetConfigTypeBedrock     AIGatewayTargetConfigType = "bedrock"
-	AIGatewayTargetConfigTypeCerebras    AIGatewayTargetConfigType = "cerebras"
-	AIGatewayTargetConfigTypeCohere      AIGatewayTargetConfigType = "cohere"
-	AIGatewayTargetConfigTypeDashscope   AIGatewayTargetConfigType = "dashscope"
-	AIGatewayTargetConfigTypeDatabricks  AIGatewayTargetConfigType = "databricks"
-	AIGatewayTargetConfigTypeDeepseek    AIGatewayTargetConfigType = "deepseek"
-	AIGatewayTargetConfigTypeFireworks   AIGatewayTargetConfigType = "fireworks"
-	AIGatewayTargetConfigTypeGemini      AIGatewayTargetConfigType = "gemini"
-	AIGatewayTargetConfigTypeHuggingface AIGatewayTargetConfigType = "huggingface"
-	AIGatewayTargetConfigTypeKimi        AIGatewayTargetConfigType = "kimi"
-	AIGatewayTargetConfigTypeLlama2      AIGatewayTargetConfigType = "llama2"
-	AIGatewayTargetConfigTypeMeta        AIGatewayTargetConfigType = "meta"
-	AIGatewayTargetConfigTypeMistral     AIGatewayTargetConfigType = "mistral"
-	AIGatewayTargetConfigTypeOllama      AIGatewayTargetConfigType = "ollama"
-	AIGatewayTargetConfigTypeOpenai      AIGatewayTargetConfigType = "openai"
-	AIGatewayTargetConfigTypeVercel      AIGatewayTargetConfigType = "vercel"
-	AIGatewayTargetConfigTypeVllm        AIGatewayTargetConfigType = "vllm"
-	AIGatewayTargetConfigTypeXai         AIGatewayTargetConfigType = "xai"
-	AIGatewayTargetConfigTypeSagemaker   AIGatewayTargetConfigType = "sagemaker"
-	AIGatewayTargetConfigTypeTogetherai  AIGatewayTargetConfigType = "togetherai"
-	AIGatewayTargetConfigTypeTypesafe    AIGatewayTargetConfigType = "typesafe"
+	AIGatewayTargetConfigTypeAnthropic    AIGatewayTargetConfigType = "anthropic"
+	AIGatewayTargetConfigTypeAzure        AIGatewayTargetConfigType = "azure"
+	AIGatewayTargetConfigTypeBaseten      AIGatewayTargetConfigType = "baseten"
+	AIGatewayTargetConfigTypeBedrock      AIGatewayTargetConfigType = "bedrock"
+	AIGatewayTargetConfigTypeCerebras     AIGatewayTargetConfigType = "cerebras"
+	AIGatewayTargetConfigTypeCohere       AIGatewayTargetConfigType = "cohere"
+	AIGatewayTargetConfigTypeDashscope    AIGatewayTargetConfigType = "dashscope"
+	AIGatewayTargetConfigTypeDatabricks   AIGatewayTargetConfigType = "databricks"
+	AIGatewayTargetConfigTypeDeepseek     AIGatewayTargetConfigType = "deepseek"
+	AIGatewayTargetConfigTypeFireworks    AIGatewayTargetConfigType = "fireworks"
+	AIGatewayTargetConfigTypeGemini       AIGatewayTargetConfigType = "gemini"
+	AIGatewayTargetConfigTypeHuggingface  AIGatewayTargetConfigType = "huggingface"
+	AIGatewayTargetConfigTypeKimi         AIGatewayTargetConfigType = "kimi"
+	AIGatewayTargetConfigTypeKongStargate AIGatewayTargetConfigType = "kong-stargate"
+	AIGatewayTargetConfigTypeLlama2       AIGatewayTargetConfigType = "llama2"
+	AIGatewayTargetConfigTypeMeta         AIGatewayTargetConfigType = "meta"
+	AIGatewayTargetConfigTypeMistral      AIGatewayTargetConfigType = "mistral"
+	AIGatewayTargetConfigTypeOllama       AIGatewayTargetConfigType = "ollama"
+	AIGatewayTargetConfigTypeOpenai       AIGatewayTargetConfigType = "openai"
+	AIGatewayTargetConfigTypeVercel       AIGatewayTargetConfigType = "vercel"
+	AIGatewayTargetConfigTypeVllm         AIGatewayTargetConfigType = "vllm"
+	AIGatewayTargetConfigTypeXai          AIGatewayTargetConfigType = "xai"
+	AIGatewayTargetConfigTypeSagemaker    AIGatewayTargetConfigType = "sagemaker"
+	AIGatewayTargetConfigTypeTogetherai   AIGatewayTargetConfigType = "togetherai"
+	AIGatewayTargetConfigTypeTypesafe     AIGatewayTargetConfigType = "typesafe"
 )
 
 // AIGatewayTargetConfig - Configuration for a target model.
 type AIGatewayTargetConfig struct {
-	AIGatewayTargetAnthropicConfig   *AIGatewayTargetAnthropicConfig   `queryParam:"inline" union:"member"`
-	AIGatewayTargetAzureConfig       *AIGatewayTargetAzureConfig       `queryParam:"inline" union:"member"`
-	AIGatewayTargetBasetenConfig     *AIGatewayTargetBasetenConfig     `queryParam:"inline" union:"member"`
-	AIGatewayTargetBedrockConfig     *AIGatewayTargetBedrockConfig     `queryParam:"inline" union:"member"`
-	AIGatewayTargetCerebrasConfig    *AIGatewayTargetCerebrasConfig    `queryParam:"inline" union:"member"`
-	AIGatewayTargetCohereConfig      *AIGatewayTargetCohereConfig      `queryParam:"inline" union:"member"`
-	AIGatewayTargetDashscopeConfig   *AIGatewayTargetDashscopeConfig   `queryParam:"inline" union:"member"`
-	AIGatewayTargetDatabricksConfig  *AIGatewayTargetDatabricksConfig  `queryParam:"inline" union:"member"`
-	AIGatewayTargetDeepseekConfig    *AIGatewayTargetDeepseekConfig    `queryParam:"inline" union:"member"`
-	AIGatewayTargetFireworksConfig   *AIGatewayTargetFireworksConfig   `queryParam:"inline" union:"member"`
-	AIGatewayTargetGeminiConfig      *AIGatewayTargetGeminiConfig      `queryParam:"inline" union:"member"`
-	AIGatewayTargetHuggingfaceConfig *AIGatewayTargetHuggingfaceConfig `queryParam:"inline" union:"member"`
-	AIGatewayTargetKimiConfig        *AIGatewayTargetKimiConfig        `queryParam:"inline" union:"member"`
-	AIGatewayTargetLlama2Config      *AIGatewayTargetLlama2Config      `queryParam:"inline" union:"member"`
-	AIGatewayTargetMetaConfig        *AIGatewayTargetMetaConfig        `queryParam:"inline" union:"member"`
-	AIGatewayTargetMistralConfig     *AIGatewayTargetMistralConfig     `queryParam:"inline" union:"member"`
-	AIGatewayTargetOllamaConfig      *AIGatewayTargetOllamaConfig      `queryParam:"inline" union:"member"`
-	AIGatewayTargetOpenaiConfig      *AIGatewayTargetOpenaiConfig      `queryParam:"inline" union:"member"`
-	AIGatewayTargetVercelConfig      *AIGatewayTargetVercelConfig      `queryParam:"inline" union:"member"`
-	AIGatewayTargetVllmConfig        *AIGatewayTargetVllmConfig        `queryParam:"inline" union:"member"`
-	AIGatewayTargetXaiConfig         *AIGatewayTargetXaiConfig         `queryParam:"inline" union:"member"`
-	AIGatewayTargetSagemakerConfig   *AIGatewayTargetSagemakerConfig   `queryParam:"inline" union:"member"`
-	AIGatewayTargetTogetheraiConfig  *AIGatewayTargetTogetheraiConfig  `queryParam:"inline" union:"member"`
-	AIGatewayTargetTypesafeConfig    *AIGatewayTargetTypesafeConfig    `queryParam:"inline" union:"member"`
+	AIGatewayTargetAnthropicConfig    *AIGatewayTargetAnthropicConfig    `queryParam:"inline" union:"member"`
+	AIGatewayTargetAzureConfig        *AIGatewayTargetAzureConfig        `queryParam:"inline" union:"member"`
+	AIGatewayTargetBasetenConfig      *AIGatewayTargetBasetenConfig      `queryParam:"inline" union:"member"`
+	AIGatewayTargetBedrockConfig      *AIGatewayTargetBedrockConfig      `queryParam:"inline" union:"member"`
+	AIGatewayTargetCerebrasConfig     *AIGatewayTargetCerebrasConfig     `queryParam:"inline" union:"member"`
+	AIGatewayTargetCohereConfig       *AIGatewayTargetCohereConfig       `queryParam:"inline" union:"member"`
+	AIGatewayTargetDashscopeConfig    *AIGatewayTargetDashscopeConfig    `queryParam:"inline" union:"member"`
+	AIGatewayTargetDatabricksConfig   *AIGatewayTargetDatabricksConfig   `queryParam:"inline" union:"member"`
+	AIGatewayTargetDeepseekConfig     *AIGatewayTargetDeepseekConfig     `queryParam:"inline" union:"member"`
+	AIGatewayTargetFireworksConfig    *AIGatewayTargetFireworksConfig    `queryParam:"inline" union:"member"`
+	AIGatewayTargetGeminiConfig       *AIGatewayTargetGeminiConfig       `queryParam:"inline" union:"member"`
+	AIGatewayTargetHuggingfaceConfig  *AIGatewayTargetHuggingfaceConfig  `queryParam:"inline" union:"member"`
+	AIGatewayTargetKimiConfig         *AIGatewayTargetKimiConfig         `queryParam:"inline" union:"member"`
+	AIGatewayTargetKongStargateConfig *AIGatewayTargetKongStargateConfig `queryParam:"inline" union:"member"`
+	AIGatewayTargetLlama2Config       *AIGatewayTargetLlama2Config       `queryParam:"inline" union:"member"`
+	AIGatewayTargetMetaConfig         *AIGatewayTargetMetaConfig         `queryParam:"inline" union:"member"`
+	AIGatewayTargetMistralConfig      *AIGatewayTargetMistralConfig      `queryParam:"inline" union:"member"`
+	AIGatewayTargetOllamaConfig       *AIGatewayTargetOllamaConfig       `queryParam:"inline" union:"member"`
+	AIGatewayTargetOpenaiConfig       *AIGatewayTargetOpenaiConfig       `queryParam:"inline" union:"member"`
+	AIGatewayTargetVercelConfig       *AIGatewayTargetVercelConfig       `queryParam:"inline" union:"member"`
+	AIGatewayTargetVllmConfig         *AIGatewayTargetVllmConfig         `queryParam:"inline" union:"member"`
+	AIGatewayTargetXaiConfig          *AIGatewayTargetXaiConfig          `queryParam:"inline" union:"member"`
+	AIGatewayTargetSagemakerConfig    *AIGatewayTargetSagemakerConfig    `queryParam:"inline" union:"member"`
+	AIGatewayTargetTogetheraiConfig   *AIGatewayTargetTogetheraiConfig   `queryParam:"inline" union:"member"`
+	AIGatewayTargetTypesafeConfig     *AIGatewayTargetTypesafeConfig     `queryParam:"inline" union:"member"`
 
 	Type AIGatewayTargetConfigType
 }
@@ -182,6 +184,15 @@ func CreateAIGatewayTargetConfigKimi(kimi AIGatewayTargetKimiConfig) AIGatewayTa
 	return AIGatewayTargetConfig{
 		AIGatewayTargetKimiConfig: &kimi,
 		Type:                      typ,
+	}
+}
+
+func CreateAIGatewayTargetConfigKongStargate(kongStargate AIGatewayTargetKongStargateConfig) AIGatewayTargetConfig {
+	typ := AIGatewayTargetConfigTypeKongStargate
+
+	return AIGatewayTargetConfig{
+		AIGatewayTargetKongStargateConfig: &kongStargate,
+		Type:                              typ,
 	}
 }
 
@@ -420,6 +431,15 @@ func (u *AIGatewayTargetConfig) UnmarshalJSON(data []byte) (err error) {
 		u.AIGatewayTargetKimiConfig = aiGatewayTargetKimiConfig
 		u.Type = AIGatewayTargetConfigTypeKimi
 		return nil
+	case "kong-stargate":
+		aiGatewayTargetKongStargateConfig := new(AIGatewayTargetKongStargateConfig)
+		if err := utils.UnmarshalJSON(data, &aiGatewayTargetKongStargateConfig, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == kong-stargate) type AIGatewayTargetKongStargateConfig within AIGatewayTargetConfig: %w", string(data), err)
+		}
+
+		u.AIGatewayTargetKongStargateConfig = aiGatewayTargetKongStargateConfig
+		u.Type = AIGatewayTargetConfigTypeKongStargate
+		return nil
 	case "llama2":
 		aiGatewayTargetLlama2Config := new(AIGatewayTargetLlama2Config)
 		if err := utils.UnmarshalJSON(data, &aiGatewayTargetLlama2Config, "", true, nil); err != nil {
@@ -575,6 +595,10 @@ func (u AIGatewayTargetConfig) MarshalJSON() ([]byte, error) {
 
 	if u.AIGatewayTargetKimiConfig != nil {
 		return utils.MarshalJSON(u.AIGatewayTargetKimiConfig, "", true)
+	}
+
+	if u.AIGatewayTargetKongStargateConfig != nil {
+		return utils.MarshalJSON(u.AIGatewayTargetKongStargateConfig, "", true)
 	}
 
 	if u.AIGatewayTargetLlama2Config != nil {
