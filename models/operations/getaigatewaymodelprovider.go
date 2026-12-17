@@ -158,6 +158,13 @@ func (g *GetAiGatewayModelProviderResponse) GetAIGatewayModelProviderKimi() *com
 	return nil
 }
 
+func (g *GetAiGatewayModelProviderResponse) GetAIGatewayModelProviderKongStargate() *components.AIGatewayModelProviderAIGatewayModelProviderKongStargate {
+	if v := g.GetAIGatewayModelProvider(); v != nil {
+		return v.AIGatewayModelProviderAIGatewayModelProviderKongStargate
+	}
+	return nil
+}
+
 func (g *GetAiGatewayModelProviderResponse) GetAIGatewayModelProviderLlama2() *components.AIGatewayModelProviderAIGatewayModelProviderLlama2 {
 	if v := g.GetAIGatewayModelProvider(); v != nil {
 		return v.AIGatewayModelProviderAIGatewayModelProviderLlama2

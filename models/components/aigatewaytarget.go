@@ -130,6 +130,10 @@ func (a *AIGatewayTarget) GetConfigKimi() *AIGatewayTargetKimiConfig {
 	return a.GetConfig().AIGatewayTargetKimiConfig
 }
 
+func (a *AIGatewayTarget) GetConfigKongStargate() *AIGatewayTargetKongStargateConfig {
+	return a.GetConfig().AIGatewayTargetKongStargateConfig
+}
+
 func (a *AIGatewayTarget) GetConfigLlama2() *AIGatewayTargetLlama2Config {
 	return a.GetConfig().AIGatewayTargetLlama2Config
 }

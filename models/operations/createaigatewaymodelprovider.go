@@ -79,6 +79,10 @@ func (c *CreateAiGatewayModelProviderRequest) GetCreateAIGatewayModelProviderReq
 	return c.GetCreateAIGatewayModelProviderRequest().AIGatewayModelProviderKimi
 }
 
+func (c *CreateAiGatewayModelProviderRequest) GetCreateAIGatewayModelProviderRequestKongStargate() *components.AIGatewayModelProviderKongStargate {
+	return c.GetCreateAIGatewayModelProviderRequest().AIGatewayModelProviderKongStargate
+}
+
 func (c *CreateAiGatewayModelProviderRequest) GetCreateAIGatewayModelProviderRequestLlama2() *components.AIGatewayModelProviderLlama2 {
 	return c.GetCreateAIGatewayModelProviderRequest().AIGatewayModelProviderLlama2
 }
@@ -249,6 +253,13 @@ func (c *CreateAiGatewayModelProviderResponse) GetAIGatewayModelProviderHuggingf
 func (c *CreateAiGatewayModelProviderResponse) GetAIGatewayModelProviderKimi() *components.AIGatewayModelProviderAIGatewayModelProviderKimi {
 	if v := c.GetAIGatewayModelProvider(); v != nil {
 		return v.AIGatewayModelProviderAIGatewayModelProviderKimi
+	}
+	return nil
+}
+
+func (c *CreateAiGatewayModelProviderResponse) GetAIGatewayModelProviderKongStargate() *components.AIGatewayModelProviderAIGatewayModelProviderKongStargate {
+	if v := c.GetAIGatewayModelProvider(); v != nil {
+		return v.AIGatewayModelProviderAIGatewayModelProviderKongStargate
 	}
 	return nil
 }

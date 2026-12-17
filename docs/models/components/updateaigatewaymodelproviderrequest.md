@@ -81,6 +81,12 @@ updateAIGatewayModelProviderRequest := components.CreateUpdateAIGatewayModelProv
 updateAIGatewayModelProviderRequest := components.CreateUpdateAIGatewayModelProviderRequestKimi(components.AIGatewayModelProviderKimi{/* values here */})
 ```
 
+### AIGatewayModelProviderKongStargate
+
+```go
+updateAIGatewayModelProviderRequest := components.CreateUpdateAIGatewayModelProviderRequestKongStargate(components.AIGatewayModelProviderKongStargate{/* values here */})
+```
+
 ### AIGatewayModelProviderLlama2
 
 ```go
@@ -179,6 +185,8 @@ switch updateAIGatewayModelProviderRequest.Type {
 		// updateAIGatewayModelProviderRequest.AIGatewayModelProviderHuggingface is populated
 	case components.UpdateAIGatewayModelProviderRequestTypeKimi:
 		// updateAIGatewayModelProviderRequest.AIGatewayModelProviderKimi is populated
+	case components.UpdateAIGatewayModelProviderRequestTypeKongStargate:
+		// updateAIGatewayModelProviderRequest.AIGatewayModelProviderKongStargate is populated
 	case components.UpdateAIGatewayModelProviderRequestTypeLlama2:
 		// updateAIGatewayModelProviderRequest.AIGatewayModelProviderLlama2 is populated
 	case components.UpdateAIGatewayModelProviderRequestTypeMeta:

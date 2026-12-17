@@ -12,6 +12,7 @@ const (
 	NotificationNamespaceRegionalEventNamespace NotificationNamespace = "regional-event-namespace"
 	NotificationNamespaceGatewayManager         NotificationNamespace = "gateway-manager"
 	NotificationNamespaceAdvancedAnalytics      NotificationNamespace = "advanced-analytics"
+	NotificationNamespaceObservability          NotificationNamespace = "observability"
 )
 
 func (e NotificationNamespace) ToPointer() *NotificationNamespace {
@@ -28,6 +29,7 @@ func NotificationNamespaceValues() []NotificationNamespace {
 		NotificationNamespaceRegionalEventNamespace,
 		NotificationNamespaceGatewayManager,
 		NotificationNamespaceAdvancedAnalytics,
+		NotificationNamespaceObservability,
 	}
 }
 
@@ -35,7 +37,7 @@ func NotificationNamespaceValues() []NotificationNamespace {
 func (e *NotificationNamespace) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "plan-and-usage", "organization", "dev-portal", "cloud-gateways", "regional-event-namespace", "gateway-manager", "advanced-analytics":
+		case "plan-and-usage", "organization", "dev-portal", "cloud-gateways", "regional-event-namespace", "gateway-manager", "advanced-analytics", "observability":
 			return true
 		}
 	}

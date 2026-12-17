@@ -2,7 +2,7 @@
 
 package sdkkonnectgo
 
-// Generated from OpenAPI doc version 3.23.2 and generator version 2.973.3
+// Generated from OpenAPI doc version 3.23.3 and generator version 2.973.6
 
 import (
 	"context"
@@ -436,7 +436,7 @@ type SDK struct {
 	UsageEvents *UsageEvents
 	// Budgets set spending limits, or exemptions from them, for parts of the organization's usage. These operations manage budgets and their notification rules, and read balances, firings, and notification events.
 	Budgets *Budgets
-	// Notification channels are the email recipient lists, Slack incoming webhooks, and Konnect webhook channels that budget alerts go to. These operations manage the channels and send test messages.
+	// Notification channels deliver budget alerts to a list of email addresses, a Slack incoming webhook, or a Konnect Notification Hub destination. These operations manage the channels and send test messages.
 	NotificationChannels *NotificationChannels
 	// Exports copy the organization's cost and usage data into files to download. These operations manage one-time exports and export schedules, and download the files.
 	Exports *Exports
@@ -627,12 +627,12 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "0.20.0",
+		SDKVersion: "0.21.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.20.0 2.973.3 3.23.2 github.com/Kong/sdk-konnect-go",
-			SDKVersion:        "0.20.0",
-			GenVersion:        "2.973.3",
-			OpenAPIDocVersion: "3.23.2",
+			UserAgent:         "speakeasy-sdk/go 0.21.0 2.973.6 3.23.3 github.com/Kong/sdk-konnect-go",
+			SDKVersion:        "0.21.0",
+			GenVersion:        "2.973.6",
+			OpenAPIDocVersion: "3.23.3",
 			ServerList:        ServerList,
 		},
 		hooks: hooks.New(),
