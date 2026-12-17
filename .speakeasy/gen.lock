@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: be48e75fd6acafba9dfb723878675544
+  docChecksum: 3b2a4687f029e1b05c51018785f0f683
   docVersion: 3.23.2
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.19.0
-  configChecksum: 4a918089a7bdd37ed0d2244e6e16b918
+  releaseVersion: 0.20.0
+  configChecksum: 3b8fe5c3c8f194d76a75761b1eb393ab
 persistentEdits:
   generation_id: 13c2163a-60e6-4c35-b896-a9ea41a6dd75
   pristine_commit_hash: 14753c7fba454bec4419143dc7ad13be13ff031f
