@@ -15,7 +15,7 @@ type PatchVaultProviderBody struct {
 	// **Pre-release Feature**
 	// This feature is currently in beta and is subject to change.
 	//
-	// Overrides the template DCR registration endpoint. The replace operation does not accept this field; a replace preserves the stored override.
+	// Overrides the template DCR registration endpoint. A replace that omits this field resets the override to the template default, unless the provider is DCR-registered and its template has no registration endpoint, in which case the stored override is kept.
 	RegistrationEndpoint *string `json:"registration_endpoint,omitempty"`
 	PkceEnabled          *bool   `json:"pkce_enabled,omitempty"`
 	RefreshBufferSeconds *int64  `json:"refresh_buffer_seconds,omitempty"`
