@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 79de79dc2dda6a4c195631cc1d05a714
+  docChecksum: cac744ca557f336ddeed7a6328588948
   docVersion: 3.23.3
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
@@ -957,10 +957,6 @@ trackedFiles:
   docs/models/components/aigatewaymcpdenyacl.md: {}
   docs/models/components/aigatewaymcpdenywhenacl.md: {}
   docs/models/components/aigatewaymcppassthroughtool.md: {}
-  docs/models/components/aigatewaymcpprompt.md: {}
-  docs/models/components/aigatewaymcppromptaccess.md: {}
-  docs/models/components/aigatewaymcpresource.md: {}
-  docs/models/components/aigatewaymcpresourceaccess.md: {}
   docs/models/components/aigatewaymcpserver.md: {}
   docs/models/components/aigatewaymcpserveracls.md: {}
   docs/models/components/aigatewaymcpservercachehint.md: {}
@@ -13551,10 +13547,6 @@ trackedFiles:
   models/components/aigatewaymcpdenyacl.go: {}
   models/components/aigatewaymcpdenywhenacl.go: {}
   models/components/aigatewaymcppassthroughtool.go: {}
-  models/components/aigatewaymcpprompt.go: {}
-  models/components/aigatewaymcppromptaccess.go: {}
-  models/components/aigatewaymcpresource.go: {}
-  models/components/aigatewaymcpresourceaccess.go: {}
   models/components/aigatewaymcpserver.go: {}
   models/components/aigatewaymcpserveracls.go: {}
   models/components/aigatewaymcpservercachehint.go: {}
