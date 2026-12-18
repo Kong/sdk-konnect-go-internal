@@ -12729,7 +12729,6 @@ paths:
           $ref: '#/components/responses/NotFound'
     post:
       summary: Import an Application Credential
-      x-speakeasy-entity-operation: PortalApplicationCredential#create
       description: >-
         Imports an existing API key credential for an application. This
         operation is import-only;
@@ -27678,6 +27677,9 @@ paths:
     parameters:
       - $ref: '#/components/parameters/AIGatewayId'
     get:
+      x-speakeasy-entity-operation:
+        terraform-resource: AIGatewaySettings#read
+        terraform-datasource: null
       operationId: get-ai-gateway-settings
       summary: Get AI Gateway Settings
       description: >
@@ -27709,6 +27711,9 @@ paths:
       tags:
         - AI Gateway Settings
     put:
+      x-speakeasy-entity-operation:
+        terraform-resource: AIGatewaySettings#create,update
+        terraform-datasource: null
       operationId: update-ai-gateway-settings
       summary: Update AI Gateway Settings
       description: >
@@ -138356,6 +138361,7 @@ components:
       description: >-
         Load balancing configuration used to distribute requests across the
         upstream targets.
+      x-terraform-collapse-oneof: true
       oneOf:
         - $ref: >-
             #/components/schemas/AIGatewayUpstreamBalancerConsistentHashingConfig
