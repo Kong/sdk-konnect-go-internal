@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Konnect API - Go Internal SDK
-  version: 3.23.3
+  version: 3.24.0
   description: The Konnect platform API
   contact:
     name: Kong Inc
@@ -70708,6 +70708,8 @@ components:
       additionalProperties: false
       type: object
       properties:
+        labels:
+          $ref: '#/components/schemas/LabelsUpdate'
         owner:
           $ref: '#/components/schemas/ApplicationOwner'
     ListApplicationsResponse:
@@ -70962,7 +70964,7 @@ components:
           type: string
           nullable: true
         labels:
-          $ref: '#/components/schemas/LabelsUpdate'
+          $ref: '#/components/schemas/Labels'
         client_id:
           description: >-
             The ID used to linked the portal application to an Identity Provider
@@ -71068,7 +71070,7 @@ components:
             id:
               $ref: '#/components/schemas/UUID'
         labels:
-          $ref: '#/components/schemas/LabelsUpdate'
+          $ref: '#/components/schemas/Labels'
         registration_count:
           description: >-
             The number of API registrations that are associated with the
@@ -72805,6 +72807,8 @@ components:
           $ref: '#/components/schemas/StringFieldFilter'
         team_id:
           $ref: '#/components/schemas/UuidFieldFilter'
+        labels:
+          $ref: '#/components/schemas/LabelsFieldFilter'
     PortalAgentDisplayName:
       type: string
       minLength: 1
@@ -175057,7 +175061,7 @@ x-input-schemas:
     version: 1.2.3
     path: src/konnect/definitions/notification-hub/v1/openapi.yaml
   - title: Portal Management V3
-    version: 3.23.3
+    version: 3.24.0
     path: src/konnect/definitions/portal-management/v3/openapi.yaml
   - title: Konnect Service Catalog
     version: 1.3.4
