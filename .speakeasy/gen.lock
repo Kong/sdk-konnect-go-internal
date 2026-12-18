@@ -1,10 +1,10 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 2f70f2b404cc7e5b5d9110be2eefc992
-  docVersion: 3.23.3
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
+  docChecksum: f310f6c9b452f28cda271718378022a1
+  docVersion: 3.24.0
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
   releaseVersion: 0.21.0
   configChecksum: 90753508a0cc310e33cd77573373d867
 persistentEdits:
@@ -24191,7 +24191,7 @@ examples:
           applicationId: "bc3b2496-bca7-405d-87d7-f1f939c83744"
       responses:
         "200":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "labels": {"env": "test"}, "registration_count": 4, "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -24208,7 +24208,7 @@ examples:
           page[number]: 1
       responses:
         "200":
-          application/json: {"meta": {"page": {"number": 1, "size": 10, "total": 2}}, "data": [{"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "client_id": "<id>", "registration_count": 4, "dcr_provider": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "client_credentials", "auth_methods": ["bearer"]}, "granted_scopes": ["<value 1>", "<value 2>"]}, {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "client_id": "<id>", "registration_count": 4, "dcr_provider": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "client_credentials", "auth_methods": ["bearer"]}, "granted_scopes": ["<value 1>", "<value 2>", "<value 3>"]}]}
+          application/json: {"meta": {"page": {"number": 1, "size": 10, "total": 2}}, "data": [{"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "85606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "labels": {"env": "test"}, "registration_count": 2}, {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:07:30.712Z", "updated_at": "2022-12-22T19:07:30.712Z", "name": "App 1", "description": "A Konnect application that is linked to an Identity Provider application using Dynamic Client Registration (DCR)", "labels": {"env": "test"}, "client_id": "yr1k0d9kj3l0cl01hp4o0", "registration_count": 3, "dcr_provider": {"id": "7ea06071-49c7-4c2e-ae49-8a86d72a8110"}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "auth_strategy": {"id": "65606071-49c7-4c2e-ae49-8a86d72a8110", "name": "Client Credentials", "credential_type": "client_credentials", "auth_methods": ["client_credentials", "bearer", "session"]}, "granted_scopes": null}]}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -24225,7 +24225,7 @@ examples:
           applicationId: "1e48f599-4da4-4b26-8f1d-0bc5457ba8ea"
       responses:
         "200":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "labels": {"env": "test"}, "registration_count": 4, "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":
@@ -29808,7 +29808,7 @@ examples:
         application/json: {"name": "Portal Application", "description": "A portal application provisioned for a developer by a Portal Admin.", "labels": {"env": "production"}, "auth_strategy_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "owner": {"type": "developer", "id": "7f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}}
       responses:
         "201":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "client_id": "<id>", "registration_count": 4, "dcr_provider": null, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "self_managed_client_credentials", "auth_methods": ["bearer"]}, "granted_scopes": ["<value 1>"], "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "labels": {"env": "test"}, "registration_count": 4, "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -29824,10 +29824,10 @@ examples:
           portalId: "f32d905a-ed33-46a3-a093-d8f536af9a8a"
           applicationId: "9162a78a-62d3-429d-bb0f-d113e634fa68"
       requestBody:
-        application/json: {}
+        application/json: {"labels": {"env": "test"}}
       responses:
         "200":
-          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "registration_count": 4, "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
+          application/json: {"id": "b15e2460-ba40-431d-9df0-4957fcffacda", "created_at": "2022-12-22T19:09:30.712Z", "updated_at": "2022-12-22T19:09:30.712Z", "name": "App 1", "description": "An easy to manage app in a Konnect developer portal", "auth_strategy": {"id": "45606071-49c7-4c2e-ae49-8a86d72a8110", "name": "API Key", "credential_type": "key_auth", "key_names": ["apikey"], "allow_key_import": false}, "portal": {"id": "95606071-49c7-4c2e-ae49-8a86d72a8110"}, "labels": {"env": "test"}, "registration_count": 4, "owner": {"type": "developer", "id": "8cd9feff-b4da-4a9f-ba49-cbe83c75ff22"}}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
