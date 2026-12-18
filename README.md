@@ -637,6 +637,15 @@ func main() {
 * [DeleteCostBudget](docs/sdks/budgets/README.md#deletecostbudget) - Delete a budget
 * [GetCostBudgetBalance](docs/sdks/budgets/README.md#getcostbudgetbalance) - Get a budget's balance
 * [ListCostBudgetBalances](docs/sdks/budgets/README.md#listcostbudgetbalances) - List budget balances
+* [ListCostBudgetBlocks](docs/sdks/budgets/README.md#listcostbudgetblocks) - List active budget blocks
+* [ListCostBudgetOverrides](docs/sdks/budgets/README.md#listcostbudgetoverrides) - List a budget's overrides
+* [CreateCostBudgetOverride](docs/sdks/budgets/README.md#createcostbudgetoverride) - Create a budget override
+* [GetCostBudgetOverride](docs/sdks/budgets/README.md#getcostbudgetoverride) - Get a budget override
+* [UpsertCostBudgetOverride](docs/sdks/budgets/README.md#upsertcostbudgetoverride) - Replace a budget override
+* [UpdateCostBudgetOverride](docs/sdks/budgets/README.md#updatecostbudgetoverride) - Update a budget override
+* [DeleteCostBudgetOverride](docs/sdks/budgets/README.md#deletecostbudgetoverride) - Delete a budget override
+* [EndCostBudgetOverride](docs/sdks/budgets/README.md#endcostbudgetoverride) - End a budget override
+* [ListCostBudgetEvents](docs/sdks/budgets/README.md#listcostbudgetevents) - List budget events
 * [GetCostNotificationRule](docs/sdks/budgets/README.md#getcostnotificationrule) - Get a budget's notification rule
 * [UpsertCostNotificationRule](docs/sdks/budgets/README.md#upsertcostnotificationrule) - Create or replace a notification rule
 * [DeleteCostNotificationRule](docs/sdks/budgets/README.md#deletecostnotificationrule) - Delete a budget's notification rule
@@ -1011,6 +1020,13 @@ func main() {
 * [GetNodesNodeID](docs/sdks/dpnodes/README.md#getnodesnodeid) - Get a Data Plane Node Record
 * [DeleteNodesNodeID](docs/sdks/dpnodes/README.md#deletenodesnodeid) - Delete Data Plane Node Record
 * [GetNodesNodeIDConf](docs/sdks/dpnodes/README.md#getnodesnodeidconf) - Get a Data Plane Node Process Conf
+
+### [EnforcementPlugins](docs/sdks/enforcementplugins/README.md)
+
+* [ListCostEnforcementPlugins](docs/sdks/enforcementplugins/README.md#listcostenforcementplugins) - List enforcement plugin installations
+* [GetCostEnforcementPlugin](docs/sdks/enforcementplugins/README.md#getcostenforcementplugin) - Get an AI Gateway's enforcement plugin
+* [UpsertCostEnforcementPlugin](docs/sdks/enforcementplugins/README.md#upsertcostenforcementplugin) - Turn on budget blocking for an AI Gateway
+* [DeleteCostEnforcementPlugin](docs/sdks/enforcementplugins/README.md#deletecostenforcementplugin) - Turn off budget blocking for an AI Gateway
 
 ### [EventGatewayBackendClusters](docs/sdks/eventgatewaybackendclusters/README.md)
 

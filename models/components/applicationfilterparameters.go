@@ -8,7 +8,8 @@ type ApplicationFilterParameters struct {
 	// Filter using **one** of the following operators: `eq`, `oeq`, `neq`, `contains`, `ocontains`
 	Name *StringFieldFilter `queryParam:"name=name"`
 	// Filter using **one** of the following operators: `eq`, `oeq`, `neq`
-	TeamID *UUIDFieldFilter `queryParam:"name=team_id"`
+	TeamID *UUIDFieldFilter   `queryParam:"name=team_id"`
+	Labels *LabelsFieldFilter `queryParam:"name=labels"`
 }
 
 func (a *ApplicationFilterParameters) GetDeveloperID() *UUIDFieldFilter {
@@ -30,4 +31,11 @@ func (a *ApplicationFilterParameters) GetTeamID() *UUIDFieldFilter {
 		return nil
 	}
 	return a.TeamID
+}
+
+func (a *ApplicationFilterParameters) GetLabels() *LabelsFieldFilter {
+	if a == nil {
+		return nil
+	}
+	return a.Labels
 }

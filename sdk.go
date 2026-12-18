@@ -2,7 +2,7 @@
 
 package sdkkonnectgo
 
-// Generated from OpenAPI doc version 3.23.3 and generator version 2.973.6
+// Generated from OpenAPI doc version 3.24.0 and generator version 2.973.8
 
 import (
 	"context"
@@ -434,7 +434,7 @@ type SDK struct {
 	CatalogMCPImplementations *CatalogMCPImplementations
 	// Usage events record each call to an AI model. These operations report and list the events, total them, forecast the month's spend, and list the values seen in each field.
 	UsageEvents *UsageEvents
-	// Budgets set spending limits, or exemptions from them, for parts of the organization's usage. These operations manage budgets and their notification rules, and read balances, firings, and notification events.
+	// Budgets set spending limits for parts of the organization's usage. These operations manage budgets and their notification rules, and read balances, firings, and notification events.
 	Budgets *Budgets
 	// Notification channels deliver budget alerts to a list of email addresses, a Slack incoming webhook, or a Konnect Notification Hub destination. These operations manage the channels and send test messages.
 	NotificationChannels *NotificationChannels
@@ -442,6 +442,8 @@ type SDK struct {
 	Exports *Exports
 	// The attribution plugin turns request headers and identity claims into cost tags on an AI Gateway. These operations install, update, and remove it per AI Gateway, and list the installations.
 	AttributionPlugins *AttributionPlugins
+	// The enforcement plugin makes an AI Gateway refuse the requests of enforced budgets that have reached their limits. These operations turn blocking on and off per AI Gateway, and list the installations.
+	EnforcementPlugins *EnforcementPlugins
 	// Revision of an AI Model Instance
 	AIModelInstanceRevisions *AIModelInstanceRevisions
 	// DP Nodes
@@ -629,10 +631,10 @@ func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
 		SDKVersion: "0.21.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.21.0 2.973.6 3.23.3 github.com/Kong/sdk-konnect-go",
+			UserAgent:         "speakeasy-sdk/go 0.21.0 2.973.8 3.24.0 github.com/Kong/sdk-konnect-go",
 			SDKVersion:        "0.21.0",
-			GenVersion:        "2.973.6",
-			OpenAPIDocVersion: "3.23.3",
+			GenVersion:        "2.973.8",
+			OpenAPIDocVersion: "3.24.0",
 			ServerList:        ServerList,
 		},
 		hooks: hooks.New(),
@@ -814,6 +816,7 @@ func New(opts ...SDKOption) *SDK {
 	sdk.NotificationChannels = newNotificationChannels(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Exports = newExports(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AttributionPlugins = newAttributionPlugins(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.EnforcementPlugins = newEnforcementPlugins(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIModelInstanceRevisions = newAIModelInstanceRevisions(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DPNodes = newDPNodes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DPCertificates = newDPCertificates(sdk, sdk.sdkConfiguration, sdk.hooks)
