@@ -126614,7 +126614,7 @@ components:
             route:
               description: The route of the MCP server.
               oneOf:
-                - &ref_27
+                - &ref_25
                   $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
             logging:
               type: object
@@ -126666,7 +126666,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - &ref_28
+                - &ref_26
                   $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
             protocol:
               x-min-runtime-version: '2.4'
@@ -126677,7 +126677,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - &ref_29
+                - &ref_27
                   $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
             path:
               x-min-runtime-version: '2.4'
@@ -126780,36 +126780,6 @@ components:
               properties:
                 tools_list:
                   $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
-                prompts_list:
-                  x-min-runtime-version: '2.5'
-                  description: >-
-                    Cache hint emitted on `prompts/list` results. `cache_scope:
-                    public` is rejected when
-
-                    `default_prompt_acls` or a prompt's own `access.acls`
-                    filters the list per subject.
-
-
-                    **Requires a minimum runtime version of `2.5`**.
-                  allOf:
-                    - &ref_24
-                      $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
-                resources_list:
-                  x-min-runtime-version: '2.5'
-                  description: >-
-                    Cache hint emitted on `resources/list` and
-                    `resources/templates/list` results.
-
-                    `cache_scope: public` is rejected when
-                    `default_resource_acls` or a resource's own
-
-                    `access.acls` filters either list per subject.
-
-
-                    **Requires a minimum runtime version of `2.5`**.
-                  allOf:
-                    - &ref_25
-                      $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
                 discover:
                   $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
             upstream:
@@ -126887,7 +126857,7 @@ components:
             route:
               description: The route of the MCP server.
               oneOf:
-                - &ref_26
+                - &ref_24
                   $ref: '#/components/schemas/AIGatewayMCPServerRouteWithMatcher'
             logging:
               type: object
@@ -126949,34 +126919,6 @@ components:
               properties:
                 tools_list:
                   $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
-                prompts_list:
-                  x-min-runtime-version: '2.5'
-                  description: >-
-                    Cache hint emitted on `prompts/list` results. `cache_scope:
-                    public` is rejected when
-
-                    `default_prompt_acls` or a prompt's own `access.acls`
-                    filters the list per subject.
-
-
-                    **Requires a minimum runtime version of `2.5`**.
-                  allOf:
-                    - *ref_24
-                resources_list:
-                  x-min-runtime-version: '2.5'
-                  description: >-
-                    Cache hint emitted on `resources/list` and
-                    `resources/templates/list` results.
-
-                    `cache_scope: public` is rejected when
-                    `default_resource_acls` or a resource's own
-
-                    `access.acls` filters either list per subject.
-
-
-                    **Requires a minimum runtime version of `2.5`**.
-                  allOf:
-                    - *ref_25
                 discover:
                   $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
           title: AIGatewayMCPServerKongListenerConfig
@@ -127078,34 +127020,6 @@ components:
           properties:
             tools_list:
               $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
-            prompts_list:
-              x-min-runtime-version: '2.5'
-              description: >-
-                Cache hint emitted on `prompts/list` results. `cache_scope:
-                public` is rejected when
-
-                `default_prompt_acls` or a prompt's own `access.acls` filters
-                the list per subject.
-
-
-                **Requires a minimum runtime version of `2.5`**.
-              allOf:
-                - *ref_24
-            resources_list:
-              x-min-runtime-version: '2.5'
-              description: >-
-                Cache hint emitted on `resources/list` and
-                `resources/templates/list` results.
-
-                `cache_scope: public` is rejected when `default_resource_acls`
-                or a resource's own
-
-                `access.acls` filters either list per subject.
-
-
-                **Requires a minimum runtime version of `2.5`**.
-              allOf:
-                - *ref_25
             discover:
               $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
     AIGatewayMCPServerPassthroughListener:
@@ -127132,45 +127046,6 @@ components:
             rules are applied.
           items:
             $ref: '#/components/schemas/AIGatewayMCPPassthroughTool'
-        prompts:
-          type: array
-          x-min-runtime-version: '2.5'
-          description: >-
-            Per-prompt access-control overrides for prompts advertised by the
-            remote MCP Server.
-
-            Each entry is matched to a remote prompt by `name`; only its
-            access-control rules are
-
-            applied. Prompts without an entry are governed by
-            `access.default_prompt_acls`. Each
-
-            `name` must be unique within this MCP Server.
-
-
-            **Requires a minimum runtime version of `2.5`**.
-          items:
-            $ref: '#/components/schemas/AIGatewayMCPPrompt'
-        resources:
-          type: array
-          x-min-runtime-version: '2.5'
-          description: >-
-            Per-resource access-control overrides for resources and resource
-            templates advertised
-
-            by the remote MCP Server. Each entry is matched to a remote resource
-            by `uri`; only its
-
-            access-control rules are applied. Resources without an entry are
-            governed by
-
-            `access.default_resource_acls`. Each `uri` must be unique within
-            this MCP Server.
-
-
-            **Requires a minimum runtime version of `2.5`**.
-          items:
-            $ref: '#/components/schemas/AIGatewayMCPResource'
         access:
           $ref: '#/components/schemas/AIGatewayMCPServerListenerAccess'
         rate_limiting:
@@ -127298,24 +127173,6 @@ components:
             List of tools exposed by this MCP Server.
           items:
             $ref: '#/components/schemas/AIGatewayMCPUpstreamTool'
-        prompts:
-          type: array
-          x-min-runtime-version: '2.5'
-          description: |-
-            List of prompts exposed by this MCP Server.
-
-            **Requires a minimum runtime version of `2.5`**.
-          items:
-            $ref: '#/components/schemas/AIGatewayMCPPrompt'
-        resources:
-          type: array
-          x-min-runtime-version: '2.5'
-          description: |-
-            List of resources exposed by this MCP Server.
-
-            **Requires a minimum runtime version of `2.5`**.
-          items:
-            $ref: '#/components/schemas/AIGatewayMCPResource'
         display_name:
           type: string
           minLength: 1
@@ -127461,93 +127318,6 @@ components:
           x-speakeasy-unknown-values: allow
         parameters:
           $ref: '#/components/schemas/AIGatewayMCPToolParameters'
-    AIGatewayMCPPromptAccess:
-      type: object
-      additionalProperties: false
-      description: Access-control rules for a prompt.
-      properties:
-        acls:
-          description: >
-            Access control rules for allowing or denying callers access to this
-            prompt (`prompts/get`),
-
-            and whether it is listed to them (`prompts/list`). When configured,
-            these override the
-
-            MCP Server's `default_prompt_acls` for this prompt.
-          allOf:
-            - $ref: '#/components/schemas/AIGatewayMCPACLs'
-    AIGatewayMCPResourceAccess:
-      type: object
-      additionalProperties: false
-      description: Access-control rules for a resource or resource template.
-      properties:
-        acls:
-          description: >
-            Access control rules for allowing or denying callers access to this
-            resource
-
-            (`resources/read`, `resources/subscribe`), and whether it is listed
-            to them
-
-            (`resources/list`, `resources/templates/list`). When configured,
-            these override the
-
-            MCP Server's `default_resource_acls` for this resource.
-          allOf:
-            - $ref: '#/components/schemas/AIGatewayMCPACLs'
-    AIGatewayMCPPrompt:
-      title: AIGatewayMCPPrompt
-      type: object
-      additionalProperties: false
-      description: |
-        Access-control rules for a prompt advertised by the remote MCP Server.
-      required:
-        - name
-        - access
-      properties:
-        access:
-          $ref: '#/components/schemas/AIGatewayMCPPromptAccess'
-        name:
-          type: string
-          description: >
-            The MCP prompt name. Matches the prompt advertised by the remote MCP
-            Server under the same
-
-            name. Unique within an MCP Server.
-          minLength: 1
-          maxLength: 128
-          pattern: ^[A-Za-z0-9._-]+$
-          example: summarize_booking
-    AIGatewayMCPResource:
-      title: AIGatewayMCPResource
-      type: object
-      additionalProperties: false
-      description: >
-        Access-control rules for a resource or resource template advertised by
-        the remote MCP Server.
-      required:
-        - uri
-        - access
-      properties:
-        access:
-          $ref: '#/components/schemas/AIGatewayMCPResourceAccess'
-        uri:
-          type: string
-          description: >
-            The MCP resource URI. Matches the resource advertised by the remote
-            MCP Server under the
-
-            same `uri`, or the resource template advertised under the same
-            `uriTemplate`. A URI
-
-            template (RFC 6570) also matches every concrete resource URI it
-            expands to, so one entry
-
-            can govern a whole template. Unique within an MCP Server.
-          minLength: 1
-          maxLength: 2048
-          example: kongair://bookings/{booking_id}
     AIGatewayMCPServerListenerAccess:
       default:
         acl_attribute_type: consumer
@@ -127597,57 +127367,6 @@ components:
             tool overrides it via
 
             that tool's own `access.acls`.
-          allOf:
-            - $ref: '#/components/schemas/AIGatewayMCPACLs'
-        default_prompt_acls:
-          x-min-runtime-version: '2.5'
-          description: >-
-            Default per-prompt access control rules for allowing or denying
-            consumer groups access to
-
-            prompts. Evaluated only for callers that already passed the
-            server-level `acls` check
-
-            above. Applies to every prompt exposed by this MCP Server unless a
-            specific prompt
-
-            overrides it via that prompt's own `access.acls`. Prompts a caller
-            is denied are omitted
-
-            from `prompts/list` and rejected on `prompts/get`. When unset,
-            prompts are governed only
-
-            by the server-level `acls`.
-
-
-            **Requires a minimum runtime version of `2.5`**.
-          allOf:
-            - $ref: '#/components/schemas/AIGatewayMCPACLs'
-        default_resource_acls:
-          x-min-runtime-version: '2.5'
-          description: >-
-            Default per-resource access control rules for allowing or denying
-            consumer groups access
-
-            to resources and resource templates. Evaluated only for callers that
-            already passed the
-
-            server-level `acls` check above. Applies to every resource exposed
-            by this MCP Server
-
-            unless a specific resource overrides it via that resource's own
-            `access.acls`. Resources a
-
-            caller is denied are omitted from `resources/list` and
-            `resources/templates/list` and
-
-            rejected on `resources/read` and `resources/subscribe`. When unset,
-            resources are governed
-
-            only by the server-level `acls`.
-
-
-            **Requires a minimum runtime version of `2.5`**.
           allOf:
             - $ref: '#/components/schemas/AIGatewayMCPACLs'
         identity_providers:
@@ -127738,61 +127457,6 @@ components:
             that tool's own
 
             `access.acls`.
-          allOf:
-            - $ref: '#/components/schemas/AIGatewayMCPACLs'
-        default_prompt_acls:
-          x-min-runtime-version: '2.5'
-          description: >-
-            Default per-prompt access control rules for allowing or denying
-            callers access to prompts,
-
-            evaluated against the value of the configured
-            `access_token_claim_field`. Evaluated only
-
-            for callers that already passed the server-level `acls` check above.
-            Applies to every
-
-            prompt exposed by this MCP Server unless a specific prompt overrides
-            it via that prompt's
-
-            own `access.acls`. Prompts a caller is denied are omitted from
-            `prompts/list` and rejected
-
-            on `prompts/get`. When unset, prompts are governed only by the
-            server-level `acls`.
-
-
-            **Requires a minimum runtime version of `2.5`**.
-          allOf:
-            - $ref: '#/components/schemas/AIGatewayMCPACLs'
-        default_resource_acls:
-          x-min-runtime-version: '2.5'
-          description: >-
-            Default per-resource access control rules for allowing or denying
-            callers access to
-
-            resources and resource templates, evaluated against the value of the
-            configured
-
-            `access_token_claim_field`. Evaluated only for callers that already
-            passed the
-
-            server-level `acls` check above. Applies to every resource exposed
-            by this MCP Server
-
-            unless a specific resource overrides it via that resource's own
-            `access.acls`. Resources a
-
-            caller is denied are omitted from `resources/list` and
-            `resources/templates/list` and
-
-            rejected on `resources/read` and `resources/subscribe`. When unset,
-            resources are governed
-
-            only by the server-level `acls`.
-
-
-            **Requires a minimum runtime version of `2.5`**.
           allOf:
             - $ref: '#/components/schemas/AIGatewayMCPACLs'
         identity_providers:
@@ -128695,7 +128359,7 @@ components:
         route:
           description: The route of the MCP server.
           oneOf:
-            - *ref_26
+            - *ref_24
         logging:
           additionalProperties: false
           type: object
@@ -128853,7 +128517,7 @@ components:
         route:
           description: The route of the MCP server.
           oneOf:
-            - *ref_27
+            - *ref_25
         logging:
           additionalProperties: false
           type: object
@@ -128904,7 +128568,7 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           allOf:
-            - *ref_28
+            - *ref_26
         protocol:
           x-min-runtime-version: '2.4'
           description: >-
@@ -128914,7 +128578,7 @@ components:
 
             **Requires a minimum runtime version of `2.4`**.
           allOf:
-            - *ref_29
+            - *ref_27
         path:
           x-min-runtime-version: '2.4'
           description: >-
@@ -129897,7 +129561,7 @@ components:
             route:
               description: The route of the MCP server.
               oneOf:
-                - *ref_27
+                - *ref_25
             logging:
               additionalProperties: false
               type: object
@@ -129948,7 +129612,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - *ref_28
+                - *ref_26
             protocol:
               x-min-runtime-version: '2.4'
               description: >-
@@ -129958,7 +129622,7 @@ components:
 
                 **Requires a minimum runtime version of `2.4`**.
               allOf:
-                - *ref_29
+                - *ref_27
             path:
               x-min-runtime-version: '2.4'
               description: >-
@@ -130060,34 +129724,6 @@ components:
               properties:
                 tools_list:
                   $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
-                prompts_list:
-                  x-min-runtime-version: '2.5'
-                  description: >-
-                    Cache hint emitted on `prompts/list` results. `cache_scope:
-                    public` is rejected when
-
-                    `default_prompt_acls` or a prompt's own `access.acls`
-                    filters the list per subject.
-
-
-                    **Requires a minimum runtime version of `2.5`**.
-                  allOf:
-                    - *ref_24
-                resources_list:
-                  x-min-runtime-version: '2.5'
-                  description: >-
-                    Cache hint emitted on `resources/list` and
-                    `resources/templates/list` results.
-
-                    `cache_scope: public` is rejected when
-                    `default_resource_acls` or a resource's own
-
-                    `access.acls` filters either list per subject.
-
-
-                    **Requires a minimum runtime version of `2.5`**.
-                  allOf:
-                    - *ref_25
                 discover:
                   $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
             upstream:
@@ -130175,7 +129811,7 @@ components:
             route:
               description: The route of the MCP server.
               oneOf:
-                - *ref_26
+                - *ref_24
             logging:
               additionalProperties: false
               type: object
@@ -130236,34 +129872,6 @@ components:
               properties:
                 tools_list:
                   $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
-                prompts_list:
-                  x-min-runtime-version: '2.5'
-                  description: >-
-                    Cache hint emitted on `prompts/list` results. `cache_scope:
-                    public` is rejected when
-
-                    `default_prompt_acls` or a prompt's own `access.acls`
-                    filters the list per subject.
-
-
-                    **Requires a minimum runtime version of `2.5`**.
-                  allOf:
-                    - *ref_24
-                resources_list:
-                  x-min-runtime-version: '2.5'
-                  description: >-
-                    Cache hint emitted on `resources/list` and
-                    `resources/templates/list` results.
-
-                    `cache_scope: public` is rejected when
-                    `default_resource_acls` or a resource's own
-
-                    `access.acls` filters either list per subject.
-
-
-                    **Requires a minimum runtime version of `2.5`**.
-                  allOf:
-                    - *ref_25
                 discover:
                   $ref: '#/components/schemas/AIGatewayMCPServerCacheHint'
           title: AIGatewayMCPServerKongListenerConfig
@@ -130351,45 +129959,6 @@ components:
             rules are applied.
           items:
             $ref: '#/components/schemas/AIGatewayMCPPassthroughTool'
-        prompts:
-          type: array
-          x-min-runtime-version: '2.5'
-          description: >-
-            Per-prompt access-control overrides for prompts advertised by the
-            remote MCP Server.
-
-            Each entry is matched to a remote prompt by `name`; only its
-            access-control rules are
-
-            applied. Prompts without an entry are governed by
-            `access.default_prompt_acls`. Each
-
-            `name` must be unique within this MCP Server.
-
-
-            **Requires a minimum runtime version of `2.5`**.
-          items:
-            $ref: '#/components/schemas/AIGatewayMCPPrompt'
-        resources:
-          type: array
-          x-min-runtime-version: '2.5'
-          description: >-
-            Per-resource access-control overrides for resources and resource
-            templates advertised
-
-            by the remote MCP Server. Each entry is matched to a remote resource
-            by `uri`; only its
-
-            access-control rules are applied. Resources without an entry are
-            governed by
-
-            `access.default_resource_acls`. Each `uri` must be unique within
-            this MCP Server.
-
-
-            **Requires a minimum runtime version of `2.5`**.
-          items:
-            $ref: '#/components/schemas/AIGatewayMCPResource'
         access:
           $ref: '#/components/schemas/AIGatewayMCPServerListenerAccess'
         rate_limiting:
@@ -130453,24 +130022,6 @@ components:
             List of tools exposed by this MCP Server.
           items:
             $ref: '#/components/schemas/AIGatewayMCPUpstreamTool'
-        prompts:
-          type: array
-          x-min-runtime-version: '2.5'
-          description: |-
-            List of prompts exposed by this MCP Server.
-
-            **Requires a minimum runtime version of `2.5`**.
-          items:
-            $ref: '#/components/schemas/AIGatewayMCPPrompt'
-        resources:
-          type: array
-          x-min-runtime-version: '2.5'
-          description: |-
-            List of resources exposed by this MCP Server.
-
-            **Requires a minimum runtime version of `2.5`**.
-          items:
-            $ref: '#/components/schemas/AIGatewayMCPResource'
         display_name:
           type: string
           minLength: 1
@@ -131917,7 +131468,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - &ref_30
+                - &ref_28
                   - sub
               description: >-
                 The claims used to derive a virtual credential, for example to
@@ -135402,7 +134953,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - *ref_30
+                - *ref_28
               description: >-
                 The claims used to derive a virtual credential, for example to
                 be consumed by the rate-limiting plugin, when consumer mapping
@@ -140901,7 +140452,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - *ref_30
+                - *ref_28
               description: >-
                 The claims used to derive a virtual credential, for example to
                 be consumed by the rate-limiting plugin, when consumer mapping
@@ -144426,7 +143977,7 @@ components:
               type: boolean
             credential_claims:
               default:
-                - *ref_30
+                - *ref_28
               description: >-
                 The claims used to derive a virtual credential, for example to
                 be consumed by the rate-limiting plugin, when consumer mapping
@@ -148291,7 +147842,7 @@ components:
           type: boolean
         credential_claims:
           default:
-            - *ref_30
+            - *ref_28
           description: >-
             The claims used to derive a virtual credential, for example to be
             consumed by the rate-limiting plugin, when consumer mapping is not
@@ -175453,7 +175004,7 @@ x-input-schemas:
     version: 0.14.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.33
+    version: 2.4.34
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
     x-latest-public-runtime-version: '2.4'
   - title: Konnect Analytics Dashboards
