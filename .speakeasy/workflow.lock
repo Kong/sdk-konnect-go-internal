@@ -14,7 +14,7 @@ targets:
         sourceRevisionDigest: sha256:cce72bee276a6f2a35aa88bcb36a1348d0839b744549a08ec5dda16736b1cd16
         sourceBlobDigest: sha256:06e5c344c94c47df4fc4f309dca046dedc669865827bee9e274c4927161c98d8
         codeSamplesNamespace: konnect-go-code-samples
-        codeSamplesRevisionDigest: sha256:eb60427c57765042c26c6b1af60e628a34d11cec12d45d28174b16f55164f986
+        codeSamplesRevisionDigest: sha256:b6b7c729f1815d8d21649a5be32d5c6936ae041418a4d4caf09941db095f7205
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

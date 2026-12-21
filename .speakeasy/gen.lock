@@ -1,8 +1,8 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 5ba52d811797f3840d59708fd2c50a54
-  docVersion: 3.24.0
+  docChecksum: 20739196db1cf3f913d56006850b141a
+  docVersion: 3.24.1
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
   releaseVersion: 0.21.0
@@ -5192,9 +5192,6 @@ trackedFiles:
     id: 0b0c0cb109f9
     pristine_git_object: 5f5ab44c523ca15ca2061c62e4c7c2881364cae0
   docs/models/components/memberships.md: {}
-  docs/models/components/menu.md:
-    id: a3bb69575e4b
-    pristine_git_object: 0a19ea25bdcde00287e5e81c22b7832d53aed2dd
   docs/models/components/meorganization.md:
     id: afe0cf602679
     pristine_git_object: d7486e01831e511fabb687965e6412c6441a2c61
@@ -5852,6 +5849,9 @@ trackedFiles:
   docs/models/components/portalcustomization.md:
     id: 7436c5bcccfc
     pristine_git_object: d3c3aaf6522ae15339cd96708116d6ade33e1570
+  docs/models/components/portalcustomization1.md: {}
+  docs/models/components/portalcustomizationmenu.md: {}
+  docs/models/components/portalcustomizationmenuresponse.md: {}
   docs/models/components/portalcustomizationmode.md: {}
   docs/models/components/portalcustomizationspecrenderer.md: {}
   docs/models/components/portalcustomizationtryituiaudience.md: {}
@@ -5876,6 +5876,10 @@ trackedFiles:
   docs/models/components/portalmenuitem.md:
     id: 5de0b8edc88a
     pristine_git_object: 7d9996857d6360e96cae75f52872dd25ab590e40
+  docs/models/components/portalmenuitemvisibility.md: {}
+  docs/models/components/portalmenumainitem.md: {}
+  docs/models/components/portalmenumainitemresponse.md: {}
+  docs/models/components/portalmenumainitemvisibility.md: {}
   docs/models/components/portalnavigationresponse.md: {}
   docs/models/components/portalnavigationsfilterparameters.md: {}
   docs/models/components/portaloidcconfig.md:
@@ -16126,6 +16130,8 @@ trackedFiles:
   models/components/portalmenuitem.go:
     id: eb9d7216a1c2
     pristine_git_object: ad1fa103842eb80c076acad8969b42d9b038014a
+  models/components/portalmenumainitem.go: {}
+  models/components/portalmenumainitemresponse.go: {}
   models/components/portalnavigationresponse.go: {}
   models/components/portalnavigationsfilterparameters.go: {}
   models/components/portaloidcidentityproviderconfig.go: {}

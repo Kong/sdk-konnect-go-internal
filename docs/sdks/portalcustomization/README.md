@@ -93,19 +93,19 @@ func main() {
         }),
     )
 
-    res, err := s.PortalCustomization.ReplacePortalCustomization(ctx, "f32d905a-ed33-46a3-a093-d8f536af9a8a", &components.PortalCustomization{
+    res, err := s.PortalCustomization.ReplacePortalCustomization(ctx, "f32d905a-ed33-46a3-a093-d8f536af9a8a", &components.PortalCustomization1{
         Theme: &components.Theme{
             Colors: &components.Colors{
                 Primary: sdkkonnectgo.Pointer("#000000"),
             },
         },
-        Menu: &components.Menu{
-            Main: []components.PortalMenuItem{
-                components.PortalMenuItem{
-                    Path: "/about/company",
+        Menu: &components.PortalCustomizationMenu{
+            Main: []components.PortalMenuMainItem{
+                components.PortalMenuMainItem{
+                    Path: sdkkonnectgo.Pointer("/about/company"),
                     Title: "My Page",
-                    Visibility: components.VisibilityPublic,
-                    External: false,
+                    Visibility: components.PortalMenuMainItemVisibilityPublic,
+                    External: sdkkonnectgo.Pointer(false),
                 },
             },
             FooterSections: []components.PortalFooterMenuSection{
@@ -118,7 +118,7 @@ func main() {
                 components.PortalMenuItem{
                     Path: "/about/company",
                     Title: "My Page",
-                    Visibility: components.VisibilityPublic,
+                    Visibility: components.PortalMenuItemVisibilityPublic,
                     External: false,
                 },
             },
@@ -135,12 +135,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       | Example                                                                           |
-| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `ctx`                                                                             | [context.Context](https://pkg.go.dev/context#Context)                             | :heavy_check_mark:                                                                | The context to use for the request.                                               |                                                                                   |
-| `portalID`                                                                        | `string`                                                                          | :heavy_check_mark:                                                                | ID of the portal.                                                                 | f32d905a-ed33-46a3-a093-d8f536af9a8a                                              |
-| `portalCustomization`                                                             | [*components.PortalCustomization](../../models/components/portalcustomization.md) | :heavy_minus_sign:                                                                | N/A                                                                               |                                                                                   |
-| `opts`                                                                            | [][operations.Option](../../models/operations/option.md)                          | :heavy_minus_sign:                                                                | The options for this request.                                                     |                                                                                   |
+| Parameter                                                                           | Type                                                                                | Required                                                                            | Description                                                                         | Example                                                                             |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `ctx`                                                                               | [context.Context](https://pkg.go.dev/context#Context)                               | :heavy_check_mark:                                                                  | The context to use for the request.                                                 |                                                                                     |
+| `portalID`                                                                          | `string`                                                                            | :heavy_check_mark:                                                                  | ID of the portal.                                                                   | f32d905a-ed33-46a3-a093-d8f536af9a8a                                                |
+| `portalCustomization`                                                               | [*components.PortalCustomization1](../../models/components/portalcustomization1.md) | :heavy_minus_sign:                                                                  | N/A                                                                                 |                                                                                     |
+| `opts`                                                                              | [][operations.Option](../../models/operations/option.md)                            | :heavy_minus_sign:                                                                  | The options for this request.                                                       |                                                                                     |
 
 ### Response
 
@@ -182,19 +182,19 @@ func main() {
         }),
     )
 
-    res, err := s.PortalCustomization.UpdatePortalCustomization(ctx, "f32d905a-ed33-46a3-a093-d8f536af9a8a", &components.PortalCustomization{
+    res, err := s.PortalCustomization.UpdatePortalCustomization(ctx, "f32d905a-ed33-46a3-a093-d8f536af9a8a", &components.PortalCustomization1{
         Theme: &components.Theme{
             Colors: &components.Colors{
                 Primary: sdkkonnectgo.Pointer("#000000"),
             },
         },
-        Menu: &components.Menu{
-            Main: []components.PortalMenuItem{
-                components.PortalMenuItem{
-                    Path: "/about/company",
+        Menu: &components.PortalCustomizationMenu{
+            Main: []components.PortalMenuMainItem{
+                components.PortalMenuMainItem{
+                    Path: sdkkonnectgo.Pointer("/about/company"),
                     Title: "My Page",
-                    Visibility: components.VisibilityPublic,
-                    External: false,
+                    Visibility: components.PortalMenuMainItemVisibilityPublic,
+                    External: sdkkonnectgo.Pointer(false),
                 },
             },
             FooterSections: []components.PortalFooterMenuSection{
@@ -204,7 +204,7 @@ func main() {
                         components.PortalMenuItem{
                             Path: "/about/company",
                             Title: "My Page",
-                            Visibility: components.VisibilityPublic,
+                            Visibility: components.PortalMenuItemVisibilityPublic,
                             External: true,
                         },
                     },
@@ -214,7 +214,7 @@ func main() {
                 components.PortalMenuItem{
                     Path: "/about/company",
                     Title: "My Page",
-                    Visibility: components.VisibilityPublic,
+                    Visibility: components.PortalMenuItemVisibilityPublic,
                     External: true,
                 },
             },
@@ -231,12 +231,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       | Example                                                                           |
-| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `ctx`                                                                             | [context.Context](https://pkg.go.dev/context#Context)                             | :heavy_check_mark:                                                                | The context to use for the request.                                               |                                                                                   |
-| `portalID`                                                                        | `string`                                                                          | :heavy_check_mark:                                                                | ID of the portal.                                                                 | f32d905a-ed33-46a3-a093-d8f536af9a8a                                              |
-| `portalCustomization`                                                             | [*components.PortalCustomization](../../models/components/portalcustomization.md) | :heavy_minus_sign:                                                                | N/A                                                                               |                                                                                   |
-| `opts`                                                                            | [][operations.Option](../../models/operations/option.md)                          | :heavy_minus_sign:                                                                | The options for this request.                                                     |                                                                                   |
+| Parameter                                                                           | Type                                                                                | Required                                                                            | Description                                                                         | Example                                                                             |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `ctx`                                                                               | [context.Context](https://pkg.go.dev/context#Context)                               | :heavy_check_mark:                                                                  | The context to use for the request.                                                 |                                                                                     |
+| `portalID`                                                                          | `string`                                                                            | :heavy_check_mark:                                                                  | ID of the portal.                                                                   | f32d905a-ed33-46a3-a093-d8f536af9a8a                                                |
+| `portalCustomization`                                                               | [*components.PortalCustomization1](../../models/components/portalcustomization1.md) | :heavy_minus_sign:                                                                  | N/A                                                                                 |                                                                                     |
+| `opts`                                                                              | [][operations.Option](../../models/operations/option.md)                            | :heavy_minus_sign:                                                                  | The options for this request.                                                       |                                                                                     |
 
 ### Response
 
