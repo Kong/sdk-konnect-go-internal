@@ -118188,7 +118188,7 @@ components:
         - $ref: '#/components/schemas/AIGatewayTargetGeminiConfig'
         - $ref: '#/components/schemas/AIGatewayTargetHuggingfaceConfig'
         - $ref: '#/components/schemas/AIGatewayTargetKimiConfig'
-        - $ref: '#/components/schemas/AIGatewayTargetKongStargateConfig'
+        - $ref: '#/components/schemas/AIGatewayTargetKongInferenceConfig'
         - $ref: '#/components/schemas/AIGatewayTargetLlama2Config'
         - $ref: '#/components/schemas/AIGatewayTargetMetaConfig'
         - $ref: '#/components/schemas/AIGatewayTargetMistralConfig'
@@ -118216,7 +118216,7 @@ components:
           gemini: '#/components/schemas/AIGatewayTargetGeminiConfig'
           huggingface: '#/components/schemas/AIGatewayTargetHuggingfaceConfig'
           kimi: '#/components/schemas/AIGatewayTargetKimiConfig'
-          kong-stargate: '#/components/schemas/AIGatewayTargetKongStargateConfig'
+          kong-inference: '#/components/schemas/AIGatewayTargetKongInferenceConfig'
           llama2: '#/components/schemas/AIGatewayTargetLlama2Config'
           meta: '#/components/schemas/AIGatewayTargetMetaConfig'
           mistral: '#/components/schemas/AIGatewayTargetMistralConfig'
@@ -120265,7 +120265,7 @@ components:
       required:
         - type
       description: Kimi (Moonshot AI)-specific configuration for a model.
-    AIGatewayTargetKongStargateConfig:
+    AIGatewayTargetKongInferenceConfig:
       type: object
       properties:
         embeddings_dimensions:
@@ -120396,13 +120396,13 @@ components:
           x-min-runtime-version: '2.4'
         type:
           type: string
-          const: kong-stargate
+          const: kong-inference
       required:
         - type
       description: >-
         The provider region sets the default upstream host.
 
-        The target name is the Stargate model ID.
+        The target name is the Kong Inference model ID.
 
         Use `openai` for Chat Completions and Responses.
 
@@ -137600,10 +137600,10 @@ components:
               $ref: '#/components/schemas/AIGatewayModelProviderConfigAuthBasic'
       description: |
         Configuration for an upstream model provider.
-    AIGatewayModelProviderKongStargate:
+    AIGatewayModelProviderKongInference:
       type: object
       description: |
-        A Kong Stargate model provider.
+        A Kong Inference model provider.
         `https://{region}.inference.konghq.com` is the default upstream.
         The provider supports OpenAI Chat Completions and Responses.
         It also supports Anthropic Messages.
@@ -137634,7 +137634,7 @@ components:
           $ref: '#/components/schemas/ManagedBy'
         type:
           type: string
-          const: kong-stargate
+          const: kong-inference
         config:
           type: object
           additionalProperties: false
@@ -137642,7 +137642,7 @@ components:
             region:
               type: string
               description: |
-                The Kong Stargate region. It selects the default upstream host
+                The Kong Inference region. It selects the default upstream host
                 `https://{region}.inference.konghq.com`.
               enum:
                 - us
@@ -139011,7 +139011,7 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelProviderGemini'
         - $ref: '#/components/schemas/AIGatewayModelProviderHuggingface'
         - $ref: '#/components/schemas/AIGatewayModelProviderKimi'
-        - $ref: '#/components/schemas/AIGatewayModelProviderKongStargate'
+        - $ref: '#/components/schemas/AIGatewayModelProviderKongInference'
         - $ref: '#/components/schemas/AIGatewayModelProviderLlama2'
         - $ref: '#/components/schemas/AIGatewayModelProviderMeta'
         - $ref: '#/components/schemas/AIGatewayModelProviderMistral'
@@ -139039,7 +139039,7 @@ components:
           gemini: '#/components/schemas/AIGatewayModelProviderGemini'
           huggingface: '#/components/schemas/AIGatewayModelProviderHuggingface'
           kimi: '#/components/schemas/AIGatewayModelProviderKimi'
-          kong-stargate: '#/components/schemas/AIGatewayModelProviderKongStargate'
+          kong-inference: '#/components/schemas/AIGatewayModelProviderKongInference'
           llama2: '#/components/schemas/AIGatewayModelProviderLlama2'
           meta: '#/components/schemas/AIGatewayModelProviderMeta'
           mistral: '#/components/schemas/AIGatewayModelProviderMistral'
@@ -139066,7 +139066,7 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelProviderGemini'
         - $ref: '#/components/schemas/AIGatewayModelProviderHuggingface'
         - $ref: '#/components/schemas/AIGatewayModelProviderKimi'
-        - $ref: '#/components/schemas/AIGatewayModelProviderKongStargate'
+        - $ref: '#/components/schemas/AIGatewayModelProviderKongInference'
         - $ref: '#/components/schemas/AIGatewayModelProviderLlama2'
         - $ref: '#/components/schemas/AIGatewayModelProviderMeta'
         - $ref: '#/components/schemas/AIGatewayModelProviderMistral'
@@ -139094,7 +139094,7 @@ components:
           gemini: '#/components/schemas/AIGatewayModelProviderGemini'
           huggingface: '#/components/schemas/AIGatewayModelProviderHuggingface'
           kimi: '#/components/schemas/AIGatewayModelProviderKimi'
-          kong-stargate: '#/components/schemas/AIGatewayModelProviderKongStargate'
+          kong-inference: '#/components/schemas/AIGatewayModelProviderKongInference'
           llama2: '#/components/schemas/AIGatewayModelProviderLlama2'
           meta: '#/components/schemas/AIGatewayModelProviderMeta'
           mistral: '#/components/schemas/AIGatewayModelProviderMistral'
@@ -139121,7 +139121,7 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelProviderGemini'
         - $ref: '#/components/schemas/AIGatewayModelProviderHuggingface'
         - $ref: '#/components/schemas/AIGatewayModelProviderKimi'
-        - $ref: '#/components/schemas/AIGatewayModelProviderKongStargate'
+        - $ref: '#/components/schemas/AIGatewayModelProviderKongInference'
         - $ref: '#/components/schemas/AIGatewayModelProviderLlama2'
         - $ref: '#/components/schemas/AIGatewayModelProviderMeta'
         - $ref: '#/components/schemas/AIGatewayModelProviderMistral'
@@ -139149,7 +139149,7 @@ components:
           gemini: '#/components/schemas/AIGatewayModelProviderGemini'
           huggingface: '#/components/schemas/AIGatewayModelProviderHuggingface'
           kimi: '#/components/schemas/AIGatewayModelProviderKimi'
-          kong-stargate: '#/components/schemas/AIGatewayModelProviderKongStargate'
+          kong-inference: '#/components/schemas/AIGatewayModelProviderKongInference'
           llama2: '#/components/schemas/AIGatewayModelProviderLlama2'
           meta: '#/components/schemas/AIGatewayModelProviderMeta'
           mistral: '#/components/schemas/AIGatewayModelProviderMistral'
@@ -175014,7 +175014,7 @@ x-input-schemas:
     version: 0.14.0
     path: src/konnect/definitions/ai-cost-management/v1/openapi.yaml
   - title: Konnect AI Gateway
-    version: 2.4.34
+    version: 2.4.35
     path: src/konnect/definitions/ai-gateways/v2/openapi.yaml
     x-latest-public-runtime-version: '2.4'
   - title: Konnect Analytics Dashboards
