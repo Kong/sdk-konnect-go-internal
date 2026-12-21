@@ -164063,6 +164063,105 @@ components:
         The secret is resolved by the AI Gateway at runtime.
       pattern: ^\{vault://[^{}/]+/[^{}]+\}$
       example: '{vault://env/baseten-key}'
+    AiProviderAccountSecretReference:
+      type: string
+      description: A reference to a Konnect-managed secret. Never resolved by this API.
+      pattern: >-
+        ^\{secret://[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}$
+      example: '{secret://0192f0c4-7b3e-7c1a-9f2d-1a2b3c4d5e6f}'
+    AiProviderAccountConfig:
+      type: object
+      description: >
+        Values for the config fields the model library provider declares in
+        `config.schema`. Every required
+
+        field must be set, and each value must match its field's `type`. A
+        `string` field with `enum` must be
+
+        one of its values. Each item of an `array` field must exactly match one
+        of the field's predefined
+
+        `items`, and an item can be selected only once; an empty array is
+        allowed. A field the provider does
+
+        not declare returns 400, so this must be empty when the provider has no
+        config.
+      additionalProperties:
+        $ref: '#/components/schemas/AiProviderAccountConfigValue'
+      example:
+        providers:
+          - provider: fireworks-us
+            kind: fireworks
+            inference_endpoint: https://api.fireworks.ai/inference/v1
+            attributes:
+              inference_geo: us
+            endpoints:
+              - path: /v1/chat/completions
+                streaming: true
+              - path: /v1/messages
+                streaming: true
+        keep_content: true
+        improve_routing: false
+    AiProviderAccountConfigValue:
+      description: The value of a provider config field.
+      oneOf:
+        - type: string
+          example: us
+        - type: number
+          example: 3600
+        - type: boolean
+          example: true
+        - type: array
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/ProviderAccountInferenceProviderOption'
+          example:
+            - provider: fireworks-us
+              kind: fireworks
+              inference_endpoint: https://api.fireworks.ai/inference/v1
+              endpoints:
+                - path: /v1/chat/completions
+                  streaming: true
+    ProviderAccountInferenceProviderOption:
+      type: object
+      description: A predefined value of an array config field.
+      additionalProperties: false
+      required:
+        - provider
+        - kind
+        - inference_endpoint
+        - endpoints
+      properties:
+        provider:
+          type: string
+          description: The canonical name of the inference provider.
+        kind:
+          type: string
+          description: The routing identifier of the inference provider.
+        inference_endpoint:
+          type: string
+          description: The base URL of the inference provider.
+        attributes:
+          type: object
+          description: Additional attributes of the inference provider.
+          additionalProperties:
+            type: string
+        endpoints:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - path
+              - streaming
+            properties:
+              path:
+                type: string
+                description: The path of the endpoint.
+              streaming:
+                type: boolean
+                description: Whether the endpoint supports streaming responses.
     AiProviderAccountKeyAuth:
       type: object
       description: Key auth credentials.
@@ -164175,6 +164274,31 @@ components:
               $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
             gcp_use_service_account:
               $ref: '#/components/schemas/AiProviderAccountAuthBoolValue'
+    KongStargateConfigAuth:
+      type: object
+      description: >-
+        Stargate auth, with a reference to the Stargate key Konnect generated
+        for the account.
+      additionalProperties: false
+      required:
+        - type
+        - config
+      properties:
+        type:
+          type: string
+          description: The auth type.
+          const: kong_stargate
+        config:
+          type: object
+          description: The Stargate auth settings.
+          additionalProperties: false
+          properties:
+            stargate_key:
+              $ref: '#/components/schemas/AiProviderAccountSecretReference'
+      example:
+        type: kong_stargate
+        config:
+          stargate_key: '{secret://0192f0c4-7b3e-7c1a-9f2d-1a2b3c4d5e6f}'
     AiProviderAccountAuthFieldValue:
       description: The value of an auth field.
       oneOf:
@@ -164745,6 +164869,13 @@ components:
         required:
           type: boolean
           description: Denotes whether the config field is a required value.
+        enum:
+          type: array
+          description: The allowed values; an account's value must be one of them.
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
     GenericAuthConfigSchemaSnapshot:
       type: object
       additionalProperties: false
@@ -164794,12 +164925,88 @@ components:
                   prefix:
                     type: string
     AiProviderAuthConfigSchemaSnapshot:
-      description: |
+      description: >
         An auth method supported by the provider. `key_auth` uses the key auth
-        schema; any other `type` uses the generic auth schema.
+
+        schema; any other `type` uses the generic auth schema. `kong_stargate`
+        is a generic
+
+        auth with an empty `schema`, because Konnect generates its credential.
       oneOf:
         - $ref: '#/components/schemas/KeyAuthConfigSchemaSnapshot'
         - $ref: '#/components/schemas/GenericAuthConfigSchemaSnapshot'
+    ProviderArrayConfigFieldSnapshot:
+      type: object
+      required:
+        - display_name
+        - description
+        - required
+        - type
+        - items
+      properties:
+        display_name:
+          type: string
+          description: User friendly name of the configuration field.
+        description:
+          type: string
+          description: Brief description of the configuration field.
+        required:
+          type: boolean
+          description: Denotes whether the config field is a required value.
+        type:
+          type: string
+          description: The field type of the config value.
+          enum:
+            - array
+        items:
+          type: array
+          description: The predefined values an account can select.
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/ProviderAccountInferenceProviderOption'
+      title: ProviderArrayConfigFieldSnapshot
+      description: >-
+        Defines an array config field. Each value an account supplies must be
+        one of `items`.
+    ProviderConfigFieldSnapshot:
+      description: >
+        A config field of a provider. The type of `default` matches the field's
+        `type`, and only
+
+        `string` fields can be limited to a fixed set of values with `enum`.
+      oneOf:
+        - $ref: '#/components/schemas/ProviderModelStringConfigSnapshot'
+        - $ref: '#/components/schemas/ProviderModelNumberConfigSnapshot'
+        - $ref: '#/components/schemas/ProviderModelBooleanConfigSnapshot'
+        - $ref: '#/components/schemas/ProviderArrayConfigFieldSnapshot'
+      discriminator:
+        propertyName: type
+        mapping:
+          string: '#/components/schemas/ProviderModelStringConfigSnapshot'
+          number: '#/components/schemas/ProviderModelNumberConfigSnapshot'
+          boolean: '#/components/schemas/ProviderModelBooleanConfigSnapshot'
+          array: '#/components/schemas/ProviderArrayConfigFieldSnapshot'
+    AiProviderConfigSnapshot:
+      type: object
+      description: The configuration schema of a provider.
+      required:
+        - type
+        - schema
+      properties:
+        type:
+          type: string
+          description: The type of the provider configuration.
+          const: stargate
+        schema:
+          type: object
+          description: The configuration fields a provider account must supply.
+          additionalProperties:
+            $ref: '#/components/schemas/ProviderConfigFieldSnapshot'
+    EmptyAiProviderConfigSnapshot:
+      type: object
+      description: An empty configuration, for a provider that has none.
+      maxProperties: 0
+      additionalProperties: false
     AiProviderSnapshot:
       type: object
       description: An AI Model provider.
@@ -164841,6 +165048,15 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AiProviderAuthConfigSchemaSnapshot'
+        config:
+          description: >
+            The provider's configuration, or an empty object when the provider
+            has no configuration. Absent on
+
+            revisions cut before providers had a configuration.
+          oneOf:
+            - $ref: '#/components/schemas/AiProviderConfigSnapshot'
+            - $ref: '#/components/schemas/EmptyAiProviderConfigSnapshot'
         verified_at:
           description: An ISO-8601 timestamp representation of entity verified at date.
           allOf:
@@ -165260,6 +165476,7 @@ components:
             - $ref: '#/components/schemas/AzureAccountConfigAuth'
             - $ref: '#/components/schemas/AwsIamConfigAuth'
             - $ref: '#/components/schemas/GcpServiceAccountConfigAuth'
+            - $ref: '#/components/schemas/KongStargateConfigAuth'
           discriminator:
             propertyName: type
             mapping:
@@ -165267,10 +165484,17 @@ components:
               azure: '#/components/schemas/AzureAccountConfigAuth'
               aws_iam: '#/components/schemas/AwsIamConfigAuth'
               gcp_service_account: '#/components/schemas/GcpServiceAccountConfigAuth'
+              kong_stargate: '#/components/schemas/KongStargateConfigAuth'
           type: object
           nullable: true
         upstream_config:
           $ref: '#/components/schemas/AiProviderAccountUpstreamConfig'
+        config:
+          description: >
+            The provider account's config values. Absent on revisions cut before
+            provider accounts had a config.
+          allOf:
+            - $ref: '#/components/schemas/AiProviderAccountConfig'
         provider:
           $ref: '#/components/schemas/AiProviderSnapshot'
     GeminiEnterpriseConfigValues:
@@ -175055,7 +175279,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.14.0
+    version: 1.15.0
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.3
