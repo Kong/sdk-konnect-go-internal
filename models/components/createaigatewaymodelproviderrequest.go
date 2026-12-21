@@ -12,59 +12,59 @@ import (
 type CreateAIGatewayModelProviderRequestType string
 
 const (
-	CreateAIGatewayModelProviderRequestTypeAnthropic    CreateAIGatewayModelProviderRequestType = "anthropic"
-	CreateAIGatewayModelProviderRequestTypeAzure        CreateAIGatewayModelProviderRequestType = "azure"
-	CreateAIGatewayModelProviderRequestTypeBaseten      CreateAIGatewayModelProviderRequestType = "baseten"
-	CreateAIGatewayModelProviderRequestTypeBedrock      CreateAIGatewayModelProviderRequestType = "bedrock"
-	CreateAIGatewayModelProviderRequestTypeCerebras     CreateAIGatewayModelProviderRequestType = "cerebras"
-	CreateAIGatewayModelProviderRequestTypeCohere       CreateAIGatewayModelProviderRequestType = "cohere"
-	CreateAIGatewayModelProviderRequestTypeDashscope    CreateAIGatewayModelProviderRequestType = "dashscope"
-	CreateAIGatewayModelProviderRequestTypeDatabricks   CreateAIGatewayModelProviderRequestType = "databricks"
-	CreateAIGatewayModelProviderRequestTypeDeepseek     CreateAIGatewayModelProviderRequestType = "deepseek"
-	CreateAIGatewayModelProviderRequestTypeFireworks    CreateAIGatewayModelProviderRequestType = "fireworks"
-	CreateAIGatewayModelProviderRequestTypeGemini       CreateAIGatewayModelProviderRequestType = "gemini"
-	CreateAIGatewayModelProviderRequestTypeHuggingface  CreateAIGatewayModelProviderRequestType = "huggingface"
-	CreateAIGatewayModelProviderRequestTypeKimi         CreateAIGatewayModelProviderRequestType = "kimi"
-	CreateAIGatewayModelProviderRequestTypeKongStargate CreateAIGatewayModelProviderRequestType = "kong-stargate"
-	CreateAIGatewayModelProviderRequestTypeLlama2       CreateAIGatewayModelProviderRequestType = "llama2"
-	CreateAIGatewayModelProviderRequestTypeMeta         CreateAIGatewayModelProviderRequestType = "meta"
-	CreateAIGatewayModelProviderRequestTypeMistral      CreateAIGatewayModelProviderRequestType = "mistral"
-	CreateAIGatewayModelProviderRequestTypeOllama       CreateAIGatewayModelProviderRequestType = "ollama"
-	CreateAIGatewayModelProviderRequestTypeOpenai       CreateAIGatewayModelProviderRequestType = "openai"
-	CreateAIGatewayModelProviderRequestTypeVercel       CreateAIGatewayModelProviderRequestType = "vercel"
-	CreateAIGatewayModelProviderRequestTypeVllm         CreateAIGatewayModelProviderRequestType = "vllm"
-	CreateAIGatewayModelProviderRequestTypeXai          CreateAIGatewayModelProviderRequestType = "xai"
-	CreateAIGatewayModelProviderRequestTypeSagemaker    CreateAIGatewayModelProviderRequestType = "sagemaker"
-	CreateAIGatewayModelProviderRequestTypeTogetherai   CreateAIGatewayModelProviderRequestType = "togetherai"
-	CreateAIGatewayModelProviderRequestTypeTypesafe     CreateAIGatewayModelProviderRequestType = "typesafe"
+	CreateAIGatewayModelProviderRequestTypeAnthropic     CreateAIGatewayModelProviderRequestType = "anthropic"
+	CreateAIGatewayModelProviderRequestTypeAzure         CreateAIGatewayModelProviderRequestType = "azure"
+	CreateAIGatewayModelProviderRequestTypeBaseten       CreateAIGatewayModelProviderRequestType = "baseten"
+	CreateAIGatewayModelProviderRequestTypeBedrock       CreateAIGatewayModelProviderRequestType = "bedrock"
+	CreateAIGatewayModelProviderRequestTypeCerebras      CreateAIGatewayModelProviderRequestType = "cerebras"
+	CreateAIGatewayModelProviderRequestTypeCohere        CreateAIGatewayModelProviderRequestType = "cohere"
+	CreateAIGatewayModelProviderRequestTypeDashscope     CreateAIGatewayModelProviderRequestType = "dashscope"
+	CreateAIGatewayModelProviderRequestTypeDatabricks    CreateAIGatewayModelProviderRequestType = "databricks"
+	CreateAIGatewayModelProviderRequestTypeDeepseek      CreateAIGatewayModelProviderRequestType = "deepseek"
+	CreateAIGatewayModelProviderRequestTypeFireworks     CreateAIGatewayModelProviderRequestType = "fireworks"
+	CreateAIGatewayModelProviderRequestTypeGemini        CreateAIGatewayModelProviderRequestType = "gemini"
+	CreateAIGatewayModelProviderRequestTypeHuggingface   CreateAIGatewayModelProviderRequestType = "huggingface"
+	CreateAIGatewayModelProviderRequestTypeKimi          CreateAIGatewayModelProviderRequestType = "kimi"
+	CreateAIGatewayModelProviderRequestTypeKongInference CreateAIGatewayModelProviderRequestType = "kong-inference"
+	CreateAIGatewayModelProviderRequestTypeLlama2        CreateAIGatewayModelProviderRequestType = "llama2"
+	CreateAIGatewayModelProviderRequestTypeMeta          CreateAIGatewayModelProviderRequestType = "meta"
+	CreateAIGatewayModelProviderRequestTypeMistral       CreateAIGatewayModelProviderRequestType = "mistral"
+	CreateAIGatewayModelProviderRequestTypeOllama        CreateAIGatewayModelProviderRequestType = "ollama"
+	CreateAIGatewayModelProviderRequestTypeOpenai        CreateAIGatewayModelProviderRequestType = "openai"
+	CreateAIGatewayModelProviderRequestTypeVercel        CreateAIGatewayModelProviderRequestType = "vercel"
+	CreateAIGatewayModelProviderRequestTypeVllm          CreateAIGatewayModelProviderRequestType = "vllm"
+	CreateAIGatewayModelProviderRequestTypeXai           CreateAIGatewayModelProviderRequestType = "xai"
+	CreateAIGatewayModelProviderRequestTypeSagemaker     CreateAIGatewayModelProviderRequestType = "sagemaker"
+	CreateAIGatewayModelProviderRequestTypeTogetherai    CreateAIGatewayModelProviderRequestType = "togetherai"
+	CreateAIGatewayModelProviderRequestTypeTypesafe      CreateAIGatewayModelProviderRequestType = "typesafe"
 )
 
 type CreateAIGatewayModelProviderRequest struct {
-	AIGatewayModelProviderAnthropic    *AIGatewayModelProviderAnthropic    `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderAzure        *AIGatewayModelProviderAzure        `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderBaseten      *AIGatewayModelProviderBaseten      `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderBedrock      *AIGatewayModelProviderBedrock      `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderCerebras     *AIGatewayModelProviderCerebras     `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderCohere       *AIGatewayModelProviderCohere       `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderDashscope    *AIGatewayModelProviderDashscope    `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderDatabricks   *AIGatewayModelProviderDatabricks   `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderDeepseek     *AIGatewayModelProviderDeepseek     `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderFireworks    *AIGatewayModelProviderFireworks    `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderGemini       *AIGatewayModelProviderGemini       `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderHuggingface  *AIGatewayModelProviderHuggingface  `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderKimi         *AIGatewayModelProviderKimi         `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderKongStargate *AIGatewayModelProviderKongStargate `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderLlama2       *AIGatewayModelProviderLlama2       `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderMeta         *AIGatewayModelProviderMeta         `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderMistral      *AIGatewayModelProviderMistral      `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderOllama       *AIGatewayModelProviderOllama       `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderOpenai       *AIGatewayModelProviderOpenai       `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderVercel       *AIGatewayModelProviderVercel       `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderVllm         *AIGatewayModelProviderVllm         `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderXai          *AIGatewayModelProviderXai          `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderSagemaker    *AIGatewayModelProviderSagemaker    `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderTogetherai   *AIGatewayModelProviderTogetherai   `queryParam:"inline" union:"member"`
-	AIGatewayModelProviderTypesafe     *AIGatewayModelProviderTypesafe     `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderAnthropic     *AIGatewayModelProviderAnthropic     `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderAzure         *AIGatewayModelProviderAzure         `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderBaseten       *AIGatewayModelProviderBaseten       `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderBedrock       *AIGatewayModelProviderBedrock       `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderCerebras      *AIGatewayModelProviderCerebras      `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderCohere        *AIGatewayModelProviderCohere        `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderDashscope     *AIGatewayModelProviderDashscope     `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderDatabricks    *AIGatewayModelProviderDatabricks    `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderDeepseek      *AIGatewayModelProviderDeepseek      `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderFireworks     *AIGatewayModelProviderFireworks     `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderGemini        *AIGatewayModelProviderGemini        `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderHuggingface   *AIGatewayModelProviderHuggingface   `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderKimi          *AIGatewayModelProviderKimi          `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderKongInference *AIGatewayModelProviderKongInference `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderLlama2        *AIGatewayModelProviderLlama2        `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderMeta          *AIGatewayModelProviderMeta          `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderMistral       *AIGatewayModelProviderMistral       `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderOllama        *AIGatewayModelProviderOllama        `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderOpenai        *AIGatewayModelProviderOpenai        `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderVercel        *AIGatewayModelProviderVercel        `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderVllm          *AIGatewayModelProviderVllm          `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderXai           *AIGatewayModelProviderXai           `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderSagemaker     *AIGatewayModelProviderSagemaker     `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderTogetherai    *AIGatewayModelProviderTogetherai    `queryParam:"inline" union:"member"`
+	AIGatewayModelProviderTypesafe      *AIGatewayModelProviderTypesafe      `queryParam:"inline" union:"member"`
 
 	Type CreateAIGatewayModelProviderRequestType
 }
@@ -186,12 +186,12 @@ func CreateCreateAIGatewayModelProviderRequestKimi(kimi AIGatewayModelProviderKi
 	}
 }
 
-func CreateCreateAIGatewayModelProviderRequestKongStargate(kongStargate AIGatewayModelProviderKongStargate) CreateAIGatewayModelProviderRequest {
-	typ := CreateAIGatewayModelProviderRequestTypeKongStargate
+func CreateCreateAIGatewayModelProviderRequestKongInference(kongInference AIGatewayModelProviderKongInference) CreateAIGatewayModelProviderRequest {
+	typ := CreateAIGatewayModelProviderRequestTypeKongInference
 
 	return CreateAIGatewayModelProviderRequest{
-		AIGatewayModelProviderKongStargate: &kongStargate,
-		Type:                               typ,
+		AIGatewayModelProviderKongInference: &kongInference,
+		Type:                                typ,
 	}
 }
 
@@ -430,14 +430,14 @@ func (u *CreateAIGatewayModelProviderRequest) UnmarshalJSON(data []byte) (err er
 		u.AIGatewayModelProviderKimi = aiGatewayModelProviderKimi
 		u.Type = CreateAIGatewayModelProviderRequestTypeKimi
 		return nil
-	case "kong-stargate":
-		aiGatewayModelProviderKongStargate := new(AIGatewayModelProviderKongStargate)
-		if err := utils.UnmarshalJSON(data, &aiGatewayModelProviderKongStargate, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == kong-stargate) type AIGatewayModelProviderKongStargate within CreateAIGatewayModelProviderRequest: %w", string(data), err)
+	case "kong-inference":
+		aiGatewayModelProviderKongInference := new(AIGatewayModelProviderKongInference)
+		if err := utils.UnmarshalJSON(data, &aiGatewayModelProviderKongInference, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == kong-inference) type AIGatewayModelProviderKongInference within CreateAIGatewayModelProviderRequest: %w", string(data), err)
 		}
 
-		u.AIGatewayModelProviderKongStargate = aiGatewayModelProviderKongStargate
-		u.Type = CreateAIGatewayModelProviderRequestTypeKongStargate
+		u.AIGatewayModelProviderKongInference = aiGatewayModelProviderKongInference
+		u.Type = CreateAIGatewayModelProviderRequestTypeKongInference
 		return nil
 	case "llama2":
 		aiGatewayModelProviderLlama2 := new(AIGatewayModelProviderLlama2)
@@ -596,8 +596,8 @@ func (u CreateAIGatewayModelProviderRequest) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.AIGatewayModelProviderKimi, "", true)
 	}
 
-	if u.AIGatewayModelProviderKongStargate != nil {
-		return utils.MarshalJSON(u.AIGatewayModelProviderKongStargate, "", true)
+	if u.AIGatewayModelProviderKongInference != nil {
+		return utils.MarshalJSON(u.AIGatewayModelProviderKongInference, "", true)
 	}
 
 	if u.AIGatewayModelProviderLlama2 != nil {

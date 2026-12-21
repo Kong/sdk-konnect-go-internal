@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: f310f6c9b452f28cda271718378022a1
+  docChecksum: 4649ef58ccd66e27bfa685d7d3a3946e
   docVersion: 3.24.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
@@ -1113,7 +1113,7 @@ trackedFiles:
   docs/models/components/aigatewaymodelprovideraigatewaymodelprovidergemini.md: {}
   docs/models/components/aigatewaymodelprovideraigatewaymodelproviderhuggingface.md: {}
   docs/models/components/aigatewaymodelprovideraigatewaymodelproviderkimi.md: {}
-  docs/models/components/aigatewaymodelprovideraigatewaymodelproviderkongstargate.md: {}
+  docs/models/components/aigatewaymodelprovideraigatewaymodelproviderkonginference.md: {}
   docs/models/components/aigatewaymodelprovideraigatewaymodelproviderllama2.md: {}
   docs/models/components/aigatewaymodelprovideraigatewaymodelprovidermeta.md: {}
   docs/models/components/aigatewaymodelprovideraigatewaymodelprovidermistral.md: {}
@@ -1190,10 +1190,10 @@ trackedFiles:
   docs/models/components/aigatewaymodelproviderkimi.md: {}
   docs/models/components/aigatewaymodelproviderkimiconfig.md: {}
   docs/models/components/aigatewaymodelproviderkimiconfigoutput.md: {}
-  docs/models/components/aigatewaymodelproviderkongstargate.md: {}
-  docs/models/components/aigatewaymodelproviderkongstargateaigatewaymodelproviderconfig.md: {}
-  docs/models/components/aigatewaymodelproviderkongstargateconfig.md: {}
-  docs/models/components/aigatewaymodelproviderkongstargateregion.md: {}
+  docs/models/components/aigatewaymodelproviderkonginference.md: {}
+  docs/models/components/aigatewaymodelproviderkonginferenceaigatewaymodelproviderconfig.md: {}
+  docs/models/components/aigatewaymodelproviderkonginferenceconfig.md: {}
+  docs/models/components/aigatewaymodelproviderkonginferenceregion.md: {}
   docs/models/components/aigatewaymodelproviderllama2.md: {}
   docs/models/components/aigatewaymodelproviderllama2config.md: {}
   docs/models/components/aigatewaymodelproviderllama2configoutput.md: {}
@@ -1317,7 +1317,7 @@ trackedFiles:
   docs/models/components/aigatewaytargetgeminiconfig.md: {}
   docs/models/components/aigatewaytargethuggingfaceconfig.md: {}
   docs/models/components/aigatewaytargetkimiconfig.md: {}
-  docs/models/components/aigatewaytargetkongstargateconfig.md: {}
+  docs/models/components/aigatewaytargetkonginferenceconfig.md: {}
   docs/models/components/aigatewaytargetllama2config.md: {}
   docs/models/components/aigatewaytargetmetaconfig.md: {}
   docs/models/components/aigatewaytargetmistralconfig.md: {}
@@ -13643,7 +13643,7 @@ trackedFiles:
   models/components/aigatewaymodelprovidergemini.go: {}
   models/components/aigatewaymodelproviderhuggingface.go: {}
   models/components/aigatewaymodelproviderkimi.go: {}
-  models/components/aigatewaymodelproviderkongstargate.go: {}
+  models/components/aigatewaymodelproviderkonginference.go: {}
   models/components/aigatewaymodelproviderllama2.go: {}
   models/components/aigatewaymodelprovidermeta.go: {}
   models/components/aigatewaymodelprovidermistral.go: {}
@@ -13711,7 +13711,7 @@ trackedFiles:
   models/components/aigatewaytargetgeminiconfig.go: {}
   models/components/aigatewaytargethuggingfaceconfig.go: {}
   models/components/aigatewaytargetkimiconfig.go: {}
-  models/components/aigatewaytargetkongstargateconfig.go: {}
+  models/components/aigatewaytargetkonginferenceconfig.go: {}
   models/components/aigatewaytargetllama2config.go: {}
   models/components/aigatewaytargetmetaconfig.go: {}
   models/components/aigatewaytargetmistralconfig.go: {}

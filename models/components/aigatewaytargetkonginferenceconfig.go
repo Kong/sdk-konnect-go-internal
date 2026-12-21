@@ -6,15 +6,15 @@ import (
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
 
-// AIGatewayTargetKongStargateConfig - The provider region sets the default upstream host.
-// The target name is the Stargate model ID.
+// AIGatewayTargetKongInferenceConfig - The provider region sets the default upstream host.
+// The target name is the Kong Inference model ID.
 // Use `openai` for Chat Completions and Responses.
 // Use `anthropic` for Messages.
 // Use `upstream_url` to replace the full endpoint URL.
 // Use `upstream_base_url` to change the base URL and keep the capability path.
 //
 // **Requires a minimum runtime version of `2.5`**.
-type AIGatewayTargetKongStargateConfig struct {
+type AIGatewayTargetKongInferenceConfig struct {
 	// The number of dimensions for embedding outputs.
 	EmbeddingsDimensions *int64 `json:"embeddings_dimensions,omitempty"`
 	// The maximum number of tokens to generate in the response.
@@ -58,139 +58,139 @@ type AIGatewayTargetKongStargateConfig struct {
 	// **Requires a minimum runtime version of `2.4`**.
 	UpstreamBaseURL *string `json:"upstream_base_url,omitempty"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_ string `const:"kong-stargate" json:"type"`
+	type_ string `const:"kong-inference" json:"type"`
 }
 
-func (a AIGatewayTargetKongStargateConfig) MarshalJSON() ([]byte, error) {
+func (a AIGatewayTargetKongInferenceConfig) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(a, "", false)
 }
 
-func (a *AIGatewayTargetKongStargateConfig) UnmarshalJSON(data []byte) error {
+func (a *AIGatewayTargetKongInferenceConfig) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetEmbeddingsDimensions() *int64 {
+func (a *AIGatewayTargetKongInferenceConfig) GetEmbeddingsDimensions() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.EmbeddingsDimensions
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetMaxTokens() *int64 {
+func (a *AIGatewayTargetKongInferenceConfig) GetMaxTokens() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.MaxTokens
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetInputCost() *float64 {
+func (a *AIGatewayTargetKongInferenceConfig) GetInputCost() *float64 {
 	if a == nil {
 		return nil
 	}
 	return a.InputCost
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetOutputCost() *float64 {
+func (a *AIGatewayTargetKongInferenceConfig) GetOutputCost() *float64 {
 	if a == nil {
 		return nil
 	}
 	return a.OutputCost
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetCacheReadCost() *float64 {
+func (a *AIGatewayTargetKongInferenceConfig) GetCacheReadCost() *float64 {
 	if a == nil {
 		return nil
 	}
 	return a.CacheReadCost
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetCacheWriteCost() *float64 {
+func (a *AIGatewayTargetKongInferenceConfig) GetCacheWriteCost() *float64 {
 	if a == nil {
 		return nil
 	}
 	return a.CacheWriteCost
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetInputCostList() []AIGatewayModalCostList {
+func (a *AIGatewayTargetKongInferenceConfig) GetInputCostList() []AIGatewayModalCostList {
 	if a == nil {
 		return nil
 	}
 	return a.InputCostList
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetOutputCostList() []AIGatewayModalCostList {
+func (a *AIGatewayTargetKongInferenceConfig) GetOutputCostList() []AIGatewayModalCostList {
 	if a == nil {
 		return nil
 	}
 	return a.OutputCostList
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetCacheReadCostList() []AIGatewayModalCostList {
+func (a *AIGatewayTargetKongInferenceConfig) GetCacheReadCostList() []AIGatewayModalCostList {
 	if a == nil {
 		return nil
 	}
 	return a.CacheReadCostList
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetCacheWriteCostList() []AIGatewayCacheWriteCost {
+func (a *AIGatewayTargetKongInferenceConfig) GetCacheWriteCostList() []AIGatewayCacheWriteCost {
 	if a == nil {
 		return nil
 	}
 	return a.CacheWriteCostList
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetContextWindowFactor() []AIGatewayContextWindowFactor {
+func (a *AIGatewayTargetKongInferenceConfig) GetContextWindowFactor() []AIGatewayContextWindowFactor {
 	if a == nil {
 		return nil
 	}
 	return a.ContextWindowFactor
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetServiceTierFactor() []AIGatewayServiceTierFactor {
+func (a *AIGatewayTargetKongInferenceConfig) GetServiceTierFactor() []AIGatewayServiceTierFactor {
 	if a == nil {
 		return nil
 	}
 	return a.ServiceTierFactor
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetTemperature() *float64 {
+func (a *AIGatewayTargetKongInferenceConfig) GetTemperature() *float64 {
 	if a == nil {
 		return nil
 	}
 	return a.Temperature
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetTopK() *int64 {
+func (a *AIGatewayTargetKongInferenceConfig) GetTopK() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.TopK
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetTopP() *float64 {
+func (a *AIGatewayTargetKongInferenceConfig) GetTopP() *float64 {
 	if a == nil {
 		return nil
 	}
 	return a.TopP
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetUpstreamURL() *string {
+func (a *AIGatewayTargetKongInferenceConfig) GetUpstreamURL() *string {
 	if a == nil {
 		return nil
 	}
 	return a.UpstreamURL
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetUpstreamBaseURL() *string {
+func (a *AIGatewayTargetKongInferenceConfig) GetUpstreamBaseURL() *string {
 	if a == nil {
 		return nil
 	}
 	return a.UpstreamBaseURL
 }
 
-func (a *AIGatewayTargetKongStargateConfig) GetType() string {
-	return "kong-stargate"
+func (a *AIGatewayTargetKongInferenceConfig) GetType() string {
+	return "kong-inference"
 }

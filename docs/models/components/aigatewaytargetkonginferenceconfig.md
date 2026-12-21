@@ -1,7 +1,7 @@
-# AIGatewayTargetKongStargateConfig
+# AIGatewayTargetKongInferenceConfig
 
 The provider region sets the default upstream host.
-The target name is the Stargate model ID.
+The target name is the Kong Inference model ID.
 Use `openai` for Chat Completions and Responses.
 Use `anthropic` for Messages.
 Use `upstream_url` to replace the full endpoint URL.

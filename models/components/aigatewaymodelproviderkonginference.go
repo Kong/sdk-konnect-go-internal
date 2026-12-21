@@ -8,7 +8,7 @@ import (
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
 
-// Region - The Kong Stargate region. It selects the default upstream host
+// Region - The Kong Inference region. It selects the default upstream host
 // `https://{region}.inference.konghq.com`.
 type Region string
 
@@ -40,37 +40,37 @@ func (e *Region) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type AIGatewayModelProviderKongStargateConfig struct {
-	// The Kong Stargate region. It selects the default upstream host
+type AIGatewayModelProviderKongInferenceConfig struct {
+	// The Kong Inference region. It selects the default upstream host
 	// `https://{region}.inference.konghq.com`.
 	//
 	Region *Region `default:"us" json:"region"`
 }
 
-func (a AIGatewayModelProviderKongStargateConfig) MarshalJSON() ([]byte, error) {
+func (a AIGatewayModelProviderKongInferenceConfig) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(a, "", false)
 }
 
-func (a *AIGatewayModelProviderKongStargateConfig) UnmarshalJSON(data []byte) error {
+func (a *AIGatewayModelProviderKongInferenceConfig) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayModelProviderKongStargateConfig) GetRegion() *Region {
+func (a *AIGatewayModelProviderKongInferenceConfig) GetRegion() *Region {
 	if a == nil {
 		return nil
 	}
 	return a.Region
 }
 
-// AIGatewayModelProviderKongStargate - A Kong Stargate model provider.
+// AIGatewayModelProviderKongInference - A Kong Inference model provider.
 // `https://{region}.inference.konghq.com` is the default upstream.
 // The provider supports OpenAI Chat Completions and Responses.
 // It also supports Anthropic Messages.
 // Konnect manages the upstream credentials.
-type AIGatewayModelProviderKongStargate struct {
+type AIGatewayModelProviderKongInference struct {
 	// The display name for this model provider instance.
 	DisplayName string `json:"display_name"`
 	// A user-defined unique identifier for this model provider instance, used as a stable human-readable reference. This value is immutable after creation.
@@ -90,56 +90,56 @@ type AIGatewayModelProviderKongStargate struct {
 	//
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_  string                                   `const:"kong-stargate" json:"type"`
-	Config AIGatewayModelProviderKongStargateConfig `json:"config"`
+	type_  string                                    `const:"kong-inference" json:"type"`
+	Config AIGatewayModelProviderKongInferenceConfig `json:"config"`
 }
 
-func (a AIGatewayModelProviderKongStargate) MarshalJSON() ([]byte, error) {
+func (a AIGatewayModelProviderKongInference) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(a, "", false)
 }
 
-func (a *AIGatewayModelProviderKongStargate) UnmarshalJSON(data []byte) error {
+func (a *AIGatewayModelProviderKongInference) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"display_name", "name", "type", "config"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayModelProviderKongStargate) GetDisplayName() string {
+func (a *AIGatewayModelProviderKongInference) GetDisplayName() string {
 	if a == nil {
 		return ""
 	}
 	return a.DisplayName
 }
 
-func (a *AIGatewayModelProviderKongStargate) GetName() string {
+func (a *AIGatewayModelProviderKongInference) GetName() string {
 	if a == nil {
 		return ""
 	}
 	return a.Name
 }
 
-func (a *AIGatewayModelProviderKongStargate) GetLabels() map[string]string {
+func (a *AIGatewayModelProviderKongInference) GetLabels() map[string]string {
 	if a == nil {
 		return nil
 	}
 	return a.Labels
 }
 
-func (a *AIGatewayModelProviderKongStargate) GetManagedBy() map[string]string {
+func (a *AIGatewayModelProviderKongInference) GetManagedBy() map[string]string {
 	if a == nil {
 		return nil
 	}
 	return a.ManagedBy
 }
 
-func (a *AIGatewayModelProviderKongStargate) GetType() string {
-	return "kong-stargate"
+func (a *AIGatewayModelProviderKongInference) GetType() string {
+	return "kong-inference"
 }
 
-func (a *AIGatewayModelProviderKongStargate) GetConfig() AIGatewayModelProviderKongStargateConfig {
+func (a *AIGatewayModelProviderKongInference) GetConfig() AIGatewayModelProviderKongInferenceConfig {
 	if a == nil {
-		return AIGatewayModelProviderKongStargateConfig{}
+		return AIGatewayModelProviderKongInferenceConfig{}
 	}
 	return a.Config
 }

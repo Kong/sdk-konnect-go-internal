@@ -83,10 +83,10 @@ aiGatewayTargetConfig := components.CreateAIGatewayTargetConfigHuggingface(compo
 aiGatewayTargetConfig := components.CreateAIGatewayTargetConfigKimi(components.AIGatewayTargetKimiConfig{/* values here */})
 ```
 
-### AIGatewayTargetKongStargateConfig
+### AIGatewayTargetKongInferenceConfig
 
 ```go
-aiGatewayTargetConfig := components.CreateAIGatewayTargetConfigKongStargate(components.AIGatewayTargetKongStargateConfig{/* values here */})
+aiGatewayTargetConfig := components.CreateAIGatewayTargetConfigKongInference(components.AIGatewayTargetKongInferenceConfig{/* values here */})
 ```
 
 ### AIGatewayTargetLlama2Config
@@ -187,8 +187,8 @@ switch aiGatewayTargetConfig.Type {
 		// aiGatewayTargetConfig.AIGatewayTargetHuggingfaceConfig is populated
 	case components.AIGatewayTargetConfigTypeKimi:
 		// aiGatewayTargetConfig.AIGatewayTargetKimiConfig is populated
-	case components.AIGatewayTargetConfigTypeKongStargate:
-		// aiGatewayTargetConfig.AIGatewayTargetKongStargateConfig is populated
+	case components.AIGatewayTargetConfigTypeKongInference:
+		// aiGatewayTargetConfig.AIGatewayTargetKongInferenceConfig is populated
 	case components.AIGatewayTargetConfigTypeLlama2:
 		// aiGatewayTargetConfig.AIGatewayTargetLlama2Config is populated
 	case components.AIGatewayTargetConfigTypeMeta:
