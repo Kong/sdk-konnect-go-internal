@@ -9,6 +9,61 @@ import (
 	"github.com/Kong/sdk-konnect-go/internal/utils"
 )
 
+// KongStargateConfigAuthAuthConfig - The Stargate auth settings.
+type KongStargateConfigAuthAuthConfig struct {
+	// A reference to a Konnect-managed secret. Never resolved by this API.
+	StargateKey *string `json:"stargate_key,omitempty"`
+}
+
+func (k KongStargateConfigAuthAuthConfig) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KongStargateConfigAuthAuthConfig) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (k *KongStargateConfigAuthAuthConfig) GetStargateKey() *string {
+	if k == nil {
+		return nil
+	}
+	return k.StargateKey
+}
+
+// KongStargateConfigAuth - Stargate auth, with a reference to the Stargate key Konnect generated for the account.
+type KongStargateConfigAuth struct {
+	// The auth type.
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"kong_stargate" json:"type"`
+	// The Stargate auth settings.
+	Config KongStargateConfigAuthAuthConfig `json:"config"`
+}
+
+func (k KongStargateConfigAuth) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KongStargateConfigAuth) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, []string{"type", "config"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (k *KongStargateConfigAuth) GetType() string {
+	return "kong_stargate"
+}
+
+func (k *KongStargateConfigAuth) GetConfig() KongStargateConfigAuthAuthConfig {
+	if k == nil {
+		return KongStargateConfigAuthAuthConfig{}
+	}
+	return k.Config
+}
+
 type GcpServiceAccountConfigAuthAuthConfig struct {
 	// The string value of an auth field.
 	GcpServiceAccountJSON *string `json:"gcp_service_account_json,omitempty"`
@@ -383,6 +438,7 @@ const (
 	ProviderAccountSnapshotAuthTypeAzure             ProviderAccountSnapshotAuthType = "azure"
 	ProviderAccountSnapshotAuthTypeAwsIam            ProviderAccountSnapshotAuthType = "aws_iam"
 	ProviderAccountSnapshotAuthTypeGcpServiceAccount ProviderAccountSnapshotAuthType = "gcp_service_account"
+	ProviderAccountSnapshotAuthTypeKongStargate      ProviderAccountSnapshotAuthType = "kong_stargate"
 )
 
 // ProviderAccountSnapshotAuth - The credentials used to call the provider. `type` must be one of the auth types in the model library
@@ -393,6 +449,7 @@ type ProviderAccountSnapshotAuth struct {
 	AzureAccountConfigAuth      *AzureAccountConfigAuth      `queryParam:"inline" union:"member"`
 	AwsIamConfigAuth            *AwsIamConfigAuth            `queryParam:"inline" union:"member"`
 	GcpServiceAccountConfigAuth *GcpServiceAccountConfigAuth `queryParam:"inline" union:"member"`
+	KongStargateConfigAuth      *KongStargateConfigAuth      `queryParam:"inline" union:"member"`
 
 	Type ProviderAccountSnapshotAuthType
 }
@@ -433,6 +490,15 @@ func CreateProviderAccountSnapshotAuthGcpServiceAccount(gcpServiceAccount GcpSer
 	return ProviderAccountSnapshotAuth{
 		GcpServiceAccountConfigAuth: &gcpServiceAccount,
 		Type:                        typ,
+	}
+}
+
+func CreateProviderAccountSnapshotAuthKongStargate(kongStargate KongStargateConfigAuth) ProviderAccountSnapshotAuth {
+	typ := ProviderAccountSnapshotAuthTypeKongStargate
+
+	return ProviderAccountSnapshotAuth{
+		KongStargateConfigAuth: &kongStargate,
+		Type:                   typ,
 	}
 }
 
@@ -491,6 +557,15 @@ func (u *ProviderAccountSnapshotAuth) UnmarshalJSON(data []byte) (err error) {
 		u.GcpServiceAccountConfigAuth = gcpServiceAccountConfigAuth
 		u.Type = ProviderAccountSnapshotAuthTypeGcpServiceAccount
 		return nil
+	case "kong_stargate":
+		kongStargateConfigAuth := new(KongStargateConfigAuth)
+		if err := utils.UnmarshalJSON(data, &kongStargateConfigAuth, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == kong_stargate) type KongStargateConfigAuth within ProviderAccountSnapshotAuth: %w", string(data), err)
+		}
+
+		u.KongStargateConfigAuth = kongStargateConfigAuth
+		u.Type = ProviderAccountSnapshotAuthTypeKongStargate
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ProviderAccountSnapshotAuth", string(data))
@@ -511,6 +586,10 @@ func (u ProviderAccountSnapshotAuth) MarshalJSON() ([]byte, error) {
 
 	if u.GcpServiceAccountConfigAuth != nil {
 		return utils.MarshalJSON(u.GcpServiceAccountConfigAuth, "", true)
+	}
+
+	if u.KongStargateConfigAuth != nil {
+		return utils.MarshalJSON(u.KongStargateConfigAuth, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type ProviderAccountSnapshotAuth: all fields are null")
@@ -540,6 +619,9 @@ type ProviderAccountSnapshot struct {
 	// a field the provider does not declare returns 400. Can be empty.
 	//
 	UpstreamConfig map[string]string `json:"upstream_config"`
+	// The provider account's config values. Absent on revisions cut before provider accounts had a config.
+	//
+	Config map[string]AiProviderAccountConfigValue `json:"config,omitempty"`
 	// An AI Model provider.
 	Provider AiProviderSnapshot `json:"provider"`
 }
@@ -618,11 +700,25 @@ func (p *ProviderAccountSnapshot) GetAuthGcpServiceAccount() *GcpServiceAccountC
 	return nil
 }
 
+func (p *ProviderAccountSnapshot) GetAuthKongStargate() *KongStargateConfigAuth {
+	if v := p.GetAuth(); v != nil {
+		return v.KongStargateConfigAuth
+	}
+	return nil
+}
+
 func (p *ProviderAccountSnapshot) GetUpstreamConfig() map[string]string {
 	if p == nil {
 		return map[string]string{}
 	}
 	return p.UpstreamConfig
+}
+
+func (p *ProviderAccountSnapshot) GetConfig() map[string]AiProviderAccountConfigValue {
+	if p == nil {
+		return nil
+	}
+	return p.Config
 }
 
 func (p *ProviderAccountSnapshot) GetProvider() AiProviderSnapshot {

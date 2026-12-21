@@ -13,6 +13,8 @@ type UpstreamConfigFieldSchemaSnapshot struct {
 	Description string `json:"description"`
 	// Denotes whether the config field is a required value.
 	Required bool `json:"required"`
+	// The allowed values; an account's value must be one of them.
+	Enum []string `json:"enum,omitempty"`
 }
 
 func (u UpstreamConfigFieldSchemaSnapshot) MarshalJSON() ([]byte, error) {
@@ -45,4 +47,11 @@ func (u *UpstreamConfigFieldSchemaSnapshot) GetRequired() bool {
 		return false
 	}
 	return u.Required
+}
+
+func (u *UpstreamConfigFieldSchemaSnapshot) GetEnum() []string {
+	if u == nil {
+		return nil
+	}
+	return u.Enum
 }

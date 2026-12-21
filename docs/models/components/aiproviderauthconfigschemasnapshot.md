@@ -1,7 +1,8 @@
 # AiProviderAuthConfigSchemaSnapshot
 
 An auth method supported by the provider. `key_auth` uses the key auth
-schema; any other `type` uses the generic auth schema.
+schema; any other `type` uses the generic auth schema. `kong_stargate` is a generic
+auth with an empty `schema`, because Konnect generates its credential.
 
 
 

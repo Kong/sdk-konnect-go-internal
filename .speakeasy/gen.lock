@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 4649ef58ccd66e27bfa685d7d3a3946e
+  docChecksum: 5ba52d811797f3840d59708fd2c50a54
   docVersion: 3.24.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
@@ -1386,15 +1386,18 @@ trackedFiles:
   docs/models/components/aimodelversionspecwritespecprovider.md: {}
   docs/models/components/aimodelversionupdate.md: {}
   docs/models/components/aiprovideraccountauthfieldvalue.md: {}
+  docs/models/components/aiprovideraccountconfigvalue.md: {}
   docs/models/components/aiprovideraccountkeyauth.md: {}
   docs/models/components/aiprovideraccountkeyauthauthtype.md: {}
   docs/models/components/aiproviderauthconfigschemasnapshot.md: {}
+  docs/models/components/aiproviderconfigsnapshot.md: {}
   docs/models/components/aiprovidermodelconfigsnapshot.md: {}
   docs/models/components/aiprovidermodelconfigsnapshottype.md: {}
   docs/models/components/aiprovidermodelsnapshot.md: {}
   docs/models/components/aiprovidermodelsnapshotconfig.md: {}
   docs/models/components/aiprovidermodelsnapshotlimit.md: {}
   docs/models/components/aiprovidersnapshot.md: {}
+  docs/models/components/aiprovidersnapshotconfig.md: {}
   docs/models/components/aiprovidersnapshotupstream.md: {}
   docs/models/components/aisearch.md: {}
   docs/models/components/aisettings.md: {}
@@ -3741,6 +3744,7 @@ trackedFiles:
     pristine_git_object: 4757d5109693aa207666aef5add67b626ea2a71c
   docs/models/components/embeddinginputtype.md: {}
   docs/models/components/embeddings.md: {}
+  docs/models/components/emptyaiproviderconfigsnapshot.md: {}
   docs/models/components/emptyaiprovidermodelconfigsnapshot.md: {}
   docs/models/components/emptyaiprovidermodelconfigsnapshottype.md: {}
   docs/models/components/emptyfilters.md: {}
@@ -4572,6 +4576,8 @@ trackedFiles:
   docs/models/components/kongroute.md: {}
   docs/models/components/kongrouteservice.md: {}
   docs/models/components/kongservice.md: {}
+  docs/models/components/kongstargateconfigauth.md: {}
+  docs/models/components/kongstargateconfigauthauthconfig.md: {}
   docs/models/components/kongteammanager.md: {}
   docs/models/components/konnectconfigstorevault.md: {}
   docs/models/components/konnectconfigstorevaultaigatewayvaultconfig.md: {}
@@ -6005,11 +6011,16 @@ trackedFiles:
   docs/models/components/provideraccount.md:
     id: 67590c4eda63
     pristine_git_object: 66dd1e9e5c46d5ae9e2a846f94cd1796c94f27f7
+  docs/models/components/provideraccountinferenceprovideroption.md: {}
+  docs/models/components/provideraccountinferenceprovideroptionendpoints.md: {}
   docs/models/components/provideraccountsfilterparameters.md:
     id: 7e9e7889b4a3
     pristine_git_object: e8047e04898f84177935ae7a45facdaccc989388
   docs/models/components/provideraccountsnapshot.md: {}
   docs/models/components/provideraccountsnapshotauth.md: {}
+  docs/models/components/providerarrayconfigfieldsnapshot.md: {}
+  docs/models/components/providerarrayconfigfieldsnapshottype.md: {}
+  docs/models/components/providerconfigfieldsnapshot.md: {}
   docs/models/components/providermodelbooleanconfigsnapshot.md: {}
   docs/models/components/providermodelbooleanconfigsnapshottype.md: {}
   docs/models/components/providermodelconfigsnapshot.md: {}
@@ -13759,7 +13770,9 @@ trackedFiles:
   models/components/aimodelversionspecwrite.go: {}
   models/components/aimodelversionupdate.go: {}
   models/components/aiprovideraccountauthfieldvalue.go: {}
+  models/components/aiprovideraccountconfigvalue.go: {}
   models/components/aiproviderauthconfigschemasnapshot.go: {}
+  models/components/aiproviderconfigsnapshot.go: {}
   models/components/aiprovidermodelconfigsnapshot.go: {}
   models/components/aiprovidermodelsnapshot.go: {}
   models/components/aiprovidersnapshot.go: {}
@@ -14930,6 +14943,7 @@ trackedFiles:
   models/components/emailverificationstatus.go:
     id: 6d47ed249423
     pristine_git_object: c830ec8623a42d6887f63579f05e026bb954ca7b
+  models/components/emptyaiproviderconfigsnapshot.go: {}
   models/components/emptyaiprovidermodelconfigsnapshot.go: {}
   models/components/emptymodelinstanceconfigvalues.go: {}
   models/components/encryptionfailuremode.go: {}
@@ -16196,10 +16210,13 @@ trackedFiles:
   models/components/provideraccount.go:
     id: 1eda894fade2
     pristine_git_object: 4e72fffcc6d1b7df858326d3cfa2106c316ae471
+  models/components/provideraccountinferenceprovideroption.go: {}
   models/components/provideraccountsfilterparameters.go:
     id: aad10ede70a9
     pristine_git_object: 040e31a20e6ede5d06227c2b3588395ac40013db
   models/components/provideraccountsnapshot.go: {}
+  models/components/providerarrayconfigfieldsnapshot.go: {}
+  models/components/providerconfigfieldsnapshot.go: {}
   models/components/providermodelbooleanconfigsnapshot.go: {}
   models/components/providermodelconfigsnapshot.go: {}
   models/components/providermodelendpointssnapshot.go: {}
