@@ -164486,18 +164486,20 @@ components:
           type: string
           const: azure
         config:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
-          properties:
-            azure_tenant_id:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            azure_client_id:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            azure_client_secret:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            azure_user_managed_identity:
-              $ref: '#/components/schemas/AiProviderAccountAuthBoolValue'
+          allOf:
+            - type: object
+              additionalProperties:
+                $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
+            - type: object
+              properties:
+                azure_tenant_id:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                azure_client_id:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                azure_client_secret:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                azure_user_managed_identity:
+                  $ref: '#/components/schemas/AiProviderAccountAuthBoolValue'
     AwsIamConfigAuth:
       type: object
       additionalProperties: false
@@ -164509,24 +164511,26 @@ components:
           type: string
           const: aws_iam
         config:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
-          properties:
-            aws_region:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            aws_access_key_id:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            aws_secret_access_key:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            aws_session_token:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            aws_assume_role_arn:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            aws_role_session_name:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            aws_sts_endpoint_url:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+          allOf:
+            - type: object
+              additionalProperties:
+                $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
+            - type: object
+              properties:
+                aws_region:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                aws_access_key_id:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                aws_secret_access_key:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                aws_session_token:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                aws_assume_role_arn:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                aws_role_session_name:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                aws_sts_endpoint_url:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
     GcpServiceAccountConfigAuth:
       type: object
       additionalProperties: false
@@ -164538,16 +164542,18 @@ components:
           type: string
           const: gcp_service_account
         config:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
-          properties:
-            gcp_service_account_json:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            gcp_project_id:
-              $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
-            gcp_use_service_account:
-              $ref: '#/components/schemas/AiProviderAccountAuthBoolValue'
+          allOf:
+            - type: object
+              additionalProperties:
+                $ref: '#/components/schemas/AiProviderAccountAuthFieldValue'
+            - type: object
+              properties:
+                gcp_service_account_json:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                gcp_project_id:
+                  $ref: '#/components/schemas/AiProviderAccountAuthStringValue'
+                gcp_use_service_account:
+                  $ref: '#/components/schemas/AiProviderAccountAuthBoolValue'
     KongStargateConfigAuth:
       type: object
       description: >-
@@ -175553,7 +175559,7 @@ x-input-schemas:
     version: 1.6.0
     path: src/konnect/definitions/metering-and-billing/v3/openapi.yaml
   - title: Konnect Model Instances
-    version: 1.15.0
+    version: 1.15.1
     path: src/konnect/definitions/model-instances/v1/openapi.yaml
   - title: Konnect Notification Hub
     version: 1.2.3
