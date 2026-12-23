@@ -1,10 +1,10 @@
 lockVersion: 2.0.0
 id: b81e5def-5b1e-4753-ae7c-0efccc2e6f61
 management:
-  docChecksum: 20739196db1cf3f913d56006850b141a
+  docChecksum: c764b4ba4d9eb9b02c8cb85267221ee3
   docVersion: 3.24.1
-  speakeasyVersion: 1.814.7
-  generationVersion: 2.973.8
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
   releaseVersion: 0.21.0
   configChecksum: 90753508a0cc310e33cd77573373d867
 persistentEdits:
@@ -4273,6 +4273,7 @@ trackedFiles:
   docs/models/components/httpsredirectstatuscode.md:
     id: 737cf72591d3
     pristine_git_object: f8d43bc81083b47cfa93b09818fe3b9f2965caae
+  docs/models/components/httpversion.md: {}
   docs/models/components/huggingface.md: {}
   docs/models/components/icon.md:
     id: 31a88c106b8e
@@ -7098,9 +7099,11 @@ trackedFiles:
     pristine_git_object: 02a54a79ecb5f45952f999f0659051615ee586c9
   docs/models/components/servicerequest.md: {}
   docs/models/components/servicerequest2clientcertificate.md: {}
+  docs/models/components/servicerequest2httpversion.md: {}
   docs/models/components/servicerequest2protocol.md: {}
   docs/models/components/servicerequest2tlssans.md: {}
   docs/models/components/servicerequestclientcertificate.md: {}
+  docs/models/components/servicerequesthttpversion.md: {}
   docs/models/components/servicerequestprotocol.md: {}
   docs/models/components/servicerequesttlssans.md: {}
   docs/models/components/services.md:
