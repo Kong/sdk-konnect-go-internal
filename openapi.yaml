@@ -171268,6 +171268,17 @@ components:
             The host of the upstream server. Note that the host value is case
             sensitive.
           type: string
+        http_version:
+          description: >-
+            The HTTP version used to talk to the upstream server. `2` needs an
+            upstream that accepts HTTP/2, in cleartext with prior knowledge when
+            the protocol is `http`. If unset, Kong uses HTTP/1.1.
+          type: string
+          enum:
+            - '1.1'
+            - '2'
+          nullable: true
+          x-speakeasy-unknown-values: allow
         id:
           description: A string representing a UUID (universally unique identifier).
           type: string
@@ -171474,6 +171485,18 @@ components:
                 The host of the upstream server. Note that the host value is
                 case sensitive.
               type: string
+            http_version:
+              description: >-
+                The HTTP version used to talk to the upstream server. `2` needs
+                an upstream that accepts HTTP/2, in cleartext with prior
+                knowledge when the protocol is `http`. If unset, Kong uses
+                HTTP/1.1.
+              type: string
+              enum:
+                - '1.1'
+                - '2'
+              nullable: true
+              x-speakeasy-unknown-values: allow
             id:
               description: A string representing a UUID (universally unique identifier).
               type: string
