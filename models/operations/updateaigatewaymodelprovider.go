@@ -88,8 +88,8 @@ func (u *UpdateAiGatewayModelProviderRequest) GetUpdateAIGatewayModelProviderReq
 	return u.GetUpdateAIGatewayModelProviderRequest().AIGatewayModelProviderKimi
 }
 
-func (u *UpdateAiGatewayModelProviderRequest) GetUpdateAIGatewayModelProviderRequestKongStargate() *components.AIGatewayModelProviderKongStargate {
-	return u.GetUpdateAIGatewayModelProviderRequest().AIGatewayModelProviderKongStargate
+func (u *UpdateAiGatewayModelProviderRequest) GetUpdateAIGatewayModelProviderRequestKongInference() *components.AIGatewayModelProviderKongInference {
+	return u.GetUpdateAIGatewayModelProviderRequest().AIGatewayModelProviderKongInference
 }
 
 func (u *UpdateAiGatewayModelProviderRequest) GetUpdateAIGatewayModelProviderRequestLlama2() *components.AIGatewayModelProviderLlama2 {
@@ -266,9 +266,9 @@ func (u *UpdateAiGatewayModelProviderResponse) GetAIGatewayModelProviderKimi() *
 	return nil
 }
 
-func (u *UpdateAiGatewayModelProviderResponse) GetAIGatewayModelProviderKongStargate() *components.AIGatewayModelProviderAIGatewayModelProviderKongStargate {
+func (u *UpdateAiGatewayModelProviderResponse) GetAIGatewayModelProviderKongInference() *components.AIGatewayModelProviderAIGatewayModelProviderKongInference {
 	if v := u.GetAIGatewayModelProvider(); v != nil {
-		return v.AIGatewayModelProviderAIGatewayModelProviderKongStargate
+		return v.AIGatewayModelProviderAIGatewayModelProviderKongInference
 	}
 	return nil
 }

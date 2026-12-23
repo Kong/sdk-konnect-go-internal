@@ -81,10 +81,10 @@ createAIGatewayModelProviderRequest := components.CreateCreateAIGatewayModelProv
 createAIGatewayModelProviderRequest := components.CreateCreateAIGatewayModelProviderRequestKimi(components.AIGatewayModelProviderKimi{/* values here */})
 ```
 
-### AIGatewayModelProviderKongStargate
+### AIGatewayModelProviderKongInference
 
 ```go
-createAIGatewayModelProviderRequest := components.CreateCreateAIGatewayModelProviderRequestKongStargate(components.AIGatewayModelProviderKongStargate{/* values here */})
+createAIGatewayModelProviderRequest := components.CreateCreateAIGatewayModelProviderRequestKongInference(components.AIGatewayModelProviderKongInference{/* values here */})
 ```
 
 ### AIGatewayModelProviderLlama2
@@ -185,8 +185,8 @@ switch createAIGatewayModelProviderRequest.Type {
 		// createAIGatewayModelProviderRequest.AIGatewayModelProviderHuggingface is populated
 	case components.CreateAIGatewayModelProviderRequestTypeKimi:
 		// createAIGatewayModelProviderRequest.AIGatewayModelProviderKimi is populated
-	case components.CreateAIGatewayModelProviderRequestTypeKongStargate:
-		// createAIGatewayModelProviderRequest.AIGatewayModelProviderKongStargate is populated
+	case components.CreateAIGatewayModelProviderRequestTypeKongInference:
+		// createAIGatewayModelProviderRequest.AIGatewayModelProviderKongInference is populated
 	case components.CreateAIGatewayModelProviderRequestTypeLlama2:
 		// createAIGatewayModelProviderRequest.AIGatewayModelProviderLlama2 is populated
 	case components.CreateAIGatewayModelProviderRequestTypeMeta:

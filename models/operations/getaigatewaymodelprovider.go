@@ -158,9 +158,9 @@ func (g *GetAiGatewayModelProviderResponse) GetAIGatewayModelProviderKimi() *com
 	return nil
 }
 
-func (g *GetAiGatewayModelProviderResponse) GetAIGatewayModelProviderKongStargate() *components.AIGatewayModelProviderAIGatewayModelProviderKongStargate {
+func (g *GetAiGatewayModelProviderResponse) GetAIGatewayModelProviderKongInference() *components.AIGatewayModelProviderAIGatewayModelProviderKongInference {
 	if v := g.GetAIGatewayModelProvider(); v != nil {
-		return v.AIGatewayModelProviderAIGatewayModelProviderKongStargate
+		return v.AIGatewayModelProviderAIGatewayModelProviderKongInference
 	}
 	return nil
 }

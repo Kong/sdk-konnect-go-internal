@@ -32,6 +32,12 @@ providerAccountSnapshotAuth := components.CreateProviderAccountSnapshotAuthAwsIa
 providerAccountSnapshotAuth := components.CreateProviderAccountSnapshotAuthGcpServiceAccount(components.GcpServiceAccountConfigAuth{/* values here */})
 ```
 
+### KongStargateConfigAuth
+
+```go
+providerAccountSnapshotAuth := components.CreateProviderAccountSnapshotAuthKongStargate(components.KongStargateConfigAuth{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -46,5 +52,7 @@ switch providerAccountSnapshotAuth.Type {
 		// providerAccountSnapshotAuth.AwsIamConfigAuth is populated
 	case components.ProviderAccountSnapshotAuthTypeGcpServiceAccount:
 		// providerAccountSnapshotAuth.GcpServiceAccountConfigAuth is populated
+	case components.ProviderAccountSnapshotAuthTypeKongStargate:
+		// providerAccountSnapshotAuth.KongStargateConfigAuth is populated
 }
 ```

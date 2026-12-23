@@ -1,6 +1,6 @@
 # Region
 
-The Kong Stargate region. It selects the default upstream host
+The Kong Inference region. It selects the default upstream host
 `https://{region}.inference.konghq.com`.
 
 

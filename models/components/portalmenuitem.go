@@ -2,28 +2,28 @@
 
 package components
 
-// Visibility - Whether a menu item is public or private. Private menu items are only accessible to authenticated users.
-type Visibility string
+// PortalMenuItemVisibility - Whether a menu item is public or private. Private menu items are only accessible to authenticated users.
+type PortalMenuItemVisibility string
 
 const (
-	VisibilityPublic  Visibility = "public"
-	VisibilityPrivate Visibility = "private"
+	PortalMenuItemVisibilityPublic  PortalMenuItemVisibility = "public"
+	PortalMenuItemVisibilityPrivate PortalMenuItemVisibility = "private"
 )
 
-func (e Visibility) ToPointer() *Visibility {
+func (e PortalMenuItemVisibility) ToPointer() *PortalMenuItemVisibility {
 	return &e
 }
 
-// VisibilityValues returns every known Visibility value in schema order.
-func VisibilityValues() []Visibility {
-	return []Visibility{
-		VisibilityPublic,
-		VisibilityPrivate,
+// PortalMenuItemVisibilityValues returns every known PortalMenuItemVisibility value in schema order.
+func PortalMenuItemVisibilityValues() []PortalMenuItemVisibility {
+	return []PortalMenuItemVisibility{
+		PortalMenuItemVisibilityPublic,
+		PortalMenuItemVisibilityPrivate,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Visibility) IsExact() bool {
+func (e *PortalMenuItemVisibility) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "public", "private":
@@ -36,10 +36,10 @@ func (e *Visibility) IsExact() bool {
 type PortalMenuItem struct {
 	// The absolute path of a page in a portal with a leading slash.
 	Path string `json:"path"`
-	// The link display text
+	// The display text of this menu item
 	Title string `json:"title"`
 	// Whether a menu item is public or private. Private menu items are only accessible to authenticated users.
-	Visibility Visibility `json:"visibility"`
+	Visibility PortalMenuItemVisibility `json:"visibility"`
 	// When clicked, open the link in a new window
 	External bool `json:"external"`
 }
@@ -58,9 +58,9 @@ func (p *PortalMenuItem) GetTitle() string {
 	return p.Title
 }
 
-func (p *PortalMenuItem) GetVisibility() Visibility {
+func (p *PortalMenuItem) GetVisibility() PortalMenuItemVisibility {
 	if p == nil {
-		return Visibility("")
+		return PortalMenuItemVisibility("")
 	}
 	return p.Visibility
 }
